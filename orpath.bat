@@ -234,7 +234,7 @@ echo   [3. 独立验证器与系统诊断]
 echo     orpath.bat validate            独立物理与数学重算验证器 (Numbers Truth)
 echo     orpath.bat doctor              运行 Python 环境、求解器与工作台健康检查
 echo     orpath.bat setup               初始化虚拟环境、释放演示种子并运行 doctor
-echo     orpath.bat knowledge-sync      同步本地混合知识库 (BM25 + ONNX bge-m3)
+echo     orpath.bat knowledge-sync      同步本地词法知识库 (BM25 + FTS5 双语词法)
 echo     orpath.bat test                运行核心单元测试套件 (pytest tools/)
 echo ======================================================================
 if "!PUSHD_OK!"=="1" popd

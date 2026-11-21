@@ -7,7 +7,7 @@ Durable project law for OR-Path sessions. Product runtime is **this repo** (`STA
 ## Core Assets (5 Pillars)
 
 1. **Unified Launcher & Web Studio (`START.bat`, `START.sh`, `orpath/web/`, `orpath/studio_analyzer.py`)**
-   - Native Python connection to `.env` LLM APIs (iFlytek Spark `spark-x2.6` / DeepSeek `deepseek-reasoner` / `deepseek-chat`) + local ONNX `bge-m3` hybrid RAG (`knowledge_svc/`), zero external `pi` CLI dependency.
+   - Native Python connection to `.env` LLM APIs (iFlytek Spark `spark-x2.6` / DeepSeek `deepseek-reasoner` / `deepseek-chat`) + zero-embedding bilingual lexical RAG (`knowledge_svc/`: BM25 + FTS5 + ZH→EN OR expansion), zero external `pi` CLI dependency.
    - Supports folder drag-and-drop intake, structural data profiling, interactive confirmation, solver execution, and real-time `Live Watch` dashboard.
 2. **Hardcore OR Solver Library (`tools/` & `scripts/` — 27 Industrial Solvers)**
    - **Graph, Routing & Facility**: `tools/solve_ortools.py`, `tools/solve_pyvrp.py`, `tools/solve_highs.py`, `tools/solve_networkx.py`, `tools/solve_facility.py`, `tools/solve_hub_location.py` (Shortest Path, TSP, CVRP, VRPTW, CFLP, Hub Location).
@@ -52,7 +52,7 @@ Durable project law for OR-Path sessions. Product runtime is **this repo** (`STA
 | `orpath/` | LangGraph control plane (`graph_product.py`), lean agents & cartridges (`orpath/agents/`), Web Studio (`orpath/web/`) |
 | `tools/` | 27 OR solvers (`solve_*.py`) + independent validators (`validate_solution.py`, `validators/`) + unit tests |
 | `scripts/` | CLI entrypoints (`orpath_watch.py`, `b_tube_solve.py`, `orpath_doctor.py`), red-team gates & live flagship runners |
-| `knowledge/` `knowledge_svc/` | 19 OR modeling skills (`knowledge/skills/`) + Hybrid BM25 / local ONNX `bge-m3` RAG |
+| `knowledge/` `knowledge_svc/` | 27 OR modeling skills (`knowledge/skills/`) + Zero-Embedding Bilingual Lexical RAG (BM25 + FTS5 + OR Query Expansion) |
 | `contracts/` `fixtures/` `demo/seed/` | JSON contracts, golden benchmark datasets & Watch replay seeds |
 | `outputs/` `runs/` `papers/` `notes/` | Workdir runtime artifacts (Feynman file handoffs) |
 

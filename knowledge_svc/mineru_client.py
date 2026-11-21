@@ -32,7 +32,7 @@ from knowledge_svc.chunk_schema import (
     write_chunks_jsonl,
     write_json,
 )
-from knowledge_svc.embed_siliconflow import load_dotenv
+from knowledge_svc.env_utils import load_dotenv
 
 
 DEFAULT_BASE = "https://mineru.net/api/v4"

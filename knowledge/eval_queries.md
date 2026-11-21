@@ -21,10 +21,12 @@ Run after `knowledge-sync` or `knowledge-rebuild`.
 | 12 | skill solver select problem class | skill | skill-or-solver / solver_select |
 | 13 | MinerU lecture extract shortest path | mineru | _from_mineru / mineru_lecture |
 | 14 | column generation VRP pricing | scale paper | column_generation / vrp |
-| 15 | embed mode hybrid semantic stub or live | embed awareness | embed / hybrid / retrieval / semantic |
+| 15 | 车间换模时间 最小完工时间 调度 | JSSP ZH->EN | jssp / job_shop / scheduling |
 | 16 | polyomino connectivity CP-SAT placements | poly deep | polyomino_connectivity / polyomino |
 | 17 | CasADi nonlinear optimization optimal control | lit shortlist | lit_ / casadi / nonlinear |
 | 18 | vehicle routing column generation operations research DOI | lit routing | lit_ / routing / column |
+| 19 | 冷链配送 软时间窗 路径优化 | VRPTW ZH->EN | vrp / routing / time_window / r101 / r150 |
+| 20 | 微电网 削峰填谷 光伏储能 | Microgrid ZH->EN | microgrid / dispatch / energy / r040 / r101 / r328 / or_lit |
 
 ## Runner
 

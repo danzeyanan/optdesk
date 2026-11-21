@@ -168,11 +168,10 @@ def node_retrieve(state: ORPathState) -> dict:
 
         art_obj = ks_retrieve(
             query,
-            mode=mode if mode in {"seed", "hybrid", "off"} else "seed",  # type: ignore[arg-type]
+            mode=mode if mode in {"seed", "lexical", "hybrid", "off"} else "seed",  # type: ignore[arg-type]
             topk=5,
             root=home,
             problem_class=pc or None,
-            force_stub=None,  # ORPATH_KNOWLEDGE_EMBED=auto|live|stub
         )
         payload = artifact_to_payload(art_obj)
         payload["index_home"] = str(home)

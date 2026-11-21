@@ -1,31 +1,33 @@
-"""Retrieve CLI + library: seed | hybrid modes → notes/*-retrieval.json."""
+"""Retrieve CLI + library: seed | lexical | hybrid modes → notes/*-retrieval.json."""
 
 from __future__ import annotations
 
 import argparse
 import json
+import os
+import re
 import sys
 from pathlib import Path
-from typing import Any, Literal
+from typing import Any
 
 from knowledge_svc.bm25_index import BM25Index
 from knowledge_svc.chunk_schema import (
+    KnowledgeMode,
     RetrievalArtifact,
     RetrievalHit,
+    repo_root,
     write_json,
 )
-from knowledge_svc.embed_siliconflow import resolve_embed_mode
+from knowledge_svc.env_utils import resolve_knowledge_profile
 from knowledge_svc.fts_index import FTSIndex
-from knowledge_svc.lightrag_adapter import LightRAGAdapter
+from knowledge_svc.ingest import fingerprint_path, index_fingerprint_str
+from knowledge_svc.query_expand import expand_query
 from knowledge_svc.rrf_fuse import (
     DEFAULT_W_LEXICAL,
     DEFAULT_W_SEMANTIC,
-    fuse_semantic_lexical,
-    merge_lexical,
+    merge_lexical_expanded,
 )
 from knowledge_svc.seed_graph_query import query_all_classes, query_by_class
-
-KnowledgeMode = Literal["off", "seed", "hybrid"]
 
 
 def retrieve(
@@ -41,13 +43,13 @@ def retrieve(
     embed_mode: str | None = None,
     embed_fn=None,
 ) -> RetrievalArtifact:
-    """Run retrieval; empty hits stay empty (no fabricated cites).
+    """Run bilingual lexical retrieval (BM25 + FTS5 + ZH->EN OR expansion + Seed).
 
-    embed_mode / ORPATH_KNOWLEDGE_EMBED: auto|live|stub
-    force_stub=True forces stub; False tries live; None uses env auto.
+    Legacy kwargs (w_semantic, w_lexical, force_stub, embed_mode, embed_fn) are
+    accepted as compatibility no-ops; ``hybrid`` and ``lexical`` run the same
+    zero-embedding pipeline.
     """
-    from knowledge_svc.chunk_schema import repo_root
-
+    del w_semantic, w_lexical, force_stub, embed_mode, embed_fn
     root = root or repo_root()
     q = (query or "").strip()
     seed_facts: list[dict[str, Any]] = []
@@ -91,51 +93,58 @@ def retrieve(
             query=q, knowledge_mode="seed", hits=hits, seed_facts=seed_facts
         )
 
-    # hybrid
     bm25 = BM25Index(root=root)
     bm25.load()
     fts = FTSIndex(root=root)
-    rag = LightRAGAdapter(
-        root=root,
-        force_stub=force_stub,
-        embed_fn=embed_fn,
-        embed_mode=embed_mode,
-    )
 
-    bm25_hits = bm25.search(q, topk=max(topk * 3, 10)) if q else []
-    fts_hits = fts.search(q, topk=max(topk * 3, 10)) if q else []
-    lex = merge_lexical(bm25_hits, fts_hits, topk=max(topk * 3, 15))
-    sem = rag.search(q, topk=max(topk * 3, 10)) if q else []
-    fused = fuse_semantic_lexical(
-        sem,
-        lex,
-        w_semantic=w_semantic,
-        w_lexical=w_lexical,
+    expanded_q, expanded_terms = expand_query(q, problem_class=problem_class) if q else ("", [])
+    fetch_k = max(topk * 3, 12)
+    bm25_raw = bm25.search(q, topk=fetch_k) if q else []
+    has_cjk = bool(re.search(r"[\u4e00-\u9fff]", q)) if q else False
+    if expanded_terms:
+        if has_cjk:
+            # Isolate English OR terms from raw CJK tokens whose high corpus IDF skews English papers out.
+            bm25_exp_q = " ".join([*re.findall(r"[A-Za-z0-9_]+", q), *expanded_terms])
+            w_raw, w_exp, w_fts = 0.65, 0.95, 0.90
+        else:
+            bm25_exp_q = expanded_q
+            w_raw, w_exp, w_fts = 1.0, 0.6, 0.8
+        bm25_exp = bm25.search(bm25_exp_q, topk=fetch_k)
+    else:
+        bm25_exp = []
+        w_raw, w_exp, w_fts = 1.0, 0.0, 0.8
+    fts_hits = fts.search(expanded_q or q, topk=fetch_k) if q else []
+    fused = merge_lexical_expanded(
+        bm25_raw,
+        bm25_exp,
+        fts_hits,
+        w_raw=w_raw,
+        w_expanded=w_exp,
+        w_fts=w_fts,
         topk=topk,
     )
+
+    active_mode: KnowledgeMode = "lexical" if mode == "lexical" else "hybrid"
     art = RetrievalArtifact(
         query=q,
-        knowledge_mode="hybrid",
+        knowledge_mode=active_mode,
         hits=fused,
         seed_facts=seed_facts,
     )
-    # attach embed diagnostics on instance for callers
-    art.embed_mode = rag.embed_mode  # type: ignore[attr-defined]
-    art.embed_meta = rag.embed_meta  # type: ignore[attr-defined]
-    art.semantic_mode = rag.mode  # type: ignore[attr-defined]
+    art.retrieval_engine = "lexical_bilingual"  # type: ignore[attr-defined]
+    art.expanded_terms = expanded_terms  # type: ignore[attr-defined]
+    art.embed_mode = "disabled"  # type: ignore[attr-defined]
+    art.embed_meta = {"mode": "disabled", "engine": "lexical_bilingual"}  # type: ignore[attr-defined]
+    art.semantic_mode = "disabled"  # type: ignore[attr-defined]
+    prof, pmeta = resolve_knowledge_profile()
+    art.profile = prof  # type: ignore[attr-defined]
+    art.profile_meta = pmeta  # type: ignore[attr-defined]
     try:
-        from knowledge_svc.embed_siliconflow import resolve_knowledge_profile
-        from knowledge_svc.ingest import fingerprint_path, index_fingerprint_str
-        import json as _json
-
-        prof, pmeta = resolve_knowledge_profile()
-        art.profile = prof  # type: ignore[attr-defined]
-        art.profile_meta = pmeta  # type: ignore[attr-defined]
         fp_path = fingerprint_path(root)
         if fp_path.is_file():
-            fp = _json.loads(fp_path.read_text(encoding="utf-8"))
+            fp = json.loads(fp_path.read_text(encoding="utf-8"))
             art.index_fingerprint = index_fingerprint_str(fp)  # type: ignore[attr-defined]
-    except Exception:
+    except (OSError, json.JSONDecodeError):
         pass
     return art
 
@@ -143,6 +152,8 @@ def retrieve(
 def artifact_to_payload(art: RetrievalArtifact) -> dict[str, Any]:
     payload = art.to_dict()
     for key in (
+        "retrieval_engine",
+        "expanded_terms",
         "embed_mode",
         "embed_meta",
         "semantic_mode",
@@ -174,12 +185,12 @@ def write_retrieval_artifact(path: Path, artifact: RetrievalArtifact) -> Path:
 
 
 def main(argv: list[str] | None = None) -> int:
-    p = argparse.ArgumentParser(description="OR-Path knowledge retrieve")
+    p = argparse.ArgumentParser(description="OR-Path bilingual lexical knowledge retrieve")
     p.add_argument("--query", required=True, help="Search query")
     p.add_argument("--topk", type=int, default=5)
     p.add_argument(
         "--mode",
-        choices=["seed", "hybrid", "off"],
+        choices=["seed", "lexical", "hybrid", "off"],
         default="hybrid",
     )
     p.add_argument("--class", dest="problem_class", default=None)
@@ -188,36 +199,25 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--w-lexical", type=float, default=DEFAULT_W_LEXICAL)
     p.add_argument(
         "--embed-mode",
-        choices=["auto", "live", "stub"],
+        choices=["auto", "live", "stub", "disabled"],
         default=None,
-        help="Override ORPATH_KNOWLEDGE_EMBED",
+        help="Deprecated no-op flag kept for CLI compatibility",
     )
     p.add_argument(
         "--profile",
-        choices=["demo", "research"],
+        choices=["demo", "research", "lexical"],
         default=None,
         help="Override ORPATH_KNOWLEDGE_PROFILE",
     )
     p.add_argument(
         "--force-stub",
         action="store_true",
-        help="Force stub embeddings (legacy)",
+        help="Deprecated no-op flag kept for compatibility",
     )
     args = p.parse_args(argv)
 
     if args.profile:
-        import os
-
         os.environ["ORPATH_KNOWLEDGE_PROFILE"] = args.profile
-
-    emb = args.embed_mode
-    force_stub: bool | None = True if args.force_stub else None
-    if emb == "stub":
-        force_stub = True
-    elif emb == "live":
-        force_stub = False
-    elif emb == "auto":
-        force_stub = None
 
     try:
         art = retrieve(
@@ -225,22 +225,12 @@ def main(argv: list[str] | None = None) -> int:
             mode=args.mode,
             topk=args.topk,
             problem_class=args.problem_class,
-            w_semantic=args.w_semantic,
-            w_lexical=args.w_lexical,
-            force_stub=force_stub,
-            embed_mode=None if emb in (None, "auto") else emb,
         )
     except Exception as e:
         print(f"retrieve failed: {e}", file=sys.stderr)
         return 2
 
     payload = artifact_to_payload(art)
-    if emb is None and force_stub is None:
-        # ensure field always present for hybrid
-        if args.mode == "hybrid" and "embed_mode" not in payload:
-            mode_r, meta = resolve_embed_mode()
-            payload["embed_mode"] = mode_r
-            payload["embed_meta"] = meta
     text = json.dumps(payload, indent=2, ensure_ascii=False)
     if args.out:
         write_json(args.out, payload)

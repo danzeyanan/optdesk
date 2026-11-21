@@ -333,14 +333,14 @@ def export_paper_markdown(output_path: str, content: str) -> str:
 
 @tool
 def search_or_knowledge(query: str, topk: int = 5) -> str:
-    """Search the OR-Path local knowledge base (RAG) for algorithms, theorems, and modeling patterns.
+    """Search the OR-Path local knowledge base via bilingual lexical retrieval (BM25 + FTS5 + ZH->EN OR expansion).
 
     Args:
-        query: Keywords or conceptual question (e.g. 'JSSP Taillard benchmark', 'cutting stock column generation').
+        query: Exact OR terms, solvers, or Chinese/English problem keywords (e.g. 'JSSP setup time', '冷链 时间窗').
         topk: Maximum number of retrieved hits (1-20).
 
     Returns:
-        JSON string containing query, mode, hits (snippet, source_path, score), and seed_facts.
+        JSON string containing query, knowledge_mode, hits (snippet, source_path, score), and seed_facts.
     """
     try:
         from knowledge_svc.retrieve import retrieve

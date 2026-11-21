@@ -88,10 +88,40 @@ def merge_lexical(
     *,
     topk: int = 20,
 ) -> list[RetrievalHit]:
-    """Merge BM25 + FTS as equal-weight lexical pool before hybrid RRF."""
+    """Merge BM25 + FTS as equal-weight lexical pool."""
     return rrf_fuse(
         [list(bm25_hits), list(fts_hits)],
         weights=[1.0, 1.0],
+        topk=topk,
+        backend="rrf",
+    )
+
+
+def merge_lexical_expanded(
+    bm25_raw_hits: Sequence[RetrievalHit],
+    bm25_expanded_hits: Sequence[RetrievalHit],
+    fts_hits: Sequence[RetrievalHit],
+    *,
+    w_raw: float = 1.0,
+    w_expanded: float = 0.7,
+    w_fts: float = 0.8,
+    k: int = DEFAULT_K,
+    topk: int = 20,
+) -> list[RetrievalHit]:
+    """Fuse raw BM25, bilingual-expanded BM25, and FTS5 lists with configurable weights."""
+    pairs: list[tuple[list[RetrievalHit], float]] = []
+    if bm25_raw_hits:
+        pairs.append((list(bm25_raw_hits), float(w_raw)))
+    if bm25_expanded_hits:
+        pairs.append((list(bm25_expanded_hits), float(w_expanded)))
+    if fts_hits:
+        pairs.append((list(fts_hits), float(w_fts)))
+    if not pairs:
+        return []
+    return rrf_fuse(
+        [lst for lst, _w in pairs],
+        weights=[w for _lst, w in pairs],
+        k=k,
         topk=topk,
         backend="rrf",
     )

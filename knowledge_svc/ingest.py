@@ -1,12 +1,13 @@
-"""Dual-write ingest: same chunk_id → BM25 + FTS + LightRAG/stub.
+"""Dual-write ingest: same chunk_id → BM25 + SQLite FTS5.
 
-v3 Phase3: incremental skip when corpus fingerprints unchanged (--clear forces full).
+Incremental skip when corpus fingerprints unchanged (--clear forces full).
 """
 from __future__ import annotations
 
 import argparse
 import hashlib
 import json
+import os
 import sys
 import time
 from pathlib import Path
@@ -22,9 +23,8 @@ from knowledge_svc.chunk_schema import (
     write_chunks_jsonl,
     write_json,
 )
-from knowledge_svc.embed_siliconflow import resolve_embed_mode, resolve_knowledge_profile
+from knowledge_svc.env_utils import resolve_knowledge_profile
 from knowledge_svc.fts_index import FTSIndex
-from knowledge_svc.lightrag_adapter import LightRAGAdapter
 
 
 def default_chunks_jsonl(root: Path | None = None) -> Path:
@@ -127,27 +127,20 @@ def ingest_chunks(
     fingerprint: dict[str, Any] | None = None,
     incremental_meta: dict[str, Any] | None = None,
 ) -> dict:
-    """Dual-write chunks to BM25, FTS5, and semantic adapter."""
+    """Dual-write chunks to BM25 and SQLite FTS5 (no embeddings)."""
+    del force_stub, embed_mode, embed_fn  # deprecated compatibility no-ops
     root = root or repo_root()
     bm25 = BM25Index(root=root)
     fts = FTSIndex(root=root)
-    rag = LightRAGAdapter(
-        root=root,
-        force_stub=force_stub,
-        embed_fn=embed_fn,
-        embed_mode=embed_mode,
-    )
 
     if clear:
         bm25.clear()
         fts.clear()
-        rag.clear()
 
     chunk_list = list(chunks)
     n_bm25 = bm25.add_chunks(chunk_list)
     bm25.save()
     n_fts = fts.add_chunks(chunk_list)
-    n_rag = rag.add_chunks(chunk_list)
 
     out_jsonl = persist_jsonl or default_chunks_jsonl(root)
     existing = {c.chunk_id: c for c in read_chunks_jsonl(out_jsonl)}
@@ -164,10 +157,11 @@ def ingest_chunks(
         "n_chunks": len(chunk_list),
         "bm25": n_bm25,
         "fts": n_fts,
-        "semantic": n_rag,
-        "semantic_mode": rag.mode,
-        "embed_mode": rag.embed_mode,
-        "embed_meta": rag.embed_meta,
+        "semantic": 0,
+        "semantic_mode": "disabled",
+        "embed_mode": "disabled",
+        "retrieval_engine": "lexical_bilingual",
+        "embed_meta": {"mode": "disabled", "engine": "lexical_bilingual"},
         "chunks_jsonl": str(out_jsonl),
         "chunk_ids": [c.chunk_id for c in chunk_list],
         "index_fingerprint": index_fingerprint_str(fingerprint),
@@ -210,19 +204,16 @@ def ingest_corpus(
         and default_chunks_jsonl(root).is_file()
     ):
         existing = list(read_chunks_jsonl(default_chunks_jsonl(root)))
-        # still resolve embed mode for honest reporting
-        mode, meta = resolve_embed_mode(embed_mode)
-        if force_stub is True:
-            mode, meta = "stub", {**meta, "forced_stub": True}
         elapsed = time.perf_counter() - t0
         return {
             "n_chunks": len(existing),
             "bm25": 0,
             "fts": 0,
             "semantic": 0,
-            "semantic_mode": "skipped",
-            "embed_mode": mode,
-            "embed_meta": meta,
+            "semantic_mode": "disabled",
+            "embed_mode": "disabled",
+            "retrieval_engine": "lexical_bilingual",
+            "embed_meta": {"mode": "disabled", "engine": "lexical_bilingual"},
             "chunks_jsonl": str(default_chunks_jsonl(root)),
             "chunk_ids": [c.chunk_id for c in existing[:20]],
             "index_fingerprint": index_fingerprint_str(fp),
@@ -256,23 +247,23 @@ def ingest_corpus(
 
 
 def main(argv: list[str] | None = None) -> int:
-    p = argparse.ArgumentParser(description="Ingest corpus/md into hybrid indexes")
+    p = argparse.ArgumentParser(description="Ingest corpus/md into BM25 + FTS5 lexical indexes")
     p.add_argument("--corpus", type=Path, default=None, help="Corpus directory")
     p.add_argument("--clear", action="store_true", help="Clear indexes first (full rebuild)")
     p.add_argument("--jsonl", type=Path, default=None, help="Chunks JSONL path")
     p.add_argument(
         "--embed-mode",
-        choices=["auto", "live", "stub"],
+        choices=["auto", "live", "stub", "disabled"],
         default=None,
-        help="Override ORPATH_KNOWLEDGE_EMBED (default auto / research profile)",
+        help="Deprecated no-op flag kept for CLI compatibility",
     )
     p.add_argument(
         "--profile",
-        choices=["demo", "research"],
+        choices=["demo", "research", "lexical"],
         default=None,
         help="Override ORPATH_KNOWLEDGE_PROFILE",
     )
-    p.add_argument("--force-stub", action="store_true", help="Force stub embeddings")
+    p.add_argument("--force-stub", action="store_true", help="Deprecated no-op flag kept for compatibility")
     p.add_argument(
         "--no-incremental",
         action="store_true",
@@ -281,28 +272,15 @@ def main(argv: list[str] | None = None) -> int:
     args = p.parse_args(argv)
 
     if args.profile:
-        import os
-
         os.environ["ORPATH_KNOWLEDGE_PROFILE"] = args.profile
-
-    emb = args.embed_mode
-    force_stub: bool | None = True if args.force_stub else None
-    if emb == "stub":
-        force_stub = True
-    elif emb == "live":
-        force_stub = False
-    elif emb == "auto":
-        force_stub = None
 
     try:
         result = ingest_corpus(
             corpus_dir=args.corpus,
             clear=args.clear,
-            force_stub=force_stub,
-            embed_mode=None if emb in (None, "auto") else emb,
             incremental=not args.no_incremental,
         )
-        prof, pmeta = resolve_knowledge_profile()
+        prof, pmeta = resolve_knowledge_profile(args.profile)
         result["profile"] = prof
         result["profile_meta"] = pmeta
         if args.jsonl:

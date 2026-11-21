@@ -102,3 +102,9 @@ eval_or_bench/**/__pycache__/
 eval_or_bench/__pycache__/
 
 /docs/_deprecated/tasks/
+
+# Local test suites — kept locally, not uploaded to GitHub
+test_*.py
+**/test_*.py
+conftest.py
+**/conftest.py

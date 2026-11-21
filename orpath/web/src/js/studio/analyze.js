@@ -159,7 +159,7 @@ function renderStudioAnalysisCard(ana) {
     kBanner.innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:6px">
         <strong style="font-size:12.5px;color:var(--ink)">建模方法与参考先验（勾选条目将参与建模与论文引用）</strong>
-        <span style="font-size:10px;font-family:var(--mono);background:var(--surface-2);color:var(--ink-60);border:1px solid var(--border);padding:2px 7px;border-radius:4px">Hybrid BM25 + bge-m3</span>
+        <span style="font-size:10px;font-family:var(--mono);background:var(--surface-2);color:var(--ink-60);border:1px solid var(--border);padding:2px 7px;border-radius:4px">BM25 + FTS5 · 双语词法</span>
       </div>
       ${kSkills.filter(sk => !["or-numbers-truth", "or-verify", "or-paper-sop", "or-reviewer"].includes(String(sk.id || ""))).length > 0 ? `
         <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px">

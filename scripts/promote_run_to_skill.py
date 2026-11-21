@@ -354,7 +354,6 @@ def write_lesson(root: Path, meta: dict[str, Any], *, skill_name: str) -> Path:
 def run_export_ingest(root: Path, *, py: Path, do_ingest: bool) -> dict[str, Any]:
     env = {k: v for k, v in __import__("os").environ.items() if k not in ("PYTHONPATH", "PYTHONHOME")}
     env["PYTHONNOUSERSITE"] = "1"
-    env["ORPATH_KNOWLEDGE_EMBED"] = env.get("ORPATH_KNOWLEDGE_EMBED") or "stub"
     out: dict[str, Any] = {}
     r1 = subprocess.run(
         [str(py), str(root / "scripts" / "export_agent_knowledge_corpus.py"), "--clear-exports"],
@@ -377,8 +376,6 @@ def run_export_ingest(root: Path, *, py: Path, do_ingest: bool) -> dict[str, Any
                 str(py),
                 "-m",
                 "knowledge_svc.ingest",
-                "--embed-mode",
-                "stub",
                 "--no-incremental",
             ],
             cwd=str(root),

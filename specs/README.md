@@ -39,7 +39,7 @@
 | **[`contracts.md`](contracts.md)** | JSON 输入/输出契约（Problem / Schema / Solution） | 变动数据通信格式前 |
 | **[`engineering-hygiene.md`](engineering-hygiene.md)** | 编码规范、Git 卫生与大模型辅助开发自律 | 编写代码与提交 Git 仓库前 |
 | **[`gates-and-dod.md`](gates-and-dod.md)** | 全量回归门禁定义与 Definition of Done 准则 | 任务收尾与版本发布前 |
-| **[`knowledge-and-retrieval.md`](knowledge-and-retrieval.md)** | 本地 ONNX `bge-m3` + BM25 混合检索与 Skills 知识库 | 修改运筹技能库或知识向量化前 |
+| **[`knowledge-and-retrieval.md`](knowledge-and-retrieval.md)** | 零向量双语词法检索（BM25 + FTS5 + OR 扩写）与 Skills 知识库 | 修改运筹技能库或检索模块前 |
 | **[`memory.md`](memory.md)** | L0–L1 任务工件沉淀、禁止存储口头假最优解 | 处理工作流持久化与上下文缓存前 |
 | **[`human-steer-and-pi-guidance.md`](human-steer-and-pi-guidance.md)** | Web Studio 人机协同交互确认与断点控制规范 | 调整参数覆盖弹窗或离线人控机制前 |
 | **[`product-scope.md`](product-scope.md)** | 业务能力边界、宣称天花板与技术限制说明 | 对外宣称能力或编写里程碑前 |

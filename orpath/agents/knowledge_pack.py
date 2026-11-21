@@ -552,31 +552,30 @@ def _retrieve_fast_or_hybrid(
     home: Path,
     topk: int = 5,
 ) -> dict[str, Any]:
-    """Run hybrid retrieval if vector sidecar/cache is warm; otherwise <15ms FTS+Seed."""
+    """Run <15ms bilingual lexical retrieval (BM25 + FTS5 + Seed); fallback to FTS."""
     mode_env = (os.environ.get("ORPATH_KNOWLEDGE_MODE") or "hybrid").strip().lower()
     if mode_env == "off":
         return {"query": query, "knowledge_mode": "off", "hits": [], "seed_facts": []}
 
     fetch_k = max(topk * 4, 15)
-    npy_sidecar = home / "knowledge" / "lightrag_ws" / "semantic_stub" / "stub_vectors.npy"
     try:
-        if mode_env == "seed" or npy_sidecar.is_file():
-            from knowledge_svc.retrieve import artifact_to_payload, retrieve as ks_retrieve
+        from knowledge_svc.retrieve import artifact_to_payload, retrieve as ks_retrieve
 
-            art = ks_retrieve(
-                query,
-                mode="seed" if mode_env == "seed" else "hybrid",
-                topk=fetch_k,
-                root=home,
-                problem_class=problem_class or None,
-            )
-            payload = artifact_to_payload(art)
-            payload["hits"] = _filter_hits_by_domain(list(payload.get("hits") or []), problem_class, home, topk)
-            return payload
+        target_mode = "seed" if mode_env == "seed" else ("lexical" if mode_env == "lexical" else "hybrid")
+        art = ks_retrieve(
+            query,
+            mode=target_mode,  # type: ignore[arg-type]
+            topk=fetch_k,
+            root=home,
+            problem_class=problem_class or None,
+        )
+        payload = artifact_to_payload(art)
+        payload["hits"] = _filter_hits_by_domain(list(payload.get("hits") or []), problem_class, home, topk)
+        return payload
     except Exception:
         pass
 
-    # Ultra-fast cold path (<15ms) via SQLite FTS5 + Seed Graph
+    # Fallback cold path via SQLite FTS5 + Seed Graph
     hits_dict: list[dict[str, Any]] = []
     seed_facts: list[dict[str, Any]] = []
     try:
@@ -595,7 +594,7 @@ def _retrieve_fast_or_hybrid(
         seed_facts = []
     return {
         "query": query,
-        "knowledge_mode": "hybrid_fts_fast",
+        "knowledge_mode": "lexical_fts_fallback",
         "hits": _filter_hits_by_domain(hits_dict, problem_class, home, topk),
         "seed_facts": seed_facts,
     }

@@ -57,7 +57,7 @@ case "$CMD" in
     ./orpath.sh validate               独立物理与数学重算验证器 (Numbers Truth)
     ./orpath.sh doctor                 运行 Python 环境、求解器与工作台健康检查
     ./orpath.sh setup                  初始化虚拟环境、释放演示种子并运行 doctor
-    ./orpath.sh knowledge-sync         同步本地混合知识库 (BM25 + ONNX bge-m3)
+    ./orpath.sh knowledge-sync         同步本地词法知识库 (BM25 + FTS5 双语词法)
     ./orpath.sh test                   运行核心单元测试套件 (pytest tools/)
 ======================================================================
 EOF

@@ -11,7 +11,7 @@ from typing import Any, Iterable, Sequence
 from knowledge_svc.chunk_schema import Chunk, RetrievalHit, knowledge_dir, snippet
 
 
-_TOKEN_RE = re.compile(r"[A-Za-z0-9_]+|[\u4e00-\u9fff]")
+_TOKEN_RE = re.compile(r"[A-Za-z0-9_]+|[\u4e00-\u9fff]+")
 
 # Process-level mtime-invalidated cache: resolved_meta_path -> (sig, chunk_ids, texts, meta, bm25_obj, postings)
 _BM25_CACHE: dict[Path, tuple[tuple[int, int, int, int], list[str], list[str], dict[str, dict[str, Any]], Any, dict[str, list[tuple[int, float]]]]] = {}
@@ -33,9 +33,11 @@ def _build_postings(bm25_obj: Any) -> dict[str, list[tuple[int, float]]]:
     for idx, freqs in enumerate(doc_freqs):
         dl_norm = k1 * (1.0 - b + b * (float(doc_len[idx]) / avgdl))
         for term, tf in freqs.items():
-            term_idf = float(idf.get(term, 0.0))
-            if term_idf == 0.0 or not tf:
+            if not tf:
                 continue
+            raw_idf = float(idf.get(term, 0.0))
+            # Small corpora (N <= 2) yield 0 or negative Okapi IDF; keep exact term matches > 0.
+            term_idf = raw_idf if raw_idf > 0.0 else 0.1
             contrib = term_idf * (float(tf) * (k1 + 1.0)) / (float(tf) + dl_norm)
             if contrib != 0.0:
                 postings.setdefault(term, []).append((idx, contrib))
@@ -55,8 +57,56 @@ def _bm25_disk_sig(meta_path: Path, pkl_path: Path) -> tuple[int, int, int, int]
     return (ms.st_mtime_ns, ms.st_size, p_m, p_s)
 
 
+def _light_en_stem(word: str) -> str | None:
+    """Return a lightweight inflectional stem for a lowercase ASCII word, or None."""
+    if len(word) < 4 or not (word.isascii() and word.isalpha()):
+        return None
+    stem = word
+    if stem.endswith("ies") and len(stem) > 4:
+        stem = stem[:-3] + "y"
+    elif stem.endswith("ing") and len(stem) > 5:
+        stem = stem[:-3]
+        if (
+            len(stem) >= 4
+            and stem[-1] == stem[-2]
+            and stem[-1] not in ("l", "s", "z", "f", "e", "o")
+        ):
+            stem = stem[:-1]
+    elif stem.endswith("ed") and len(stem) > 4:
+        stem = stem[:-2]
+        if (
+            len(stem) >= 4
+            and stem[-1] == stem[-2]
+            and stem[-1] not in ("l", "s", "z", "f", "e", "o")
+        ):
+            stem = stem[:-1]
+    elif stem.endswith(("shes", "ches", "xes", "zes", "ses")) and len(stem) > 4:
+        stem = stem[:-2]
+    elif stem.endswith("s") and not stem.endswith(("ss", "us", "is")):
+        stem = stem[:-1]
+
+    if stem.endswith("e") and not stem.endswith("ee") and len(stem) >= 5:
+        stem = stem[:-1]
+    if len(stem) < 3 or stem == word:
+        return None
+    return stem
+
+
 def tokenize(text: str) -> list[str]:
-    return [t.lower() for t in _TOKEN_RE.findall(text or "")]
+    tokens: list[str] = []
+    for seg in _TOKEN_RE.findall(text or ""):
+        if seg[0].isascii():
+            w = seg.lower()
+            tokens.append(w)
+            stem = _light_en_stem(w)
+            if stem is not None:
+                tokens.append(stem)
+        else:
+            # Emit unigrams + bigrams for CJK runs to strengthen phrase precision.
+            tokens.extend(seg)
+            if len(seg) >= 2:
+                tokens.extend(seg[i : i + 2] for i in range(len(seg) - 1))
+    return tokens
 
 
 class BM25Index:
@@ -203,13 +253,12 @@ class BM25Index:
                 if plist:
                     for idx, contrib in plist:
                         acc[idx] = acc.get(idx, 0.0) + contrib
-            if acc:
-                ranked = sorted(acc.items(), key=lambda x: (x[1], -x[0]), reverse=True)[:k]
-            else:
-                ranked = [(idx, 0.0) for idx in range(min(k, len(self.chunk_ids)))]
+            if not acc:
+                return []
+            ranked = sorted(acc.items(), key=lambda x: (x[1], -x[0]), reverse=True)[:k]
         else:
             scores = self._bm25.get_scores(toks)
-            ranked = sorted(enumerate(scores), key=lambda x: float(x[1]), reverse=True)[:k]
+            ranked = [(idx, float(sc)) for idx, sc in sorted(enumerate(scores), key=lambda x: float(x[1]), reverse=True)[:k] if float(sc) > 0]
         hits: list[RetrievalHit] = []
         for idx, sc in ranked:
             cid = self.chunk_ids[idx]
@@ -224,6 +273,4 @@ class BM25Index:
                     source_path=m.get("source_path"),
                 )
             )
-        # Prefer positive scores; if all zero still return top ranks for debugging recall
-        positive = [h for h in hits if h.score > 0]
-        return positive if positive else hits
+        return [h for h in hits if h.score > 0]

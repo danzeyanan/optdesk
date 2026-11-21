@@ -90,7 +90,7 @@ START
 [ orchestrate ]  (确定性前置探针、装备包选择、复杂度分轨 Tier-A/B/C)
   │
   ▼
-[ retrieve ]  (本地 ONNX bge-m3 + BM25 混合检索知识库与运筹技能)
+[ retrieve ]  (BM25 + FTS5 + 中英运筹扩写检索知识库与运筹技能)
   │
   ▼
 [ research ]  (智能体: or_analyst 读取 profile.json，输出 problem-brief.md)

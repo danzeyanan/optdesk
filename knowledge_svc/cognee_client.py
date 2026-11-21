@@ -17,7 +17,7 @@ import uuid
 from pathlib import Path
 from typing import Any
 
-from knowledge_svc.embed_siliconflow import load_dotenv
+from knowledge_svc.env_utils import load_dotenv
 
 # Patterns that look like authoritative solution dumps (not mere discussion).
 _FORBIDDEN_RE = re.compile(

@@ -36,28 +36,21 @@ def step_seed() -> dict:
 
 
 def step_ingest() -> dict:
-    from knowledge_svc.embed_siliconflow import MockEmbedder
     from knowledge_svc.ingest import ingest_corpus
 
-    # Prefer mock embeddings so smoke is green without cloud
-    emb = MockEmbedder()
-    return ingest_corpus(root=ROOT, clear=True, force_stub=True, embed_fn=emb.embed_texts)
+    return ingest_corpus(root=ROOT, clear=True)
 
 
 def step_retrieve() -> dict:
-    from knowledge_svc.embed_siliconflow import MockEmbedder
     from knowledge_svc.notes_helper import write_retrieval_note
     from knowledge_svc.retrieve import retrieve
 
-    emb = MockEmbedder()
     seed_art = retrieve("tsp ortools", mode="seed", topk=5, problem_class="tsp", root=ROOT)
     hyb_art = retrieve(
         "CVRP capacity OR-Tools vehicle routing",
         mode="hybrid",
         topk=5,
         root=ROOT,
-        force_stub=True,
-        embed_fn=emb.embed_texts,
     )
     note_path = write_retrieval_note(
         "knowledge-smoke",

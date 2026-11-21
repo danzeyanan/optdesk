@@ -28,7 +28,7 @@ START
 [ orchestrate ]  (确定性预检、装备包挂载、复杂度评级 Tier-A / B / C)
   │
   ▼
-[ retrieve_or_seed ]  (本地 ONNX bge-m3 + BM25 检索技能库与建模战法)
+[ retrieve_or_seed ]  (BM25 + FTS5 + 中英运筹扩写 检索技能库与建模战法)
   │
   ▼
 [ research ]  (智能体: or_analyst 分析变量/约束/模型类，生成 problem-brief.md)

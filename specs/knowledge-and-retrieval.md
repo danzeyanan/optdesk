@@ -12,9 +12,10 @@
 docs/papers
   → MinerU Cloud 预处理（语料）
   → chunks (chunk_id)
-       ├─ LightRAG / semantic stub
-       └─ BM25 / FTS5
-  → RRF 融合 → research 消费
+       ├─ BM25 倒排（精确原词 + CJK 二元组，权重 1.0）
+       ├─ BM25 倒排（中英运筹双语扩写，权重 0.7）
+       └─ SQLite FTS5（安全短语/词段词法，权重 0.8）
+  → RRF 融合 → research / preflight knowledge pack 消费
   + 领域种子图 + Cognee（可选 smoke，非主记忆）
 ```
 
@@ -26,31 +27,9 @@ docs/papers
 |----------------|------|
 | off | 无检索；research scale 可 off |
 | seed | 种子图查询 |
-| hybrid | semantic + lexical + RRF |
+| lexical / hybrid | 零向量双语词法（BM25 + FTS5 + `query_expand`）+ RRF |
 
-### 2.1 embed_mode（v2 Phase 2）
-
-### 2.2 knowledge profile + incremental（v3 Phase 3）
-
-| 变量 | 含义 |
-|------|------|
-| `ORPATH_KNOWLEDGE_PROFILE=demo\|research` | `research` 时 embed 默认 auto→live（有 key） |
-| 增量 ingest | corpus 指纹未变则 skip；`--clear` 全量 |
-| 制品 | `index_fingerprint` · `profile` 可出现在 retrieval JSON |
-
-验证：`orpath.bat phase3-live-default-gate`。
-
-### 2.1 embed_mode（v2 Phase 2）
-
-| `ORPATH_KNOWLEDGE_EMBED` | 行为 |
-|--------------------------|------|
-| `auto`（默认） | 有 `SILICONFLOW_API_KEY` → **live** bge-m3；否则 **stub** |
-| `live` | 真 embed；无 key 时降级 stub 并在 meta 标明 |
-| `stub` | MockEmbedder / 哈希向量（CI 与无网） |
-
-retrieval / ingest 制品字段：`embed_mode` · `embed_meta` · `semantic_mode`。  
-验证：`orpath.bat phase2-embed-gate`。  
-**无 key 不得宣称「真语义生产就绪」。**
+> **零向量约定（Plan A）：** 已永久移除 Embedding / LightRAG / `bge-m3` 伪向量层；`hybrid` 作为默认兼容别名与 `lexical` 等价执行，`embed_mode` 统一标注 `"disabled"`，`retrieval_engine` 为 `"lexical_bilingual"`。
 
 Research **必须能读** retrieval 制品路径（mode≠off 时）。
 
@@ -60,11 +39,11 @@ Research **必须能读** retrieval 制品路径（mode≠off 时）。
 
 | 可 | 不可 |
 |----|------|
-| hybrid on preprocessed chunks | LightRAG 直接精通生 PDF 数学 |
+| lexical/hybrid on preprocessed chunks | 外部重向量服务作为离线必选项 |
 | smoke 级 Cognee（旁路） | 生产级企业搜索 / Cognee 主记忆已完成 |
 | 空 hits 保持 [] | 伪造 cite |
 
-RRF 默认权重类：`w_semantic` / `w_lexical`（实现默认以代码为准，变更写本文件）。
+RRF 默认权重类：精确 BM25 (`1.0`) / 扩写 BM25 (`0.7`) / FTS5 (`0.8`)。
 
 ---
 
@@ -83,10 +62,11 @@ RRF 默认权重类：`w_semantic` / `w_lexical`（实现默认以代码为准�
 
 ---
 
-## 6. Embedding
+## 6. 词法扩写（取代 Embedding）
 
-- 硅基 `BAAI/bge-m3` @1024  
-- 无 key 时允许 stub/cosine mock 以保 CI 形  
+- 0-LLM 中英运筹术语双向扩写 + 英文缩写展开（[`knowledge_svc/query_expand.py`](../knowledge_svc/query_expand.py)）  
+- BM25 CJK 连续二元组 + 单字切词（[`knowledge_svc/bm25_index.py`](../knowledge_svc/bm25_index.py)）  
+- 零外部模型依赖、毫秒级确定性召回  
 
 ---
 

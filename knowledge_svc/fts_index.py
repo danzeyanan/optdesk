@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import Iterable
 
 from knowledge_svc.chunk_schema import Chunk, RetrievalHit, knowledge_dir, snippet
+from knowledge_svc.query_expand import extract_fts_terms
 
 
 class FTSIndex:
@@ -36,7 +37,7 @@ class FTSIndex:
                     source_path UNINDEXED,
                     title UNINDEXED,
                     text,
-                    tokenize = 'unicode61'
+                    tokenize = 'porter unicode61'
                 );
                 """
             )
@@ -57,14 +58,13 @@ class FTSIndex:
                 c.close()
 
     def clear(self) -> None:
-        """Clear rows without unlinking DB (Windows file-lock safe)."""
+        """Reset tables without unlinking DB (Windows file-lock safe; upgrades FTS tokenizer)."""
         if not self.db_path.is_file():
             return
         conn = self._connect()
         try:
-            self.ensure_schema(conn)
             try:
-                conn.execute("DELETE FROM chunks_fts")
+                conn.execute("DROP TABLE IF EXISTS chunks_fts")
             except sqlite3.Error:
                 pass
             try:
@@ -72,6 +72,7 @@ class FTSIndex:
             except sqlite3.Error:
                 pass
             conn.commit()
+            self.ensure_schema(conn)
         finally:
             conn.close()
 
@@ -125,7 +126,7 @@ class FTSIndex:
         q = (query or "").strip()
         if not q:
             return []
-        terms = [t for t in q.replace('"', " ").split() if t]
+        terms = extract_fts_terms(q, max_terms=24)
         if not terms:
             return []
         # Read-only query path: never run DDL / commit fsync on search

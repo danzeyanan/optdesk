@@ -10,7 +10,7 @@ from pathlib import Path
 from typing import Any, Iterable, Literal, Mapping
 
 Backend = Literal["lightrag", "bm25", "fts", "seed", "rrf"]
-KnowledgeMode = Literal["off", "seed", "hybrid"]
+KnowledgeMode = Literal["off", "seed", "lexical", "hybrid"]
 
 
 @dataclass
