@@ -33,7 +33,6 @@ INCLUDE_DIRS = [
     "tools",
     "scripts",
     "specs",
-    "fixtures",
     "contracts",
     "templates",
     "knowledge_svc",
@@ -63,6 +62,14 @@ EXCLUDE_DIR_NAMES = {
     "mineru_models",
     "tasks",
     "archive",
+    "_deprecated",
+    "media",
+    "bm25",
+    "fts",
+    "chunks",
+    "mineru_out",
+    "lightrag_ws",
+    "inbox_pdf",
 }
 
 # Only skip these when they are top-level workdir dirs (not demo/seed/**)
@@ -73,6 +80,10 @@ EXCLUDE_FILE_NAMES = {
     ".env.local",
     "backend.env",
     "nul",
+    "conftest.py",
+    "knowledge_smoke.py",
+    "knowledge_eval.py",
+    "eval_queries.md",
 }
 
 
@@ -121,9 +132,13 @@ def iter_files(root: Path) -> list[Path]:
             parts = rel.parts
             if parts and parts[0] in TOP_LEVEL_SKIP:
                 continue
+            if parts and parts[0] == "demo" and (len(parts) < 2 or parts[1] != "seed"):
+                continue
             if any(should_skip_dir(x) for x in parts):
                 continue
             if p.name in EXCLUDE_FILE_NAMES:
+                continue
+            if p.name.startswith("test_") or p.name.endswith("_test.py"):
                 continue
             if p.suffix == ".pyc":
                 continue
