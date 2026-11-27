@@ -17,7 +17,7 @@
 
 [![OptDesk 演示视频预览](./docs/media/optdesk-demo-preview.gif)](https://github.com/danzeyanan/optdesk/raw/main/docs/media/optdesk-demo.mp4)
 
-> 📺 **完整视频文件**：[`docs/media/optdesk-demo.mp4`](./docs/media/optdesk-demo.mp4)（`17 MB`，`1920×1080`，H.264/AAC）。
+> 📺 **完整视频文件**：[`docs/media/optdesk-demo.mp4`](./docs/media/optdesk-demo.mp4)（`28 MB`，`1920×1080`，H.264/AAC）。
 
 ---
 
