@@ -13,11 +13,11 @@
 
 ## 🎬 完整产品与工程演示视频
 
-点击下方动图可查看或下载 **`1080p` 完整有声演示视频**（04:48，完整演示 2025 数模国赛 A 题导入对齐、快/深双模切换、8 阶段状态流转、6 轮演化抽屉、7 项物理校验、6 章全屏论文审阅、人导断点介入以及 30 秒国一标尺消融对照表）：
+点击下方动图可查看或下载 **`1080p` 完整有声演示视频**（04:39，真人克隆配音版，完整演示 2025 数模国赛 A 题导入对齐、快/深双模切换、新版 Studio 过程监视抽屉实跑加速、8 阶段状态流转、6 轮演化曲线 `25.90 s`、7 项物理校验、6 章论文审阅以及 30 秒国一标尺消融对照表）：
 
 [![OptDesk 演示视频预览](./docs/media/optdesk-demo-preview.gif)](https://github.com/danzeyanan/optdesk/raw/main/docs/media/optdesk-demo.mp4)
 
-> 📺 **完整视频文件**：[`docs/media/optdesk-demo.mp4`](./docs/media/optdesk-demo.mp4)（`22 MB`，`1920×1080`，H.264/AAC）。
+> 📺 **完整视频文件**：[`docs/media/optdesk-demo.mp4`](./docs/media/optdesk-demo.mp4)（`17 MB`，`1920×1080`，H.264/AAC）。
 
 ---
 

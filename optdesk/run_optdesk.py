@@ -248,6 +248,9 @@ def cmd_run(args: argparse.Namespace) -> int:
             run_mode_val = str(getattr(args, "run_mode", "deep") or "deep").strip().lower()
             if run_mode_val not in {"fast", "deep"}:
                 run_mode_val = "deep"
+            deep_rounds_arg = getattr(args, "deep_rounds", None)
+            if deep_rounds_arg is not None:
+                os.environ["OPTDESK_DEEP_MIN_ROUNDS"] = str(int(deep_rounds_arg))
             sp_arg = getattr(args, "skip_paper", None)
             skip_paper_val = bool(sp_arg) if sp_arg is not None else (run_mode_val == "fast")
             initial = _default_initial(
@@ -650,6 +653,12 @@ def main() -> int:
             help="execution mode: fast (single-agent + optional skip paper) or deep",
         )
         sp.add_argument(
+            "--deep-rounds",
+            type=int,
+            default=None,
+            help="target evolution rounds for deep mode (1..10; overrides OPTDESK_DEEP_MIN_ROUNDS)",
+        )
+        sp.add_argument(
             "--skip-paper",
             action="store_true",
             default=None,
@@ -727,6 +736,7 @@ def main() -> int:
     p.add_argument("--is-replay", action="store_true")
     p.add_argument("--fixture-ref", default="")
     p.add_argument("--run-mode", choices=("fast", "deep"), default="deep")
+    p.add_argument("--deep-rounds", type=int, default=None)
     p.add_argument("--skip-paper", action="store_true", default=None)
     p.add_argument("--no-skip-paper", dest="skip_paper", action="store_false")
 

@@ -101,10 +101,14 @@ def get_chat_model(
     spec = _PROVIDER_DEFAULTS[provider]
 
     api_key = (os.environ.get(spec["api_key_env"]) or "").strip()
+    base_url = (os.environ.get(spec["base_url_env"]) or "").strip() or spec["base_url"]
+    if not api_key and provider == "deepseek":
+        openai_key = (os.environ.get("OPENAI_API_KEY") or "").strip()
+        if openai_key:
+            api_key = openai_key
+            base_url = (os.environ.get("OPENAI_BASE_URL") or "").strip() or base_url
     if not api_key:
         api_key = "mock_key"
-
-    base_url = (os.environ.get(spec["base_url_env"]) or "").strip() or spec["base_url"]
 
     req_timeout = timeout
     if req_timeout is None:
@@ -117,22 +121,28 @@ def get_chat_model(
     if not effective_model and api_key != "mock_key":
         effective_model = (
             os.environ.get(spec.get("model_env", ""))
+            or os.environ.get("OPENAI_MODEL")
             or os.environ.get("OPTDESK_LLM_MODEL")
             or ""
         ).strip()
     if not effective_model:
         effective_model = spec["model"]
 
+    max_tokens = min(32000, max(256, int(os.environ.get("OPTDESK_LLM_MAX_TOKENS", "8192"))))
     kwargs: dict[str, Any] = {
         "model": effective_model,
         "api_key": api_key,
         "temperature": temperature,
         "request_timeout": req_timeout,
+        "max_tokens": max_tokens,
     }
     if base_url:
         kwargs["base_url"] = base_url
     if http_client is not None:
         kwargs["http_client"] = http_client
+    if provider in {"deepseek", "openai"} and api_key != "mock_key":
+        kwargs.setdefault("streaming", True)
+        kwargs.setdefault("max_retries", 2)
     if provider == "deepseek" and api_key != "mock_key":
         is_flash = "flash" in effective_model.lower()
         thinking_mode = (

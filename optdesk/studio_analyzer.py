@@ -289,8 +289,19 @@ def call_llm_reasoner(
         if not model or model.startswith("deepseek"):
             model = os.environ.get("XFYUN_MODEL") or "spark-x2.6"
     else:
-        base_url = (base_url or os.environ.get("DEEPSEEK_BASE_URL") or "https://api.deepseek.com").rstrip("/")
-        model = model or os.environ.get("DEEPSEEK_MODEL") or os.environ.get("OPTDESK_LLM_MODEL") or "deepseek-reasoner"
+        base_url = (
+            base_url
+            or os.environ.get("DEEPSEEK_BASE_URL")
+            or os.environ.get("OPENAI_BASE_URL")
+            or "https://api.deepseek.com"
+        ).rstrip("/")
+        model = (
+            model
+            or os.environ.get("DEEPSEEK_MODEL")
+            or os.environ.get("OPENAI_MODEL")
+            or os.environ.get("OPTDESK_LLM_MODEL")
+            or "deepseek-reasoner"
+        )
 
     url = f"{base_url}/chat/completions"
 
@@ -330,6 +341,7 @@ def call_llm_reasoner(
             {"role": "user", "content": user_content},
         ],
         "temperature": 0.2,
+        "max_tokens": min(32000, max(256, int(os.environ.get("OPTDESK_LLM_MAX_TOKENS", "8192")))),
         "stream": True,
     }
     if not is_xfyun:
@@ -479,7 +491,11 @@ def call_llm_reasoner(
                         except ValueError:
                             retry_after = None
                 delay = retry_after if (retry_after is not None and retry_after > 0) else base_delay * (2**attempt)
-                time.sleep(min(delay, 30.0))
+                if exc.code == 429:
+                    delay = max(delay, 60.0)
+                    time.sleep(min(delay, 90.0))
+                else:
+                    time.sleep(min(delay, 30.0))
                 continue
             return last_error
         except Exception as exc:
