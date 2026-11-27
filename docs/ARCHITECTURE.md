@@ -10,7 +10,7 @@
 
 ```text
 用户与外部入口
-  ├─ START.bat / START.sh / optdesk.bat / optdesk.sh   ← Web Studio（watch.html + studio.html）& CLI 统一入口
+  ├─ START.bat / START.sh / optdesk.bat / optdesk.sh   ← Web Studio（studio.html，内置过程监视抽屉）& CLI 统一入口
   └─ 案例工作区 OPTDESK_WORKDIR
          inbox/  outputs/  runs/<slug>/  papers/  notes/  memory/
 

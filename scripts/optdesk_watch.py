@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """OptDesk Live Watch HTTP face (V0 Tier-1 + P1 poll + model pref).
 
-  GET  /                         → optdesk/web/watch.html
+  GET  /                         → optdesk/web/studio.html
   GET  /studio                   → optdesk/web/studio.html
   GET  /api/health
   GET  /api/poll
@@ -54,7 +54,7 @@ from optdesk.watch_snapshot import (  # noqa: E402
 )
 
 WEB_DIR = ROOT / "optdesk" / "web"
-HTML_NAME = "watch.html"
+HTML_NAME = "studio.html"
 STUDIO_HTML_NAME = "studio.html"
 DEFAULT_PORT = 8765
 MAX_PORT_TRIES = 20
@@ -641,7 +641,7 @@ class WatchHandler(SimpleHTTPRequestHandler):
             self._sse_loop(slug, thread)
             return
 
-        if path in {"/", "/index.html", "/studio", "/studio.html"}:
+        if path in {"/", "/index.html", "/studio", "/studio.html", "/watch", "/watch.html"}:
             try:
                 sys.path.insert(0, str(ROOT))
                 from optdesk.web.build import build
@@ -649,16 +649,6 @@ class WatchHandler(SimpleHTTPRequestHandler):
             except Exception:
                 pass
             self._send_html_file(WEB_DIR / STUDIO_HTML_NAME)
-            return
-
-        if path in {"/watch", "/watch.html"}:
-            try:
-                sys.path.insert(0, str(ROOT))
-                from optdesk.web.build import build
-                build()
-            except Exception:
-                pass
-            self._send_html_file(WEB_DIR / HTML_NAME)
             return
 
         if path.startswith("/static/") or path.startswith("/src/"):

@@ -1,16 +1,16 @@
-# Watch 前端模块化与 Studio 工作舱实现
+# Studio 工作舱与过程监视抽屉前端架构
 
-本文档说明 `watch.html` 的拆分结构、构建机制以及近期滚轮和卡顿问题的修复细节。
+本文档说明 `studio.html`（含内置过程监视抽屉）的模块化结构、构建机制以及近期滚轮和卡顿问题的修复细节。
 
 ## 1. 为什么拆分
 
-`optdesk/web/watch.html` 之前把所有 CSS、HTML 模版、检视台逻辑和做题工作舱脚本堆在一个文件里，总行数超过 3300 行。
+前端早期将所有 CSS、HTML 模版和工作舱脚本堆在一个大文件里，总行数超过 3300 行。
 单文件过大导致几个实际问题：
-- 修改做题工作舱样式时容易误伤检视台的 8 行网格布局。
+- 修改做题工作舱样式时容易误伤布局与抽屉样式。
 - 门禁检查依赖特定 DOM id 和函数签名，直接在一个大文件里改动很难理清调用链。
 - 难以针对独立模块做静态文件调试。
 
-重构后，源码拆入 `optdesk/web/src/`，并通过构建脚本统一打包为单文件 `watch.html`，既方便平时按模块维护，又确保对现有测试门禁零破坏。
+重构后，源码拆入 `optdesk/web/src/`，并通过构建脚本统一打包为单文件 `studio.html`，旧版独立 `watch.html` 已收敛进 Studio 过程监视抽屉并退役。
 
 ## 2. 源码组织
 
@@ -18,27 +18,23 @@
 optdesk/web/
 ├── src/
 │   ├── css/
-│   │   ├── base.css        # 全局变量、排版重置与 mode-studio / mode-inspector 容器布局
-│   │   ├── studio/         # 做题工作舱专属样式（cards, drawer, layout, pipeline_intake, viz）
-│   │   └── watch/          # 过程检视台样式（layout, panels, workbench）
+│   │   ├── base.css        # 全局变量、排版重置与容器布局
+│   │   └── studio/         # 做题工作舱与过程监视抽屉样式（cards, drawer, layout, pipeline_intake, viz）
 │   ├── html/
-│   │   ├── header.html     # 顶栏导航、双模式切换按钮与状态徽标
-│   │   ├── studio/         # 做题工作舱模板（analysis, drawer, result, shell）
-│   │   └── watch/          # 专家检视台模板与弹窗（modals, shell）
+│   │   ├── header.html     # 顶栏导航、工作台入口与过程监视抽屉切换按钮
+│   │   └── studio/         # 做题工作舱与抽屉模板（analysis, drawer, result, shell）
 │   └── js/
-│       ├── common.js       # 核心工具函数、状态字典与模式切换
+│       ├── common.js       # 核心工具函数与状态字典
 │       ├── intake.js       # 题目导入共用逻辑
-│       ├── studio/         # 做题舱前端逻辑（analyze, boot, drawer, files, result, state, viz）
-│       └── watch/          # 检视台前端逻辑（boot, dialogue, intake_modal, state, timeline, workbench）
+│       └── studio/         # 做题舱与抽屉前端逻辑（analyze, boot, drawer, files, result, state, viz）
 ├── build.py                # 本地构建装配器（比对时间戳按需生成）
-├── studio.html             # 最终生成的 Studio 单文件
-└── watch.html              # 最终生成的 Watch 单文件（提交进仓库，供服务与门禁使用）
+└── studio.html             # 最终生成的 Studio 单文件（提交进仓库，供服务与门禁使用）
 ```
 
 ## 3. 构建与静态服务
 
 打包由 `optdesk/web/build.py` 负责：
-- 依次读取 `src/css/`、`src/html/`、`src/js/` 下的文件，拼接成自包含的 `watch.html`。
+- 依次读取 `src/css/`、`src/html/`、`src/js/` 下的文件，拼接成自包含的 `studio.html`。
 - 如果文件无变化，跳过重新写入；加 `--force` 参数可强制全量刷新。
 - `scripts/optdesk_watch.py` 在收到根路径请求时会自动比对 `src/` 时间戳并按需编译。
 - 服务端同时支持 `/static/css/*` 与 `/static/js/*` 路由，可以直接加载 `src/` 下的独立源文件进行断点调试。

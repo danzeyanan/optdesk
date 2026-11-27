@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Build script for watch.html.
+"""Build script for studio.html.
 
 Assembles modular source files from `optdesk/web/src/` into the standalone
-distribution files `optdesk/web/watch.html` and `optdesk/web/studio.html`.
+distribution file `optdesk/web/studio.html`.
 """
 
 import sys
@@ -10,36 +10,13 @@ from pathlib import Path
 
 WEB_DIR = Path(__file__).resolve().parent
 SRC_DIR = WEB_DIR / "src"
-OUT_FILE = WEB_DIR / "watch.html"
 STUDIO_OUT_FILE = WEB_DIR / "studio.html"
+OUT_FILE = STUDIO_OUT_FILE
 
 SHARED_CSS = [SRC_DIR / "css" / "base.css"]
 SHARED_JS = [SRC_DIR / "js" / "common.js", SRC_DIR / "js" / "intake.js"]
 
 PAGES = {
-    "watch": {
-        "out": OUT_FILE,
-        "title": "OptDesk 实时过程台 · Live Watch",
-        "body_class": "mode-inspector",
-        "css": SHARED_CSS + [
-            SRC_DIR / "css" / "watch" / "layout.css",
-            SRC_DIR / "css" / "watch" / "panels.css",
-            SRC_DIR / "css" / "watch" / "workbench.css",
-        ],
-        "html": [
-            SRC_DIR / "html" / "header.html",
-            SRC_DIR / "html" / "watch" / "shell.html",
-            SRC_DIR / "html" / "watch" / "modals.html",
-        ],
-        "js": SHARED_JS + [
-            SRC_DIR / "js" / "watch" / "state.js",
-            SRC_DIR / "js" / "watch" / "timeline.js",
-            SRC_DIR / "js" / "watch" / "dialogue.js",
-            SRC_DIR / "js" / "watch" / "workbench.js",
-            SRC_DIR / "js" / "watch" / "intake_modal.js",
-            SRC_DIR / "js" / "watch" / "boot.js",
-        ],
-    },
     "studio": {
         "out": STUDIO_OUT_FILE,
         "title": "OptDesk 多智能体运筹优化工作台 · Studio",
@@ -144,15 +121,10 @@ def _assemble_page(spec: dict, force: bool = False) -> Path:
 
 
 def build(force: bool = False) -> Path:
-    built = [
-        _assemble_page(PAGES["watch"], force=force),
-        _assemble_page(PAGES["studio"], force=force),
-    ]
-    return built[0]
+    return _assemble_page(PAGES["studio"], force=force)
 
 
 if __name__ == "__main__":
     force_build = "--force" in sys.argv
-    built_watch = build(force=force_build)
-    print(f"watch.html assembled successfully: {built_watch} ({built_watch.stat().st_size} bytes)")
-    print(f"studio.html assembled successfully: {STUDIO_OUT_FILE} ({STUDIO_OUT_FILE.stat().st_size} bytes)")
+    built_studio = build(force=force_build)
+    print(f"studio.html assembled successfully: {built_studio} ({built_studio.stat().st_size} bytes)")

@@ -93,7 +93,6 @@ def main() -> int:
         "optdesk/studio_analyzer.py",
         "optdesk/watch_snapshot.py",
         "scripts/optdesk_watch.py",
-        "optdesk/web/watch.html",
         "optdesk/web/studio.html",
         "scripts/bootstrap_optdesk.py",
         "VERSION",
