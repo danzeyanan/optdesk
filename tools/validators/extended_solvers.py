@@ -1,4 +1,4 @@
-"""Independent Validators for Extended OR-Path Solvers (Numbers Truth).
+"""Independent Validators for Extended OptDesk Solvers (Numbers Truth).
 
 Verifies solutions independently from the reported envelope data for:
 1. jssp (Job Shop Scheduling)

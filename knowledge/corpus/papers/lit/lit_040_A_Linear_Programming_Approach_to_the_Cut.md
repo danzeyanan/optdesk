@@ -16,7 +16,7 @@
 
 The cutting-stock problem is the problem of filling an order at minimum cost for specified numbers of lengths of material to be cut from given stock lengths of given cost. When expressed as an integer programming problem the large number of variables involved generally makes computation infeasible. This same difficulty persists when only an approximate solution is being sought by linear programming. In this paper, a technique is described for overcoming the difficulty in the linear programming f
 
-## Why in OR-Path corpus
+## Why in OptDesk corpus
 
 Curated from `knowledge/or_papers_top*.json` shortlist for research-context retrieval.
 Solver optima remain solve+validate only.

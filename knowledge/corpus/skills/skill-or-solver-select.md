@@ -8,7 +8,7 @@
 
 ---
 name: or-solver-select
-description: Choose OR-Path solve_mode by problem class — SP networkx, TSP cpsat (+highs), VRP ortools honest non-proven, polyomino adapter, mock for CI.
+description: Choose OptDesk solve_mode by problem class — SP networkx, TSP cpsat (+highs), VRP ortools honest non-proven, polyomino adapter, mock for CI.
 ---
 
 # Solver selection (claim ladder)

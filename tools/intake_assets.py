@@ -1,4 +1,4 @@
-"""Unified structured asset & attachment extractor for OR-Path intake/studio.
+"""Unified structured asset & attachment extractor for OptDesk intake/studio.
 
 Handles `.docx`, `.xlsx`, `.xlsm`, `.pdf`, `.csv`, `.tsv`, `.json`, `.md`, `.txt`
 cleanly across Linux/Windows without ever falling back to raw ZIP binary reads.

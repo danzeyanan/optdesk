@@ -1,9 +1,9 @@
 # Demo seed（默认脸 / M0 回放）
 
-安装或 `orpath setup` 时，会把本目录下的 slug **合并拷贝**到 `ORPATH_WORKDIR`（默认=安装根），让别人也能：
+安装或 `optdesk setup` 时，会把本目录下的 slug **合并拷贝**到 `OPTDESK_WORKDIR`（默认=安装根），让别人也能：
 
 - `START.bat`（或 `./START.sh`）→ 默认 **live-btube** 有过程/数字线索  
-- `orpath.bat watch --slug m0` → 看到 M0 mock 证据串  
+- `optdesk.bat watch --slug m0` → 看到 M0 mock 证据串  
 
 ## 含什么
 
@@ -23,7 +23,7 @@
 
 - seed = **回放快照**，不是「此刻刚 LIVE 完」  
 - 数字以 `*-solution.json` + `*-validate.json`（solve+validate）为准  
-- 重跑 mock：`orpath.bat demo-m0 --slug m0`  
+- 重跑 mock：`optdesk.bat demo-m0 --slug m0`  
 
 ## 导出（作者机）
 

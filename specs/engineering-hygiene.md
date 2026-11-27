@@ -72,7 +72,7 @@
 - **禁止**盲目 `git add -A`  
 - 提交前 `git status` / diff  
 - 大二进制需显式理由  
-- 远端主仓：`lanzaoi/or-path`（public）；可选 `origin-rika`  
+- 远端主仓：`lanzaoi/optdesk`（public）；可选 `origin-rika`  
 - **禁**把 PAT 写进 chat / 提交  
 
 ---

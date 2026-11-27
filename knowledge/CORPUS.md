@@ -10,7 +10,7 @@
 | `.../papers/*.md` (root notes) | Short OR method notes (CG, BFD, ALNS, …) | **117** |
 | `knowledge/corpus/skills/` | Allowlisted skill **search copies** | export via allowlist |
 | `knowledge/corpus/lessons/` | Lesson search copies | seeds + promote |
-| `knowledge/lessons/*.json` | Canonical lessons (`orpath.lesson.v1`) | tracked seeds |
+| `knowledge/lessons/*.json` | Canonical lessons (`optdesk.lesson.v1`) | tracked seeds |
 | `knowledge/or_papers_top500.json` | Bibliography checklist (not fulltext) | meta |
 | `knowledge/export_allowlist.txt` | Which skills may enter RAG | — |
 
@@ -18,15 +18,15 @@
 
 1. RAG is for **Pi research method hints** — not authoritative optima.  
 2. Do not put `solution.json` / objective tours into corpus.  
-3. Product default retrieve mode = **hybrid** (see `ORPATH_KNOWLEDGE_MODE`).  
+3. Product default retrieve mode = **hybrid** (see `OPTDESK_KNOWLEDGE_MODE`).  
 4. Indexes live under install home (`knowledge_svc`); cases only get `notes/*-retrieval.json`.
 
 ## Rebuild
 
 ```bat
-set ORPATH_KNOWLEDGE_PROFILE=research
-orpath.bat knowledge-sync
-orpath.bat knowledge-retrieve --query "cutting stock column generation" --mode hybrid --topk 5
+set OPTDESK_KNOWLEDGE_PROFILE=research
+optdesk.bat knowledge-sync
+optdesk.bat knowledge-retrieve --query "cutting stock column generation" --mode hybrid --topk 5
 ```
 
 ## Not in git (optional local)

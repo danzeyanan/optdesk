@@ -16,7 +16,7 @@
 
 We discuss formulations of integer programs with a huge number of variables and their solution by column generation methods, i.e., implicit pricing of nonbasic variables to generate new columns or to prove LP optimality at a node of the branch-and-bound tree. We present classes of models for which this approach decomposes the problem, provides tighter LP relaxations, and eliminates symmetry. We then discuss computational issues and implementation of column generation, branch-and-bound algorithms
 
-## Why in OR-Path corpus
+## Why in OptDesk corpus
 
 Curated from `knowledge/or_papers_top*.json` shortlist for research-context retrieval.
 Solver optima remain solve+validate only.

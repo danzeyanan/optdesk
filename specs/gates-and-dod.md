@@ -2,20 +2,20 @@
 
 **对齐：** `product-flow-sdd.md`  
 **状态：** v1.0.0 更新  
-**原则：** 全仓验证统一使用 `.venv/bin/pytest tools/ -q -p no:langsmith` 与 `./orpath.sh test`；历史 `scripts/*_gate.py` 脚手架及归档文档已退休清理。
+**原则：** 全仓验证统一使用 `.venv/bin/pytest tools/ -q -p no:langsmith` 与 `./optdesk.sh test`；历史 `scripts/*_gate.py` 脚手架及归档文档已退休清理。
 
 ---
 
 ## 0. 验证总原则
 
 1. 单测非 0 → 不得宣称 PASS  
-2. CI / 离线回归：**强制** `ORPATH_LIVE_SUBAGENT=0`（或显式 `live_subagent=False`）  
+2. CI / 离线回归：**强制** `OPTDESK_LIVE_SUBAGENT=0`（或显式 `live_subagent=False`）  
 3. `HUMAN_REQUIRED` 是可证路径，不是静默成功  
 4. 仅回归绿 ≠ 真实数据端到端交付（Flagship live 交付需真 LLM API + `tools/validate_solution.py` 数值验证）
 
 ```bash
 .venv/bin/pytest tools/ -q -p no:langsmith
-./orpath.sh test
+./optdesk.sh test
 ```
 
 ---
@@ -27,7 +27,7 @@
 | 层级 | 内容 |
 |------|------|
 | **Web Studio** | `START.sh` / `START.bat` 启动一体化工作台与 Live Watch |
-| **CLI / Watch** | `orpath.sh watch` / `orpath.bat watch` + `scripts/orpath_watch_run.py` |
+| **CLI / Watch** | `optdesk.sh watch` / `optdesk.bat watch` + `scripts/optdesk_watch_run.py` |
 | **Core Tests** | `tools/test_phase0_truth_and_assets.py`、`tools/test_phase1_fast_mode.py`、`tools/test_lean_cartridges_and_graph.py`、`tools/test_task51_dimo_mutator.py` |
 
 ---
@@ -44,7 +44,7 @@
 |----|------|-------------|
 | LIVE subagent | 默认 ON | 强制 OFF |
 | Intake | 有源才开 | 可选 / fixture 驱动 |
-| 控制面 | `orpath/graph_product.py` | `pytest tools/` |
+| 控制面 | `optdesk/graph_product.py` | `pytest tools/` |
 
 ---
 

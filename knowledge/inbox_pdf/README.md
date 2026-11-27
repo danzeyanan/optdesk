@@ -1,4 +1,4 @@
-# OR-Path PDF Inbox (`knowledge/inbox_pdf/`)
+# OptDesk PDF Inbox (`knowledge/inbox_pdf/`)
 
 Drop raw Operations Research PDFs here for MinerU / local PDF preprocessing into `knowledge/corpus/papers/_from_mineru/`.
 
@@ -6,10 +6,10 @@ Drop raw Operations Research PDFs here for MinerU / local PDF preprocessing into
 
 ```bash
 # Offline / local PDF text & fixture preprocessing
-./orpath.sh knowledge-preprocess --offline-fixture --no-cloud
+./optdesk.sh knowledge-preprocess --offline-fixture --no-cloud
 
 # Cloud MinerU batch preprocessing (requires MINERU_API_TOKEN in .env)
-./orpath.sh knowledge-mineru --preprocess
+./optdesk.sh knowledge-mineru --preprocess
 ```
 
 ## Pipeline

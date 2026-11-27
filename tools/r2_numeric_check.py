@@ -134,7 +134,7 @@ def check_draft(draft: str, solution: dict) -> list[str]:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="OR-Path R2 numeric check")
+    parser = argparse.ArgumentParser(description="OptDesk R2 numeric check")
     parser.add_argument("--draft", type=Path, required=True)
     parser.add_argument("--solution", type=Path, required=True)
     args = parser.parse_args(argv)

@@ -93,9 +93,9 @@ RRF 默认权重类：精确 BM25 (`1.0`) / 扩写 BM25 (`0.7`) / FTS5 (`0.8`)�
 
 ### 8.1 Skill / Lesson → RAG（Phase 4）
 
-- **命令：** `orpath.bat knowledge-sync`（= allowlist export + ingest --clear）  
+- **命令：** `optdesk.bat knowledge-sync`（= allowlist export + ingest --clear）  
 - **Skill：** 仅 allowlist 中的 `.pi/skills/<name>`；超大文件跳过  
-- **Lesson：** 仅 `orpath.lesson.v1`；拒绝 authoritative objective 字段  
+- **Lesson：** 仅 `optdesk.lesson.v1`；拒绝 authoritative objective 字段  
 - **硬边界：** RAG 副本 **≠** 运行时 skill 加载；数字权威仍 L0 solve+validate  
 
 详见 `memory.md` §4.5。
@@ -114,8 +114,8 @@ M0 可用 `knowledge_mode=seed` 或 off；**不**以 hybrid 云调用为 M0 硬�
 ```bat
 .venv-314\Scripts\python.exe scripts\knowledge_smoke.py --step all
 pytest knowledge_svc/test_knowledge_unit.py -q
-orpath.bat phase3-hybrid-gate
-orpath.bat phase4-knowledge-gate
+optdesk.bat phase3-hybrid-gate
+optdesk.bat phase4-knowledge-gate
 ```
 
 ---

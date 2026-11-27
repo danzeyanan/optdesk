@@ -320,7 +320,7 @@ def solve_sp_via_networkx(problem_id: str) -> dict:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="OR-Path real OR-Tools solver")
+    parser = argparse.ArgumentParser(description="OptDesk real OR-Tools solver")
     parser.add_argument("problem_id")
     parser.add_argument(
         "--class",

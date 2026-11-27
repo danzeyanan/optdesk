@@ -20,7 +20,7 @@ Default benchmark: classic 12-period Wagner-Whitin instance
 ``demands=[20, 50, 10, 50, 50, 10, 20, 40, 30, 30, 20, 40]``, ``K=85``,
 ``h=1`` → known optimal cost ``670.0`` (setup 4×85 = 340 + holding 330).
 
-Output follows the OR-Path "Numbers Truth" envelope (ADR-0002):
+Output follows the OptDesk "Numbers Truth" envelope (ADR-0002):
   problem_id, problem_class="lot_sizing", mode="lot_sizing", status,
   objective, lower_bound, optimality_gap, solver, source, num_periods,
   production (per-period list), inventory (per-period ending stock),
@@ -505,7 +505,7 @@ def _parse_series(raw: str | None) -> float | list[float] | None:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="OR-Path Multi-Period Lot Sizing Solver (WW-DP / SCIP-MIP)"
+        description="OptDesk Multi-Period Lot Sizing Solver (WW-DP / SCIP-MIP)"
     )
     parser.add_argument(
         "--demands",

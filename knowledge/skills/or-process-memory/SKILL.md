@@ -1,6 +1,6 @@
 ---
 name: or-process-memory
-description: Use OR-Path process memory — past solve process and key decisions via lessons retrieve/record; not standard answers; not Cognee.
+description: Use OptDesk process memory — past solve process and key decisions via lessons retrieve/record; not standard answers; not Cognee.
 ---
 
 # Process memory (≠ Skill)
@@ -11,13 +11,13 @@ description: Use OR-Path process memory — past solve process and key decisions
 
 ## Auto path (product)
 
-Retrieve node writes `notes/<slug>-lessons.json` via `orpath.process_memory`.
+Retrieve node writes `notes/<slug>-lessons.json` via `optdesk.process_memory`.
 
 ## CLI
 
 ```bat
-orpath.bat memory-search --query "VRP capacity" --class vrp
-orpath.bat memory-record --slug <slug> --class <pc> --summary "..."
+optdesk.bat memory-search --query "VRP capacity" --class vrp
+optdesk.bat memory-record --slug <slug> --class <pc> --summary "..."
 ```
 
 ## When researching/modeling

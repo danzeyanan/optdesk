@@ -1,6 +1,6 @@
 ---
 name: or-numbers-truth
-description: OR-Path numbers law — objective/path/tour/routes only from solve+validate; never invent optima in prose, memory, or skills.
+description: OptDesk numbers law — objective/path/tour/routes only from solve+validate; never invent optima in prose, memory, or skills.
 ---
 
 # Numbers truth (always)

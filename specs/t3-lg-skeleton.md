@@ -12,7 +12,7 @@
 | ID | 锁 |
 |----|-----|
 | Q1 DoD | E — 骨架+叶+bridge+portfolio（OpenPi 截图项 **退役**） |
-| Q2 图 | B 厚 — graph_product + run_orpath |
+| Q2 图 | B 厚 — graph_product + run_optdesk |
 | Q3 CP | C — Sqlite + stage snapshot + status/resume/list |
 | Q4 Resume | D — 严格续跑 + from-stage + 脏检 |
 | Q5 阶段 | C — 全表 + bridge + snapshot |
@@ -23,7 +23,7 @@
 | Q10 作品集 | D — closeout 等；OpenPi 截图取消 |
 | Q11 谁写 | D — 骨架禁双写 |
 | Q12 OUT | D — codegen/Teams/bus/Graphiti/K8s 硬/重开 T1T2 |
-| Q13 启动 | C — orpath.bat run\|status\|resume\|list\|gate-t3 |
+| Q13 启动 | C — optdesk.bat run\|status\|resume\|list\|gate-t3 |
 | Q14 Owner | D — assert + 测 |
 | Q15 节点 | D′ — nodes.py 权威 |
 | Q16 旧 gate | C′ — t1/t2 走产品图 |
@@ -37,9 +37,9 @@
 | 拓扑 | graph_product.py |
 | 控制面 | control_plane.py |
 | 节点 | nodes.py |
-| CLI | run_orpath.py |
+| CLI | run_optdesk.py |
 | 导出 | stage_map.json · docs/t3-stage-map.mmd |
-| CP | runs/orpath.sqlite |
+| CP | runs/optdesk.sqlite |
 | 快照 | runs/<thread>/stages/*.json |
 
 ---
@@ -65,7 +65,7 @@ NodeContext 拒非 solve 写数字。
 
 ```bat
 set PYTHONNOUSERSITE=1
-orpath.bat gate-t3
+optdesk.bat gate-t3
 .venv-314\Scripts\python.exe scripts\t3_lg_gate.py
 .venv-314\Scripts\python.exe scripts\t3_gate.py
 ```

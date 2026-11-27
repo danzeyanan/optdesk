@@ -4,7 +4,7 @@ description: Dimensional consistency checking, physical unit conversion hygiene,
 ---
 # Uncertainty Propagation & Physical Units Hygiene
 
-Adapted to OR-Path (`scipy.constants`, `scipy.optimize`, `numpy`, `math` — **do NOT import uninstalled `pint` or `uncertainties`**).
+Adapted to OptDesk (`scipy.constants`, `scipy.optimize`, `numpy`, `math` — **do NOT import uninstalled `pint` or `uncertainties`**).
 
 1. **Single-Boundary SI Conversion Law**:
    - Normalize ALL raw inputs to coherent SI (e.g. `m`, `s`, `kg`, `rad`, `W`, `J`, `kWh`) at load time and document every conversion factor explicitly (`mm -> 1e-3 m`, `deg -> np.deg2rad`, `km/h -> / 3.6`, `RMB/kWh` consistency). Never mix units inside inner solver loops.

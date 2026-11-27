@@ -9,7 +9,7 @@
 
 系统严禁使用大模型“包工头（Lead/Supervisor）”轮询点名或用大模型“口头验算（Verifier）”，路由流转与数值验算全部下沉为 **0 Token 纯 Python 确定性节点与条件边**。
 
-### 1.1 四大常驻 LLM 特种兵（`orpath/agents/workers.py`）
+### 1.1 四大常驻 LLM 特种兵（`optdesk/agents/workers.py`）
 
 | 角色标识 | 职责边界（Owns） | 绝对红线（Forbidden） | 核心绑定工具 |
 |---------|------------------|-----------------------|--------------|
@@ -24,7 +24,7 @@
 
 1. **零截断**：严禁对题面、坐标表、代码或模型输出施加 `1600` 字符腰斩钩子。
 2. **零群聊污染**：每个智能体均以全新局部消息列表 `invoke({"messages": [HumanMessage(task_brief)]})` 启动，历史会话独立归档至 `runs/<slug>/agent_logs/<stage>.jsonl`。
-3. **指针传递**：跨阶段仅通过强类型状态（`CorePipelineState` / `ORPathState`）传递 `notes/`、`outputs/`、`papers/` 下的文件路径与紧凑状态标志。
+3. **指针传递**：跨阶段仅通过强类型状态（`CorePipelineState` / `OptDeskState`）传递 `notes/`、`outputs/`、`papers/` 下的文件路径与紧凑状态标志。
 
 ---
 

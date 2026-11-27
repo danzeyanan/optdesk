@@ -16,7 +16,7 @@
 
 The essential features of the branch-and-bound approach to constrained optimization are described, and several specific applications are reviewed. These include integer linear programming (Land-Doig and Balas methods), nonlinear programming (minimization of nonconvex objective functions), the traveling-salesman problem (Eastman and Little, et al. methods), and the quadratic assignment problem (Gilmore and Lawler methods). Computational considerations, including trade-offs between length of compu
 
-## Why in OR-Path corpus
+## Why in OptDesk corpus
 
 Curated from `knowledge/or_papers_top*.json` shortlist for research-context retrieval.
 Solver optima remain solve+validate only.

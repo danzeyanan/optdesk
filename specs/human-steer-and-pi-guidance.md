@@ -8,7 +8,7 @@
 
 ## 0. 现行架构：Web Studio 人机协同双向交互（Tier-1 主流形态）
 
-在现代原生纯 Python 体系下，人机协同主要通过 **Web Studio**（`START.bat` / `START.sh`，运行于 `orpath/web/`）与 **Live Watch** 对话层承载：
+在现代原生纯 Python 体系下，人机协同主要通过 **Web Studio**（`START.bat` / `START.sh`，运行于 `optdesk/web/`）与 **Live Watch** 对话层承载：
 
 1. **题目摄入期人机交互确认（Problem Intake Confirmation）**：
    - 用户拖拽题目文件夹或 PDF/TXT 之后，前端实时调用 `studio_analyzer.py` 剖析出数据维度、时间序列长度、硬物理约束提示。
@@ -66,7 +66,7 @@
 
 ### 1.2 社区包（与「人导 / 监督 / 看板」直接相关）
 
-| 包 | npm | 角色 | OR-Path 用法 |
+| 包 | npm | 角色 | OptDesk 用法 |
 |----|-----|------|----------------|
 | **pi-supervisor** | `pi-supervisor@0.5.0`（tintinweb） | 外侧监督 LLM：目标 `/supervise`；漂移则 **steer**；不改主 agent system | **交互 Pi 深导**；项目规则 `.pi/SUPERVISOR.md` |
 | **pi-kanban** | `pi-kanban@1.0.0`（NikiforovAll） | Web 看板：sessions / todos / subagents | **Tier-2 深看**（P4 已预留）；需 session 落盘 |
@@ -98,14 +98,14 @@ npm:@juicesharp/rpiv-ask-user-question  （新）
 校验：
 
 ```bat
-cd /d <ORPATH_HOME>
+cd /d <OPTDESK_HOME>
 pi.bat list
 :: Project packages 应含 pi-kanban / pi-supervisor / rpiv-ask-user-question
 ```
 
 项目监督规则文件：
 
-- `.pi/SUPERVISOR.md` — OR-Path 数字真理 + 禁改 optima + 弱解改 adapter
+- `.pi/SUPERVISOR.md` — OptDesk 数字真理 + 禁改 optima + 弱解改 adapter
 
 ---
 
@@ -159,7 +159,7 @@ pi.bat list
 | 规则 | |
 |------|--|
 | 写者 | 人（Watch 表单 / 手写 / 未来 API） |
-| LG 读者 | `run_orpath` / 边界节点：合并 `lg.*` 进 state |
+| LG 读者 | `run_optdesk` / 边界节点：合并 `lg.*` 进 state |
 | Pi 读者 | `bridge_pi` / spawn：把 `pi.*` 拼进该站任务书 |
 | 多份 | 同 slug **最后写赢**；历史可 `human-steer.jsonl` 追加（可选后置） |
 | 与 gate | gate **默认不**因缺 steer 失败；有非法数字键 → 拒绝合并并记 `last_error` |
@@ -201,26 +201,26 @@ Tier-3  Langfuse 等（仍可选，P5 表面）
 | **D0** | Watch 只读阶段精要气泡 | `watch.html` + snapshot 字段 | 对 fixture slug 非空 L0 气泡；无 LLM |
 | **D1** | 表单 → 写 `human-steer.json` + CTA 带 mode/resume | Watch API + CTA 规则 | 非法 objective 键被拒；CTA 可复制 |
 | **D2** | LG 边界可选 pause；读 steer 合并 state 再派 Pi | `control_plane` / nodes | 单测：mode 覆盖；Pi prompt 含 notes |
-| **D3** | Tier-2 深链：session on → kanban/supervise 文档化手测 | 文档 + 可选 gate 字符串 | `ORPATH_PI_SESSION=1` + list 含包 |
+| **D3** | Tier-2 深链：session on → kanban/supervise 文档化手测 | 文档 + 可选 gate 字符串 | `OPTDESK_PI_SESSION=1` + list 含包 |
 
 **工程进度（2026-08-09）：**
 
 | 切片 | 状态 | 落点 |
 |------|------|------|
 | 插件安装 + SUPERVISOR | ✅ | `.pi/settings.json` · `.pi/SUPERVISOR.md` |
-| **D0 气泡** | ✅ | `snapshot.dialogue.bubbles` · `orpath/web/watch.html` `#dialogueSection` |
+| **D0 气泡** | ✅ | `snapshot.dialogue.bubbles` · `optdesk/web/watch.html` `#dialogueSection` |
 | **D1 表单+API** | ✅ | `POST/GET /api/steer` · `notes/<slug>-human-steer.json` · 表单 CTA |
 | **D2 LG 合并** | ✅ | `apply_steer_to_state` · orchestrate/research/model/solve · Pi briefs · `resume_from` · pause_next |
 | **D3 Tier-2 深链** | ✅ | `tier2.deep_links` · `package_status` · Watch L4 面板 · `docs/_deprecated/d3-tier2-deep-link.md` |
-| **D4 E2E 收口** | ✅ | 表单 `pause_next`/`at_stage` · product `invoke_once` 验 mode · `orpath.bat dialogue-gate` · `docs/_deprecated/d4-dialogue-e2e.md` |
+| **D4 E2E 收口** | ✅ | 表单 `pause_next`/`at_stage` · product `invoke_once` 验 mode · `optdesk.bat dialogue-gate` · `docs/_deprecated/d4-dialogue-e2e.md` |
 
-门禁：`orpath.bat dialogue-gate` → `scripts/dialogue_steer_gate.py`（D0–D4）· `scripts/p4_session_gate.py`  
+门禁：`optdesk.bat dialogue-gate` → `scripts/dialogue_steer_gate.py`（D0–D4）· `scripts/p4_session_gate.py`  
 
 **D4 行为摘要：**
 
 1. Watch 表单可写 **暂停边界**（`at_stage`）+ **pause_next**；API 平铺字段进 `lg.*`。  
 2. 产品 mock 路径：`notes/<slug>-human-steer.json` 的 `solve_mode` **覆盖** CLI mock（例 networkx），`gate_validate_ok`。  
-3. 一键门禁：`orpath.bat dialogue-gate`（`ORPATH_APPLY_STEER=1`，LIVE off）。  
+3. 一键门禁：`optdesk.bat dialogue-gate`（`OPTDESK_APPLY_STEER=1`，LIVE off）。  
 4. 手测/说明：`docs/_deprecated/d4-dialogue-e2e.md`。  
 
 **人导规格切片 D0–D4 收口**（主路径可见可导可合并 + 可选深链 + E2E）。
@@ -232,7 +232,7 @@ Tier-3  Langfuse 等（仍可选，P5 表面）
 ### 5.1 交互 Pi（认知引导 · 插件主场）
 
 ```bat
-cd /d <ORPATH_HOME>
+cd /d <OPTDESK_HOME>
 pi.bat
 :: 内置：跑着时 Enter = steer；Alt+Enter = follow-up（注意 Windows Terminal）
 
@@ -249,18 +249,18 @@ pi.bat
 ### 5.2 产品 LIVE + 给 kanban 喂 session
 
 ```bat
-set ORPATH_PI_SESSION=1
-set ORPATH_LIVE_SUBAGENT=1
-orpath.bat watch-run --live --keep-watch --slug steer-session-demo
+set OPTDESK_PI_SESSION=1
+set OPTDESK_LIVE_SUBAGENT=1
+optdesk.bat watch-run --live --keep-watch --slug steer-session-demo
 ```
 
-默认 `ORPATH_PI_SESSION=0` → lead `--no-session` → kanban **看不到** 产品 lead（只看得到你交互 `pi.bat` 的 session）。诚实徽章：`tier2_session_off`。
+默认 `OPTDESK_PI_SESSION=0` → lead `--no-session` → kanban **看不到** 产品 lead（只看得到你交互 `pi.bat` 的 session）。诚实徽章：`tier2_session_off`。
 
 ### 5.3 LG / 航向引导（今天就有 · 不靠插件）
 
 ```bat
 :: 换引擎重跑
-orpath.bat run --fresh --problem-id tsp_n8 --solve-mode highs --slug tsp-highs
+optdesk.bat run --fresh --problem-id tsp_n8 --solve-mode highs --slug tsp-highs
 
 :: 只验算法
 .venv-314\Scripts\python.exe tools\solve_dispatch.py tsp_n8 --mode highs

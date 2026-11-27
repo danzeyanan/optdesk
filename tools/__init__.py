@@ -1,1 +1,1 @@
-"""OR-Path T1 solve tools and gate scripts."""
+"""OptDesk T1 solve tools and gate scripts."""

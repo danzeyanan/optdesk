@@ -1,4 +1,4 @@
-# OR-Path Python deps (T1 + T2 + exact solvers)
+# OptDesk Python deps (T1 + T2 + exact solvers)
 langgraph>=0.2
 langgraph-checkpoint-sqlite>=2
 langchain-core>=0.3

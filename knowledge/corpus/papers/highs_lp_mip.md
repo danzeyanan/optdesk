@@ -11,7 +11,7 @@
 
 ## Role
 
-HiGHS is a high-performance open LP/MIP solver. In OR-Path it appears as:
+HiGHS is a high-performance open LP/MIP solver. In OptDesk it appears as:
 
 - Optional dual track / MCP (`mcp-highs`) for generic LP/MIP JSON
 - **Not** the default polyomino or TSP claim ladder

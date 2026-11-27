@@ -25,7 +25,7 @@
 
 ### 1.1 名称
 
-**OR-Path Multi-Agent / Graph-OR Agent**
+**OptDesk Multi-Agent / Graph-OR Agent**
 
 ### 1.2 一句话
 
@@ -35,13 +35,13 @@
 
 | ID | 价值 | 合同落点 | 硬度 |
 |----|------|----------|------|
-| **V1** | **实时看见**协作与 sub 思考/轨迹 | **`process-visibility.md` 全文**；入口 `orpath.bat watch` | **硬底线** |
+| **V1** | **实时看见**协作与 sub 思考/轨迹 | **`process-visibility.md` 全文**；入口 `optdesk.bat watch` | **硬底线** |
 | V2 | **能做题**出可信数字 | §3 + solve/validate | 硬底线 |
 | V3 | 像系统而非纯脚本脸 | §2；**脸=watch 台**，脚本是手 | 硬（依赖 V1） |
 
 ### 1.4 工作区
 
-- 默认根：`C:\Users\Lanzao\Desktop\agent` 或 `ORPATH_HOME`  
+- 默认根：`C:\Users\Lanzao\Desktop\agent` 或 `OPTDESK_HOME`  
 - 禁止在 inquisitive 等其它仓写本产品业务代码  
 
 ---
@@ -217,7 +217,7 @@ OCR 序：pdf_text → ppocr → api → rapidocr。
 **用户在哪看（合同）：**
 
 ```text
-orpath.bat watch --slug <slug>
+optdesk.bat watch --slug <slug>
 menu →「实时过程台 / Live Watch」
 浏览器 http://127.0.0.1:<port>/  自动刷新 ≤3s
 ```
@@ -241,10 +241,10 @@ menu →「实时过程台 / Live Watch」
 
 | ID | 要求 |
 |----|------|
-| V0-1 | `orpath.bat watch`（或 menu 等价）可启动本机页 |
+| V0-1 | `optdesk.bat watch`（或 menu 等价）可启动本机页 |
 | V0-2 | run **进行中**可打开；≤3s 刷新 |
 | V0-3 | 可见 L0 阶段 + L1 派工 + L2 事件；L3 有或诚实无 |
-| V0-4 | README/ORPATH 写明：**实时过程看 watch** |
+| V0-4 | README/OPTDESK 写明：**实时过程看 watch** |
 | V0-S1 | **选型 S1**：Watch 主脸；可选 pi-kanban（需 session）；Langfuse 后置可选；**不得**仅 Tier-2/3 宣称 V0 |
 
 **S1 未实现前：** 不得宣称可视化体验完成（选型 ≠ PASS）。  
@@ -252,7 +252,7 @@ menu →「实时过程台 / Live Watch」
 
 ### 9.1 M0 名称
 
-**OR-Path M0 — 实时过程台 + 可信数字 + 真 sub 证据**
+**OptDesk M0 — 实时过程台 + 可信数字 + 真 sub 证据**
 
 ### 9.2 硬 DoD（含 V0）
 
@@ -275,10 +275,10 @@ menu →「实时过程台 / Live Watch」
 ### 9.4 验收命令（实现后钉死）
 
 ```bat
-orpath.bat doctor
-orpath.bat watch --slug test
+optdesk.bat doctor
+optdesk.bat watch --slug test
 :: 另开：demo 或 run；确认浏览器阶段/sub 在变
-orpath.bat demo-m0 --slug m0 --fresh
+optdesk.bat demo-m0 --slug m0 --fresh
 :: 查 solution + agents grep name:subagent
 ```
 
@@ -288,7 +288,7 @@ orpath.bat demo-m0 --slug m0 --fresh
 
 | 入口 | 角色 |
 |------|------|
-| menu / START-ORPATH | **主** |
+| menu / START-OPTDESK | **主** |
 | **watch** | **实时过程台（底线脸）** |
 | run / run-full | 全链 |
 | intake | 仅读题 |

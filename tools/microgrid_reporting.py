@@ -386,7 +386,7 @@ def generate_audit_markdown(sol: dict[str, Any], checks: list[dict[str, Any]]) -
 
 ## 1. 审计概述与真理法则声明
 
-本审计复核报告遵循 OR-Path 系统基本原则（**Numbers Truth** 法则）：
+本审计复核报告遵循 OptDesk 系统基本原则（**Numbers Truth** 法则）：
 1. 所有呈现的目标函数值、购电量、充放电量、结算金额与应急指标，均严格来自物理仿真器与 Google OR-Tools 工业求解器的直接数学输出，绝不接受散文编造或无根据修饰；
 2. 报告中的每一项物理约束（SOC 状态方程、功率上下限、时序因果律、充放电互斥性）与财务结算公式（日前基准结算、非对称双侧偏差惩罚、5 倍应急供电结算）均经过独立验证引擎（`tools/validators/microgrid_dispatch.py`）的 100% 全量遍历核验。
 3. **独立验证结果：全量 {n_checks} 项严苛审计检验 100% 全部通过 (PASS: {passed_checks}/{n_checks})**。
@@ -488,7 +488,7 @@ def generate_audit_markdown(sol: dict[str, Any], checks: list[dict[str, Any]]) -
 4. **完整性：** 包含两份万字级学术与复核报告，五份官方标准交付表格，全量复核通过，准予正式交付！
 
 ---
-**审计签发人：** OR-Path 自动化高精度验证引擎  
+**审计签发人：** OptDesk 自动化高精度验证引擎  
 **签发日期：** 2026年10月29日  
 """
     return report

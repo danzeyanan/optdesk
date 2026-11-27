@@ -1,4 +1,4 @@
-# VRP multi-vehicle — OR-Path T2 fixture
+# VRP multi-vehicle — OptDesk T2 fixture
 
 Capacitated VRP with **2 vehicles**, depot D, customers A–E.
 

@@ -1,6 +1,6 @@
 {
   "id": "les_run_thick-research-sp",
-  "schema": "orpath.lesson.v1",
+  "schema": "optdesk.lesson.v1",
   "slug": "thick-research-sp",
   "problem_class": "shortest_path",
   "created": "2026-10-30T04:43:51Z",

@@ -20,7 +20,7 @@ Inputs
   ``game_type``).
 * Direct ``row_payoffs`` / ``col_payoffs`` arrays.
 
-Output follows the OR-Path "Numbers Truth" envelope (ADR-0002):
+Output follows the OptDesk "Numbers Truth" envelope (ADR-0002):
 ``problem_id, problem_class="game_theory", mode="game_theory", status,
 objective=expected_payoffs[0], solver, source, game_type, row_actions,
 col_actions, num_equilibria, equilibria[], primary_equilibrium{},
@@ -266,7 +266,7 @@ def solve_game_theory(
     col_actions: Any | None = None,
     game_type: str | None = None,
 ) -> dict[str, Any]:
-    """Solve a bimatrix game and emit the OR-Path envelope (ADR-0002).
+    """Solve a bimatrix game and emit the OptDesk envelope (ADR-0002).
 
     ``method`` ∈ {'support_enumeration', 'lemke_howson', 'vertex_enumeration'}.
     The default ``support_enumeration`` finds every Nash equilibrium.
@@ -365,7 +365,7 @@ def solve_game_theory(
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="OR-Path Bimatrix Game / Nash Equilibrium solver (nashpy)"
+        description="OptDesk Bimatrix Game / Nash Equilibrium solver (nashpy)"
     )
     parser.add_argument(
         "problem_id",

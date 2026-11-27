@@ -11,7 +11,7 @@
 
 ## 决策
 
-1. **`orpath/subagent_dispatch.py`** = 产品唯一导入面：  
+1. **`optdesk/subagent_dispatch.py`** = 产品唯一导入面：  
    live 开关、cite/review/research/model leads、harness、detect/spawn、`STAGE_AGENTS`、`policy_snapshot()`。  
 2. **分层实现保留**（深度实现，不是浅转发堆）：  
    - runtime = spawn/detect/env  
@@ -25,4 +25,4 @@
 
 - **正：** 一个 policy 入口；AI 默认只开 dispatch。  
 - **负：** 实现仍四文件（有意）。  
-- **不变：** `ORPATH_LIVE_SUBAGENT=0` 门禁策略。
+- **不变：** `OPTDESK_LIVE_SUBAGENT=0` 门禁策略。

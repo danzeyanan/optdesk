@@ -19,7 +19,7 @@ Methods:
 Inputs: ``distance_matrix`` + ``flow_matrix``, or a QAPLIB ``*.dat`` file via
 ``qaplib_path`` (e.g. ``fixtures/benchmarks/qaplib/nug12.dat``).
 
-Output follows the OR-Path "Numbers Truth" envelope (ADR-0002):
+Output follows the OptDesk "Numbers Truth" envelope (ADR-0002):
 ``problem_id, problem_class="qap", mode="qap", status, objective, solver,
 source, num_facilities, permutation, assignments, distance_matrix,
 flow_matrix, meta``.  The reported objective is always recomputed from the
@@ -287,7 +287,7 @@ def solve_qap(
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="OR-Path QAP solver (SciPy FAQ + 2-opt hybrid)"
+        description="OptDesk QAP solver (SciPy FAQ + 2-opt hybrid)"
     )
     parser.add_argument(
         "--fixture",

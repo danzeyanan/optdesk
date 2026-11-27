@@ -20,7 +20,7 @@ Numbers in product still come only from solve + validate.
 
 - This file + `or_lit_*.md` domain slices live under `knowledge/corpus/papers/`.
 - Full machine lists (not all ingested as primary): `knowledge/or_papers_top500.{json,csv,md}`.
-- PDFs (if any later): `knowledge/inbox_pdf/` → `orpath.bat knowledge-preprocess`.
+- PDFs (if any later): `knowledge/inbox_pdf/` → `optdesk.bat knowledge-preprocess`.
 
 ## Domain slices
 

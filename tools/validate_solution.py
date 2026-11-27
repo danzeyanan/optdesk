@@ -11,7 +11,7 @@ from pathlib import Path
 from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-# expose the repo root so the full orpath.domain_registry resolves under
+# expose the repo root so the full optdesk.domain_registry resolves under
 # subprocess runs with the workdir as cwd.
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from fixture_paths import fixture_dir, fixture_file  # noqa: E402
@@ -26,10 +26,10 @@ from validators.tube_cut import (
 )
 
 def _num_eq(a: float, b: float) -> bool:
-    # Demo override: ORPATH_VALIDATE_ATOL / ORPATH_VALIDATE_RTOL relax the
+    # Demo override: OPTDESK_VALIDATE_ATOL / OPTDESK_VALIDATE_RTOL relax the
     # cross-version numeric drift between shipped answers and re-validation.
-    atol = float(os.environ.get("ORPATH_VALIDATE_ATOL", EPS))
-    rtol = float(os.environ.get("ORPATH_VALIDATE_RTOL", "1e-9"))
+    atol = float(os.environ.get("OPTDESK_VALIDATE_ATOL", EPS))
+    rtol = float(os.environ.get("OPTDESK_VALIDATE_RTOL", "1e-9"))
     return abs(float(a) - float(b)) <= atol or (
         abs(float(a) - float(b)) / max(1.0, abs(float(b))) <= rtol
     )
@@ -584,7 +584,7 @@ def _validate_polyomino(problem_id: str, sol: dict) -> list[dict]:
         root = Path(__file__).resolve().parents[1]
         if str(root) not in sys.path:
             sys.path.insert(0, str(root))
-        from orpath.domain_registry import is_polyomino_class
+        from optdesk.domain_registry import is_polyomino_class
 
         pc_ok = is_polyomino_class(pc)
     except Exception:  # noqa: BLE001
@@ -891,7 +891,7 @@ def validate(problem_id: str, solution: dict, gold: dict | None = None, solution
         pc_norm = "polyomino_cover"
     else:
         try:
-            from orpath.domain_registry import normalize_problem_class
+            from optdesk.domain_registry import normalize_problem_class
 
             pc_norm = normalize_problem_class(pc) or pc
         except Exception:  # noqa: BLE001
@@ -1023,7 +1023,7 @@ def validate(problem_id: str, solution: dict, gold: dict | None = None, solution
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Validate OR-Path solution JSON")
+    parser = argparse.ArgumentParser(description="Validate OptDesk solution JSON")
     parser.add_argument("--problem-id", required=True)
     parser.add_argument("--solution", type=Path, required=True)
     parser.add_argument("--gold", type=Path, default=None)

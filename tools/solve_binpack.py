@@ -18,7 +18,7 @@ Upgraded from the legacy OR-Tools 1D MIP into a tri-mode industrial adapter:
 * ``--mode 1d`` — legacy OR-Tools 1D bin-packing / knapsack MIP.  Kept
   byte-for-byte backward compatible (``solve_bin_packing``) and proven optimal.
 
-Every mode emits the standard OR-Path "Numbers Truth" contract envelope:
+Every mode emits the standard OptDesk "Numbers Truth" contract envelope:
 ``problem_id, problem_class='bin_packing', status, objective, bins, meta``
 plus ``solver`` / ``source``.  Objective values and coordinates are taken
 strictly from the solver; heuristics report ``status='FEASIBLE'`` while the

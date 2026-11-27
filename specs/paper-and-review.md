@@ -9,15 +9,15 @@
 
 | 模块 | 职责 |
 |------|------|
-| **`orpath/paper_protocol.py`** | `run_from_solution` 权威 |
+| **`optdesk/paper_protocol.py`** | `run_from_solution` 权威 |
 | `paper_workflow.py` | 渲染/review 实现 |
 | `paper_live_subagent.py` | cite/review live |
 | `post_solve_paper.py` | shim |
 | 图内节点 | draft→cite→review→revise→provenance = 同环 |
 
 ```text
-python scripts/orpath_paper.py protocol --slug S --solution path/to/solution.json
-from orpath.paper_protocol import run_from_solution
+python scripts/optdesk_paper.py protocol --slug S --solution path/to/solution.json
+from optdesk.paper_protocol import run_from_solution
 ```
 
 ---
@@ -108,10 +108,10 @@ Draft：允许 lead 写（Feynman Step4 取向）；**禁止** lead ghost-write 
 ## 9. CLI
 
 ```bat
-orpath.bat paper-gate
-orpath.bat paper-1.0-gate
-orpath.bat paper-protocol --slug S --solution path.json
-orpath.bat paper-tube
+optdesk.bat paper-gate
+optdesk.bat paper-1.0-gate
+optdesk.bat paper-protocol --slug S --solution path.json
+optdesk.bat paper-tube
 ```
 
 ---

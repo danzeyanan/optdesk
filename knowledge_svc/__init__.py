@@ -1,4 +1,4 @@
-"""Knowledge service package for OR-Path T2."""
+"""Knowledge service package for OptDesk T2."""
 
 from __future__ import annotations
 

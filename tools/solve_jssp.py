@@ -14,7 +14,7 @@ with the CP-SAT solver backend.  Capabilities:
 * **Gantt chart generation** — ``plot_machine_gantt`` renders a per-machine
   Gantt chart to PNG.
 
-Output follows the OR-Path "Numbers Truth" envelope: objective values and the
+Output follows the OptDesk "Numbers Truth" envelope: objective values and the
 schedule are taken strictly from the solver; known optima are reported as
 reference only (never used to fabricate a result).  ``lower_bound`` is the
 published Taillard optimum when available, else the CP-SAT bound;

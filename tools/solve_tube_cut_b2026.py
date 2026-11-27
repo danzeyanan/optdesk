@@ -1209,7 +1209,7 @@ def main(argv: list[str] | None = None) -> int:
     (OUT / "model_snapshot.json").write_text(
         json.dumps(
             {
-                "schema": "orpath.tube_model.v2",
+                "schema": "optdesk.tube_model.v2",
                 "units": "mm",
                 "lengths": lengths,
                 "savings": savings,
@@ -1238,7 +1238,7 @@ def main(argv: list[str] | None = None) -> int:
                     "beam_width": args.beam_width,
                 },
                 "collaboration_protocol": {
-                    "schema": "orpath.tube_collaboration.v1",
+                    "schema": "optdesk.tube_collaboration.v1",
                     "budget_percent": {
                         "geometry": 20,
                         "q1_q2": 10,

@@ -24,13 +24,13 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from orpath.process_memory import (  # noqa: E402
+from optdesk.process_memory import (  # noqa: E402
     FORBIDDEN_AUTHORITY,
     new_lesson,
     save_lesson,
     strip_forbidden,
 )
-from orpath.tool_catalog import default_mode_for_class  # noqa: E402
+from optdesk.tool_catalog import default_mode_for_class  # noqa: E402
 
 _SLUG_SAFE = re.compile(r"[^a-z0-9]+")
 _OBJ_NUM = re.compile(

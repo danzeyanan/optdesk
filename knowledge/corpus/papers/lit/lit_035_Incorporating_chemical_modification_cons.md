@@ -16,7 +16,7 @@
 
 A dynamic programming algorithm for prediction of RNA secondary structure has been revised to accommodate folding constraints determined by chemical modification and to include free energy increments for coaxial stacking of helices when they are either adjacent or separated by a single mismatch. Furthermore, free energy parameters are revised to account for recent experimental results for terminal mismatches and hairpin, bulge, internal, and multibranch loops. To demonstrate the applicability of
 
-## Why in OR-Path corpus
+## Why in OptDesk corpus
 
 Curated from `knowledge/or_papers_top*.json` shortlist for research-context retrieval.
 Solver optima remain solve+validate only.

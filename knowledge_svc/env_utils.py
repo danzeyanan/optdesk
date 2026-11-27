@@ -64,5 +64,5 @@ load_env = load_dotenv
 
 def resolve_knowledge_profile(requested: str | None = None) -> tuple[str, dict[str, Any]]:
     """Return active knowledge retrieval profile metadata."""
-    req = (requested or os.environ.get("ORPATH_KNOWLEDGE_PROFILE") or "").strip().lower()
+    req = (requested or os.environ.get("OPTDESK_KNOWLEDGE_PROFILE") or "").strip().lower()
     return "lexical", {"requested": req, "resolved": "lexical"}

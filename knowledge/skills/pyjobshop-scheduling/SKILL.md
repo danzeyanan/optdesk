@@ -6,7 +6,7 @@ description: PyJobShop constraint programming production scheduling (job shop / 
 # pyjobshop-scheduling (upstream material)
 
 > Vendored pointer skill. Source: https://cdn.jsdelivr.net/gh/PyJobShop/PyJobShop@main/README.md
-> OR-Path numbers authority remains `tools/solve_*` + validate unless you explicitly switch engines.
+> OptDesk numbers authority remains `tools/solve_*` + validate unless you explicitly switch engines.
 
 Install: `pip install pyjobshop`.
 

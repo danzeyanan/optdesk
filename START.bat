@@ -33,7 +33,7 @@ if "!PUSHD_OK!"=="0" if "!IS_WSL_UNC!"=="0" (
   exit /b 1
 )
 
-title OR-Path 运筹优化与智能工作台 · Web Studio ^& Live Watch
+title OptDesk 运筹优化与智能工作台 · Web Studio ^& Live Watch
 
 set "PORT=%~1"
 if "!PORT!"=="" set "PORT=8765"
@@ -46,7 +46,7 @@ set "URL=http://127.0.0.1:!PORT!/?slug=!SLUG!^&thread=!THREAD!"
 
 echo.
 echo ======================================================================
-echo   OR-Path 运筹优化与智能工作台 · Web Studio ^& Live Watch
+echo   OptDesk 运筹优化与智能工作台 · Web Studio ^& Live Watch
 echo ----------------------------------------------------------------------
 echo   [智能工作舱] 题面文件夹拖拽导入 + 本地混合知识检索 (RAG) + 深度建模
 echo   [四大求解器]
@@ -79,7 +79,7 @@ if exist ".venv\pyvenv.cfg" set "HAS_WSL_VENV=1"
 if exist ".venv\bin\python" set "HAS_WSL_VENV=1"
 if "!IS_WSL_UNC!"=="1" set "HAS_WSL_VENV=1"
 if "!HAS_WSL_VENV!"=="1" goto :wsl_start
-if not defined ORPATH_HOST set "ORPATH_HOST=127.0.0.1"
+if not defined OPTDESK_HOST set "OPTDESK_HOST=127.0.0.1"
 
 REM 3. 检查系统 Python（排除 WindowsApps 商店占位程序，且需具备核心依赖）
 for /f "delims=" %%P in ('where python 2^>nul') do (
@@ -92,19 +92,19 @@ for /f "delims=" %%P in ('where python 2^>nul') do (
 if defined PY goto :win_start
 
 echo [ERROR] 未检测到可用的 Python 虚拟环境 (.venv\Scripts\python.exe 或 WSL .venv/bin/python)。
-echo         请先运行: orpath.bat setup
+echo         请先运行: optdesk.bat setup
 pause
 if "!PUSHD_OK!"=="1" popd
 exit /b 1
 
 :wsl_start
-if not defined ORPATH_HOST set "ORPATH_HOST=127.0.0.1"
+if not defined OPTDESK_HOST set "OPTDESK_HOST=127.0.0.1"
 echo [INFO] 检测到 WSL 虚拟环境 (.venv/bin/python)，正在通过 WSL 启动服务并打开浏览器...
 start "" "!URL!"
 if defined WSL_DISTRO (
-  wsl.exe -d "!WSL_DISTRO!" bash -lc "IFS=; D=$(wslpath -u $1 2>/dev/null || echo $2); cd $D && exec .venv/bin/python scripts/orpath_watch.py --slug $3 --thread-id $4 --host $6 --port $5 --no-browser" -- "!WSL_RAW_HOME!" "!WSL_LINUX_DIR!" "!SLUG!" "!THREAD!" "!PORT!" "!ORPATH_HOST!"
+  wsl.exe -d "!WSL_DISTRO!" bash -lc "IFS=; D=$(wslpath -u $1 2>/dev/null || echo $2); cd $D && exec .venv/bin/python scripts/optdesk_watch.py --slug $3 --thread-id $4 --host $6 --port $5 --no-browser" -- "!WSL_RAW_HOME!" "!WSL_LINUX_DIR!" "!SLUG!" "!THREAD!" "!PORT!" "!OPTDESK_HOST!"
 ) else (
-  wsl.exe bash -lc "IFS=; D=$(wslpath -u $1 2>/dev/null || echo $2); cd $D && exec .venv/bin/python scripts/orpath_watch.py --slug $3 --thread-id $4 --host $6 --port $5 --no-browser" -- "!WSL_RAW_HOME!" "!WSL_LINUX_DIR!" "!SLUG!" "!THREAD!" "!PORT!" "!ORPATH_HOST!"
+  wsl.exe bash -lc "IFS=; D=$(wslpath -u $1 2>/dev/null || echo $2); cd $D && exec .venv/bin/python scripts/optdesk_watch.py --slug $3 --thread-id $4 --host $6 --port $5 --no-browser" -- "!WSL_RAW_HOME!" "!WSL_LINUX_DIR!" "!SLUG!" "!THREAD!" "!PORT!" "!OPTDESK_HOST!"
 )
 set "EC=!ERRORLEVEL!"
 if not "!EC!"=="0" (
@@ -118,7 +118,7 @@ exit /b !EC!
 :win_start
 echo [INFO] 使用 Windows Python 环境: !PY!
 start "" "!URL!"
-"!PY!" "!RAW_HOME!\scripts\orpath_watch.py" --slug "!SLUG!" --thread-id "!THREAD!" --host 127.0.0.1 --port !PORT! --no-browser
+"!PY!" "!RAW_HOME!\scripts\optdesk_watch.py" --slug "!SLUG!" --thread-id "!THREAD!" --host 127.0.0.1 --port !PORT! --no-browser
 set "EC=!ERRORLEVEL!"
 if not "!EC!"=="0" (
   echo.

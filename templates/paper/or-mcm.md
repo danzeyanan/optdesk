@@ -1,4 +1,4 @@
-# OR-Path paper template (数模 / contest skin)
+# OptDesk paper template (数模 / contest skin)
 
 与 portfolio 模板相同的数字纪律，叙事更偏竞赛论文：
 

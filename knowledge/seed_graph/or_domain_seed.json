@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "description": "OR-Path L4 domain seed graph: ProblemClass–Constraint–Solver–Case",
+  "description": "OptDesk L4 domain seed graph: ProblemClass–Constraint–Solver–Case",
   "nodes": [
     {
       "id": "pc_shortest_path",

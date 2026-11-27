@@ -48,7 +48,7 @@ PROBES = [
 def main() -> int:
     t0 = time.perf_counter()
     print("=" * 60)
-    print("OR-Path Fast Contract Probe Suite")
+    print("OptDesk Fast Contract Probe Suite")
     print("=" * 60)
 
     total_pass = 0

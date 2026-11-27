@@ -15,7 +15,7 @@ Open facilities with fixed cost; assign clients with connection cost.
 
 ## Link to VRP
 
-Strategic layer above routing; not default OR-Path solve_mode unless registered.
+Strategic layer above routing; not default OptDesk solve_mode unless registered.
 
 ## Honesty
 

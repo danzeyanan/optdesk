@@ -1,4 +1,4 @@
-# VRP with Time Windows — OR-Path T3 fixture
+# VRP with Time Windows — OptDesk T3 fixture
 
 Capacitated VRP **with time windows**, 2 vehicles (capacities [10,10]), depot D, customers A B C E F.
 
@@ -13,4 +13,4 @@ Same spirit as fixtures/t2/vrp_multi but adds time windows and service times.
 
 Numbers / objective / routes come **only** from solve tools + validate. No optima claimed in this fixture.
 
-This is for testing CVRPTW support in the OR-Path pipeline.
+This is for testing CVRPTW support in the OptDesk pipeline.

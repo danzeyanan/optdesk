@@ -1,19 +1,19 @@
-# OR-Path Benchmark & Evaluation Suite
+# OptDesk Benchmark & Evaluation Suite
 
-This directory (`eval_or_bench/`) contains the official, deterministic benchmarking suite for the OR-Path project. It is designed to evaluate the physical `solve_dispatch` -> `validate_solution` pipeline against public operations research datasets, completely independent of LLM prose.
+This directory (`eval_or_bench/`) contains the official, deterministic benchmarking suite for the OptDesk project. It is designed to evaluate the physical `solve_dispatch` -> `validate_solution` pipeline against public operations research datasets, completely independent of LLM prose.
 
 ## Deliverables & Artifacts
 
 - **[RESEARCH.md](./RESEARCH.md)**: Deep research into public datasets (TSPLIB, CVRPLIB, etc.), selection criteria, distance metrics, and risk mapping.
 - **[summary.json](./results/summary.json)** & **[summary.md](./results/summary.md)**: The final numeric output of the benchmark runs.
-- **`raw_tsp/` & `instances/`**: The authentic TSPLIB raw files and their OR-Path `ProblemSchema` converted equivalents.
+- **`raw_tsp/` & `instances/`**: The authentic TSPLIB raw files and their OptDesk `ProblemSchema` converted equivalents.
 
 ## 1. Quick Start (一键入口)
 
-We have integrated a `bench` command into the main OR-Path entrypoint. From the repository root, run:
+We have integrated a `bench` command into the main OptDesk entrypoint. From the repository root, run:
 
 ```cmd
-orpath.bat bench
+optdesk.bat bench
 ```
 
 This will automatically:
@@ -52,7 +52,7 @@ python eval_or_bench/run_full_benchmark.py
 - Geographic (GEO), Pseudo-Euclidean (ATT), and Explicit matrix (EXPLICIT) distance formulations.
 
 **What is NOT Tested (Out of Scope):**
-- `LIVE` Multi-Agent orchestration pipeline (`run_orpath.py --live-subagent`).
+- `LIVE` Multi-Agent orchestration pipeline (`run_optdesk.py --live-subagent`).
 - Process visibility UI (`Watch`).
 - Automated paper/latex generation.
 - Problem classes other than `tsp` (e.g., `vrp`, `polyomino`, `tube_cut`).

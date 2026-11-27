@@ -3,7 +3,7 @@
 - kind: lesson
 - source_path: knowledge/lessons/les_seed_sp_dijkstra.json
 - problem_class: shortest_path
-- schema: orpath.lesson.v1
+- schema: optdesk.lesson.v1
 
 ## Summary
 

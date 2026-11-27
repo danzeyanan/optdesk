@@ -1,7 +1,7 @@
-# OR-Path sample lecture note
+# OptDesk sample lecture note
 
 - kind: paper-mineru
-- title: OR-Path sample lecture note
+- title: OptDesk sample lecture note
 - source: curated-fixture
 - domain: general_or
 

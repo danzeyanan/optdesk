@@ -1,13 +1,13 @@
-# OR-Path 官方使用指南（User Guide）
+# OptDesk 官方使用指南（User Guide）
 
 面向：**参赛队友** · **运筹工程师** · **算法研究员** · **系统开发者**。  
-精简入口见根目录 [`README.md`](../README.md)；命令速查见 [`ORPATH.md`](../ORPATH.md)；核心系统法条见 [`specs/README.md`](../specs/README.md)。
+精简入口见根目录 [`README.md`](../README.md)；命令速查见 [`OPTDESK.md`](../OPTDESK.md)；核心系统法条见 [`specs/README.md`](../specs/README.md)。
 
 ---
 
 ## 0. 系统全景认知（What You Are Using）
 
-OR-Path 是由纯 Python 原生驱动的**多智能体运筹优化（Operations Research）自动化求解与论文生成工作舱**：
+OptDesk 是由纯 Python 原生驱动的**多智能体运筹优化（Operations Research）自动化求解与论文生成工作舱**：
 
 ```text
 ┌─────────────────────────────────────────────────────────────────────────────┐
@@ -53,7 +53,7 @@ OR-Path 是由纯 Python 原生驱动的**多智能体运筹优化（Operations 
 
 ```bash
 # 1. 检查运行环境健康状态
-.venv/bin/python scripts/orpath_doctor.py
+.venv/bin/python scripts/optdesk_doctor.py
 
 # 2. 一键启动 Web Studio 智能工作舱
 # Linux / macOS / WSL:
@@ -75,7 +75,7 @@ START.bat
 1. **拖拽题面与附件**：
    - 将赛题文件夹（包含 PDF/TXT 题面及附带的 CSV/XLSX 数据表）直接拖入工作台正中央的虚线拖拽区。
 2. **结构化深度画像（Data Profiling）**：
-   - `orpath/studio_analyzer.py` 探针自动读取数据表，提取实体规模（客户数、机床数、零部件规格）、时间序列长度、矩阵稀疏度，并智能推荐匹配的求解算子与复杂度分轨（`Tier-A / Tier-B / Tier-C`）。
+   - `optdesk/studio_analyzer.py` 探针自动读取数据表，提取实体规模（客户数、机床数、零部件规格）、时间序列长度、矩阵稀疏度，并智能推荐匹配的求解算子与复杂度分轨（`Tier-A / Tier-B / Tier-C`）。
 3. **人机协同确认弹窗（Interactive Confirmation Modal）**：
    - 弹出结构化确认卡片，支持用户微调关键配置：
      - **求解模式切换**：如将默认模式切换为 `highs`、`cpsat` 或 `pyvrp`；
@@ -95,17 +95,17 @@ START.bat
 
 ```bash
 # 1. 运行标准测试案例（以最经典最短路为例，快速验证控制面）
-.venv/bin/python orpath/run_orpath.py --problem-id shortest_path --solve-mode networkx --slug demo_sp --fresh
+.venv/bin/python optdesk/run_optdesk.py --problem-id shortest_path --solve-mode networkx --slug demo_sp --fresh
 
 # 2. 运行 TSP 问题（采用 HiGHS MTZ 整数规划求解）
-.venv/bin/python orpath/run_orpath.py --problem-id tsp_n8 --problem-class tsp --solve-mode highs --slug demo_tsp --fresh
+.venv/bin/python optdesk/run_optdesk.py --problem-id tsp_n8 --problem-class tsp --solve-mode highs --slug demo_tsp --fresh
 
 # 3. 运行工业作业车间调度（JSSP 换模调度）
 .venv/bin/python tools/solve_dispatch.py jssp_ft06 --mode jssp
 
 # 4. 断点恢复与从特定阶段重跑
-.venv/bin/python orpath/run_orpath.py --resume --thread-id demo_sp
-.venv/bin/python orpath/run_orpath.py --from-stage model --thread-id demo_sp
+.venv/bin/python optdesk/run_optdesk.py --resume --thread-id demo_sp
+.venv/bin/python optdesk/run_optdesk.py --from-stage model --thread-id demo_sp
 ```
 
 ---
@@ -184,7 +184,7 @@ runs/<slug>/
 
 1. **大模型调用报错或超时**：
    - 检查 `.env` 文件中 `OPENAI_API_KEY` 与 `OPENAI_BASE_URL` 配置是否正确；
-   - 系统支持离线回归模式：在环境变量中设置 `ORPATH_LIVE_SUBAGENT=0`，即可无需任何 API Key 走通确定性物理门禁。
+   - 系统支持离线回归模式：在环境变量中设置 `OPTDESK_LIVE_SUBAGENT=0`，即可无需任何 API Key 走通确定性物理门禁。
 2. **求解器提示缺少第三方包**：
    - 执行 `.venv/bin/pip install -r requirements.txt`，确保 `scipy`, `ortools`, `highs`, `pyvrp`, `networkx` 安装齐全。
 3. **网页端拖拽题目无反应**：

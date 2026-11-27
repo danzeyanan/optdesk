@@ -1,7 +1,7 @@
-# 运筹建模与学术论文规范 SOP（OR-Path Paper Rubric）
+# 运筹建模与学术论文规范 SOP（OptDesk Paper Rubric）
 
 > **权威层级：** 本 SOP 是 **Verifier / Writer 智能体**撰写与评审运筹优化（OR）论文的**软指引（Soft Rubric）**。
-> **上游契约：** `specs/paper-and-review.md` · ADR-0004 · `orpath/paper_protocol.py` · `specs/engineering-hygiene.md`
+> **上游契约：** `specs/paper-and-review.md` · ADR-0004 · `optdesk/paper_protocol.py` · `specs/engineering-hygiene.md`
 > **配套硬门：** `tools/r1_cite_check.py` · `tools/r2_numeric_check.py` · `tools/r1_claim_map.py` · `tools/validate_solution.py`
 > **版本：** 1.0（由旧架构 R1/R2 代码门禁 + Claim 证据链机制升维而来）
 
@@ -142,7 +142,7 @@
 
 ## 四、事实主张与证据溯源（原 Claim 机制升维）
 
-> 由 `orpath/claim_ledger.py` 的 Claim Ledger 与 `tools/r1_claim_map.py` 的 claim map 升维而来。
+> 由 `optdesk/claim_ledger.py` 的 Claim Ledger 与 `tools/r1_claim_map.py` 的 claim map 升维而来。
 
 ### 4.1 Claim 的三种来源与状态
 
@@ -251,10 +251,10 @@ LLM 评审 ≠ 真实期刊审稿。Verifier 输出应标注为「代理评审�
 | 引用硬门（本地） | `tools/r1_cite_check.py` |
 | 引用硬门（在线） | `tools/r1_online_check.py` |
 | Claim map | `tools/r1_claim_map.py` |
-| Claim Ledger | `orpath/claim_ledger.py` |
+| Claim Ledger | `optdesk/claim_ledger.py` |
 | 独立校验器 | `tools/validate_solution.py` |
-| 论文协议入口 | `orpath/paper_protocol.py` |
-| 论文渲染/评审 | `orpath/paper_workflow.py` |
+| 论文协议入口 | `optdesk/paper_protocol.py` |
+| 论文渲染/评审 | `optdesk/paper_workflow.py` |
 | 论文结构契约 | `templates/paper/or-mcm.md` |
 | 论文环规范 | `specs/paper-and-review.md` |
 

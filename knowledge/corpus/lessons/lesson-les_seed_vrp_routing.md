@@ -3,7 +3,7 @@
 - kind: lesson
 - source_path: knowledge/lessons/les_seed_vrp_routing.json
 - problem_class: vrp
-- schema: orpath.lesson.v1
+- schema: optdesk.lesson.v1
 
 ## Summary
 

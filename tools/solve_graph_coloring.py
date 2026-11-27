@@ -17,7 +17,7 @@ Inputs:
 * ``graph_data``  — edge list ``[[u, v], ...]`` (or ``{"edges": [...]}``)
 * ``G``           — a pre-built ``networkx.Graph``
 
-Output follows the OR-Path "Numbers Truth" envelope (ADR-0002):
+Output follows the OptDesk "Numbers Truth" envelope (ADR-0002):
 ``problem_id, problem_class="graph_coloring", mode="graph_coloring", status,
 objective=chromatic_number, solver, source, num_nodes, num_edges,
 chromatic_number, nodes, node_colors, color_classes, edges, meta``.
@@ -176,7 +176,7 @@ def solve_graph_coloring(
     time_limit: float = 30.0,
     problem_id: str | None = None,
 ) -> dict[str, Any]:
-    """Solve a graph coloring instance and emit the OR-Path envelope (ADR-0002).
+    """Solve a graph coloring instance and emit the OptDesk envelope (ADR-0002).
 
     ``method`` ∈ {'dsatur', 'cpsat', 'hybrid'}; default ``hybrid``
     (DSATUR upper bound + CP-SAT exact proof).
@@ -276,7 +276,7 @@ def solve_graph_coloring(
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="OR-Path Graph Coloring solver (NetworkX DSATUR + OR-Tools CP-SAT)"
+        description="OptDesk Graph Coloring solver (NetworkX DSATUR + OR-Tools CP-SAT)"
     )
     parser.add_argument(
         "--fixture",

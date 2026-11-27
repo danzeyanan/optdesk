@@ -147,7 +147,7 @@ def solve_tsp_cpsat(problem_id: str, *, time_limit_s: float = 30.0) -> dict[str,
 
 
 def main(argv: list[str] | None = None) -> int:
-    p = argparse.ArgumentParser(description="OR-Path exact CP-SAT TSP")
+    p = argparse.ArgumentParser(description="OptDesk exact CP-SAT TSP")
     p.add_argument("problem_id")
     p.add_argument("--time-limit-s", type=float, default=30.0)
     args = p.parse_args(argv)

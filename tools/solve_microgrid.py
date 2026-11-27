@@ -9,7 +9,7 @@ Features:
   * Problem 3: Receding horizon Model Predictive Control (MPC) with asymmetric deviation penalties (+1.5x / -0.5x)
   * Problem 4: Dynamic fluctuating electricity price adaptation (Q4-2 and Q4-3)
 - Native Excel export into result1.xlsx ~ result4-3.xlsx conforming to official contest layout
-- Output conforming to OR-Path solution.json contract with comprehensive validation metrics
+- Output conforming to OptDesk solution.json contract with comprehensive validation metrics
 """
 from __future__ import annotations
 
@@ -30,7 +30,7 @@ from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from ortools.linear_solver import pywraplp
 
 ROOT = Path(__file__).resolve().parents[1]
-_ENV_CASE_DIR = (os.environ.get("ORPATH_MICROGRID_CASE_DIR") or "").strip()
+_ENV_CASE_DIR = (os.environ.get("OPTDESK_MICROGRID_CASE_DIR") or "").strip()
 DEFAULT_CASE_DIR = Path(_ENV_CASE_DIR) if _ENV_CASE_DIR else (ROOT / "inbox" / "microgrid")
 
 # Microgrid Physical Parameters
@@ -1265,7 +1265,7 @@ def run_full_pipeline(case_dir: Path, out_dir: Path | None = None) -> dict[str, 
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="OR-Path Microgrid Dispatch Solver")
+    parser = argparse.ArgumentParser(description="OptDesk Microgrid Dispatch Solver")
     parser.add_argument("problem_id", nargs="?", default="microgrid_cumcm2026_c")
     parser.add_argument("--case-dir", type=Path, default=DEFAULT_CASE_DIR)
     parser.add_argument("--out", type=Path, default=None)
@@ -1279,7 +1279,7 @@ def main(argv: list[str] | None = None) -> int:
 
     case_dir = args.case_dir
     if (case_dir is None or not case_dir.is_dir()) and (
-        args.is_replay or os.environ.get("ORPATH_FIXTURE_REPLAY") == "1"
+        args.is_replay or os.environ.get("OPTDESK_FIXTURE_REPLAY") == "1"
     ):
         cand = ROOT / "eval_or_bench" / "instances" / "microgrid"
         if cand.is_dir():
@@ -1287,7 +1287,7 @@ def main(argv: list[str] | None = None) -> int:
 
     out_json_path = args.out
     if not out_json_path:
-        wd_env = (os.environ.get("ORPATH_WORKDIR") or "").strip()
+        wd_env = (os.environ.get("OPTDESK_WORKDIR") or "").strip()
         out_base = Path(wd_env) if wd_env else ROOT
         out_json_path = out_base / "outputs" / f"{args.problem_id}-solution.json"
 
@@ -1328,7 +1328,7 @@ def main(argv: list[str] | None = None) -> int:
             code="incomplete_microgrid_dataset",
         )
 
-    print(f"=== OR-Path Microgrid Solver: case_dir={case_dir} ===", file=sys.stderr)
+    print(f"=== OptDesk Microgrid Solver: case_dir={case_dir} ===", file=sys.stderr)
     sol = run_full_pipeline(case_dir=case_dir, out_dir=args.export_excel_dir)
 
     out_json_path.parent.mkdir(parents=True, exist_ok=True)

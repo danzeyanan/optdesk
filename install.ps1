@@ -1,13 +1,13 @@
-# OR-Path installer (Windows)
+# OptDesk installer (Windows)
 # Usage:
-#   irm https://github.com/lanzaoi/or-path/releases/download/v1.1.0/install.ps1 | iex
-#   powershell -File install.ps1 -LocalZip .\dist\orpath-1.1.0-win-x64.zip
+#   irm https://github.com/lanzaoi/optdesk/releases/download/v1.1.0/install.ps1 | iex
+#   powershell -File install.ps1 -LocalZip .\dist\optdesk-1.1.0-win-x64.zip
 #   powershell -File install.ps1 -Version 1.1.0
 
 param(
   [string]$Version = "latest",
   [string]$InstallDir = "",
-  [string]$Repo = "lanzaoi/or-path",
+  [string]$Repo = "lanzaoi/optdesk",
   [string]$LocalZip = "",
   [switch]$SkipSetup,
   [switch]$NoPath
@@ -17,9 +17,9 @@ $ErrorActionPreference = "Stop"
 
 function Get-DefaultInstallDir {
   if ($env:LOCALAPPDATA) {
-    return (Join-Path $env:LOCALAPPDATA "Programs\orpath")
+    return (Join-Path $env:LOCALAPPDATA "Programs\optdesk")
   }
-  return (Join-Path $HOME "orpath")
+  return (Join-Path $HOME "optdesk")
 }
 
 function Resolve-LatestVersion {
@@ -48,12 +48,12 @@ if ($Version -eq "latest" -or $Version -eq "stable") {
   $resolvedVersion = $Version.TrimStart("v")
 }
 
-$assetName = "orpath-$resolvedVersion-win-x64.zip"
+$assetName = "optdesk-$resolvedVersion-win-x64.zip"
 if ($LocalZip) {
   $assetName = [System.IO.Path]::GetFileName($LocalZip)
 }
 
-$tmp = Join-Path ([System.IO.Path]::GetTempPath()) ("orpath-install-" + [guid]::NewGuid().ToString("N"))
+$tmp = Join-Path ([System.IO.Path]::GetTempPath()) ("optdesk-install-" + [guid]::NewGuid().ToString("N"))
 New-Item -ItemType Directory -Path $tmp | Out-Null
 
 try {
@@ -131,8 +131,8 @@ print("ok")
 
   $bundle = Get-ChildItem -LiteralPath $extract -Directory | Select-Object -First 1
   if (-not $bundle) { throw "zip contained no top-level directory" }
-  $bat = Join-Path $bundle.FullName "orpath.bat"
-  if (-not (Test-Path -LiteralPath $bat)) { throw "orpath.bat missing in bundle" }
+  $bat = Join-Path $bundle.FullName "optdesk.bat"
+  if (-not (Test-Path -LiteralPath $bat)) { throw "optdesk.bat missing in bundle" }
 
   Write-Host "==> Installing to $InstallDir"
   if (Test-Path -LiteralPath $InstallDir) {
@@ -150,19 +150,19 @@ print("ok")
   }
 
   if (-not $SkipSetup) {
-    Write-Host "==> Running orpath setup"
-    $setup = Start-Process -FilePath "cmd.exe" -ArgumentList @("/c", "orpath.bat", "setup") -WorkingDirectory $InstallDir -Wait -PassThru -NoNewWindow
+    Write-Host "==> Running optdesk setup"
+    $setup = Start-Process -FilePath "cmd.exe" -ArgumentList @("/c", "optdesk.bat", "setup") -WorkingDirectory $InstallDir -Wait -PassThru -NoNewWindow
     if ($setup.ExitCode -ne 0) {
-      Write-Host "[WARN] setup exit $($setup.ExitCode) — run manually: cd `"$InstallDir`" && orpath.bat setup"
+      Write-Host "[WARN] setup exit $($setup.ExitCode) — run manually: cd `"$InstallDir`" && optdesk.bat setup"
     }
   }
 
   Write-Host ""
-  Write-Host "PASS: OR-Path installed at $InstallDir"
+  Write-Host "PASS: OptDesk installed at $InstallDir"
   Write-Host "  cd `"$InstallDir`""
-  Write-Host "  orpath.bat doctor"
+  Write-Host "  optdesk.bat doctor"
   Write-Host "  START.bat"
-  Write-Host "  orpath.bat demo-m0 --slug m0"
+  Write-Host "  optdesk.bat demo-m0 --slug m0"
   Write-Host "Edit .env for DEEPSEEK_API_KEY if you need LIVE multi-agent."
 } finally {
   if (Test-Path -LiteralPath $tmp) {

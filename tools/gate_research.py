@@ -11,11 +11,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from orpath.paper_workflow import gate_research_text, load_retrieval  # noqa: E402
+from optdesk.paper_workflow import gate_research_text, load_retrieval  # noqa: E402
 
 
 def main(argv: list[str] | None = None) -> int:
-    p = argparse.ArgumentParser(description="OR-Path research evidence gate")
+    p = argparse.ArgumentParser(description="OptDesk research evidence gate")
     p.add_argument("--research", type=Path, required=True)
     p.add_argument("--retrieval", type=Path, default=None)
     p.add_argument("--knowledge-mode", default="seed")

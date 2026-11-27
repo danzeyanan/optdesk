@@ -9,7 +9,7 @@
 
 ## 0. 选型总则（运筹域）
 
-**OR-Path 产品记忆 ≠ Hermes MEMORY.md**
+**OptDesk 产品记忆 ≠ Hermes MEMORY.md**
 
 运筹要跨任务保留的，优先是 **稳定战法**（怎么建模、怎么验收、角色纪律），不是越长越大的云端关系图。  
 正确性来自 **solve + validate**，不来自图回忆。
@@ -105,12 +105,12 @@ Skill ≠ 自动 episodic 记忆：流水账仍在 L0；**可复用教训经人/
 | 权威 | 程序步骤 | **仅检索提示**；不得冒充 L0 数字 |
 
 ```bat
-orpath.bat knowledge-sync
+optdesk.bat knowledge-sync
 :: = export --clear-exports（读 allowlist）+ ingest --clear
-orpath.bat phase4-knowledge-gate
+optdesk.bat phase4-knowledge-gate
 ```
 
-Lesson 入 RAG：**仅** `schema=orpath.lesson.v1`；拒绝顶层 `objective` / solution 形字段。  
+Lesson 入 RAG：**仅** `schema=optdesk.lesson.v1`；拒绝顶层 `objective` / solution 形字段。  
 完整 solution **禁止** 当 skill 或 lesson 权威库。
 
 ### 4.6 沉淀流程（理想）

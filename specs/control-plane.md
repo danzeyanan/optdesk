@@ -9,10 +9,10 @@
 
 | 模块文件 | 核心职责 | 规范要求 |
 |----------|----------|----------|
-| **`orpath/control_plane.py`** | 统一图构建器（`build_product_graph`）、初始状态种子构建（`default_initial_state`）与单步/全流执行引擎（`invoke_once`） | 阶段机唯一总管（ADR-0003） |
-| **`orpath/graph_product.py`** | 定义 LangGraph 拓扑、节点注册、确定性条件边（Conditional Edges） | 零 LLM 投票，纯 Python 布尔判断 |
-| **`orpath/nodes.py`** | 阶段节点逻辑实现（衔接 4 大常驻智能体与底层 27 求解器/验算门禁） | 保证上下文隔离，只写归属字段 |
-| **`orpath/run_orpath.py`** | 命令行驱动核心（支持 `--fresh`, `--resume`, `--from-stage`, `--problem-id`, `--solve-mode`） | 统一 CLI 控制中枢 |
+| **`optdesk/control_plane.py`** | 统一图构建器（`build_product_graph`）、初始状态种子构建（`default_initial_state`）与单步/全流执行引擎（`invoke_once`） | 阶段机唯一总管（ADR-0003） |
+| **`optdesk/graph_product.py`** | 定义 LangGraph 拓扑、节点注册、确定性条件边（Conditional Edges） | 零 LLM 投票，纯 Python 布尔判断 |
+| **`optdesk/nodes.py`** | 阶段节点逻辑实现（衔接 4 大常驻智能体与底层 27 求解器/验算门禁） | 保证上下文隔离，只写归属字段 |
+| **`optdesk/run_optdesk.py`** | 命令行驱动核心（支持 `--fresh`, `--resume`, `--from-stage`, `--problem-id`, `--solve-mode`） | 统一 CLI 控制中枢 |
 
 ---
 
@@ -96,9 +96,9 @@ START
 
 ## 5. Checkpointer、会话隔离与断点恢复（Resume）
 
-1. **持久化介质**：基于 SQLite Checkpointer（`runs/orpath.sqlite`），支持全链路状态快照保存。
+1. **持久化介质**：基于 SQLite Checkpointer（`runs/optdesk.sqlite`），支持全链路状态快照保存。
 2. **断点恢复策略**：
-   - 运行中可通过 `orpath.bat resume --thread-id <slug>` 继续中断的流。
+   - 运行中可通过 `optdesk.bat resume --thread-id <slug>` 继续中断的流。
    - 可通过 `--from-stage <stage>` 回退至特定节点重跑，同时自动执行制品哈希校验（`artifact_hashes.json`），防止依赖脏文件。
 3. **真实单兵会话**：
    - 各阶段调用 LLM 时均拉起独立的无状态消息上下文（Stateless Invocation）。

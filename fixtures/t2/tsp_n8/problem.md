@@ -1,4 +1,4 @@
-# TSP n=8 — OR-Path T2 fixture
+# TSP n=8 — OptDesk T2 fixture
 
 Find a minimum-length tour visiting all cities exactly once and returning to the start (city 0).
 

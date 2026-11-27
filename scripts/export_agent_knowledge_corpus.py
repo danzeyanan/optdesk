@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Export selected skills + lessons into knowledge/corpus for OR-Path hybrid RAG (not training).
+"""Export selected skills + lessons into knowledge/corpus for OptDesk hybrid RAG (not training).
 
 Writes markdown under:
   knowledge/corpus/skills/
@@ -8,7 +8,7 @@ Writes markdown under:
 Never copies solution/validate JSON. Safe subset only.
 
 Allowlist: knowledge/export_allowlist.txt (skill folder names).
-Lessons: only schema == orpath.lesson.v1; reject objective authority fields.
+Lessons: only schema == optdesk.lesson.v1; reject objective authority fields.
 """
 from __future__ import annotations
 
@@ -30,7 +30,7 @@ DEFAULT_SKILLS = (
 )
 
 MAX_SKILL_BYTES = 80_000  # skip huge vendor dumps
-LESSON_SCHEMA = "orpath.lesson.v1"
+LESSON_SCHEMA = "optdesk.lesson.v1"
 
 # Top-level keys that mark a JSON as solution-like / numeric authority dump
 _FORBIDDEN_TOP_KEYS = frozenset(

@@ -16,6 +16,6 @@
 - Prefer linear over big nonlinear tricks when possible
 - Document units
 
-## OR-Path
+## OptDesk
 
 Schema carries structure; numeric data may live in fixtures/JSON beside schema; solve tools own the MIP/CPSAT call.

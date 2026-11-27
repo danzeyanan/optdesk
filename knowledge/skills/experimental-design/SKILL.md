@@ -1,10 +1,10 @@
 ---
 name: experimental-design
-description: Design of experiments (DOE), Latin Hypercube / Sobol / Halton space-filling sampling, multi-factor sensitivity sweeps, and blocking matrices using OR-Path installed packages (`scipy.stats.qmc`, `itertools`, `numpy`, `pandas`).
+description: Design of experiments (DOE), Latin Hypercube / Sobol / Halton space-filling sampling, multi-factor sensitivity sweeps, and blocking matrices using OptDesk installed packages (`scipy.stats.qmc`, `itertools`, `numpy`, `pandas`).
 ---
 # Experimental Design & Sensitivity Sweeps
 
-Tailored to OR-Path's installed stack (`scipy.stats.qmc`, `scipy.stats`, `numpy`, `pandas` — **do NOT import uninstalled `pydoe` / `pyDOE3`**).
+Tailored to OptDesk's installed stack (`scipy.stats.qmc`, `scipy.stats`, `numpy`, `pandas` — **do NOT import uninstalled `pydoe` / `pyDOE3`**).
 
 1. **Continuous Parameter & Simulation Space Filling (QMC)**:
    - Use `scipy.stats.qmc.LatinHypercube(d=..., seed=42)` or `Sobol(d=..., scramble=True, seed=42)` with `.random(n)` and `qmc.scale(samples, l_bounds, u_bounds)` for multi-start global optimization seeds, black-box surrogate sweeps, and multi-parameter sensitivity grids.

@@ -1,6 +1,6 @@
 # Capacitated VRP and OR-Tools (curated OR note)
 
-This curated note supports OR-Path hybrid retrieval for vehicle routing. Numeric optima are **never** stored here as authoritative memory.
+This curated note supports OptDesk hybrid retrieval for vehicle routing. Numeric optima are **never** stored here as authoritative memory.
 
 ## Problem class
 

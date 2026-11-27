@@ -26,7 +26,7 @@ Inputs:
 * ``graph_data``  — edge list ``[[u, v], ...]`` (or ``{"edges": [...]}``)
 * ``G``           — a pre-built ``networkx.Graph``
 
-Output follows the OR-Path "Numbers Truth" envelope (ADR-0002):
+Output follows the OptDesk "Numbers Truth" envelope (ADR-0002):
 ``problem_id, problem_class="max_clique", mode, status, objective, solver,
 source, num_nodes, num_edges, clique_nodes, max_clique_size,
 independent_set_nodes, max_independent_set_size,
@@ -401,7 +401,7 @@ def solve_max_clique(
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="OR-Path Max Clique / Max Independent Set solver "
+        description="OptDesk Max Clique / Max Independent Set solver "
         "(NetworkX + OR-Tools CP-SAT)"
     )
     parser.add_argument(

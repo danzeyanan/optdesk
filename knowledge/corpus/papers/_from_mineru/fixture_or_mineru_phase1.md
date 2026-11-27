@@ -1,8 +1,8 @@
-# OR-Path MinerU Phase1 fixture note
+# OptDesk MinerU Phase1 fixture note
 
 
 - kind: paper-mineru
-- title: OR-Path MinerU Phase1 fixture note
+- title: OptDesk MinerU Phase1 fixture note
 - source: curated
 
 - kind: paper-mineru

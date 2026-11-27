@@ -16,20 +16,20 @@ ROOT = Path(__file__).resolve().parents[1]
 INCLUDE_TOP = [
     "VERSION",
     "README.md",
-    "ORPATH.md",
+    "OPTDESK.md",
     "AGENTS.md",
     "requirements.txt",
     ".env.example",
-    "orpath.env.example",
-    "orpath.bat",
-    "orpath.sh",
+    "optdesk.env.example",
+    "optdesk.bat",
+    "optdesk.sh",
     "START.bat",
     "START.sh",
     ".gitignore",
 ]
 
 INCLUDE_DIRS = [
-    "orpath",
+    "optdesk",
     "tools",
     "scripts",
     "specs",
@@ -167,7 +167,7 @@ def pack(root: Path, dist: Path, platform: str) -> Path:
     ver = read_version(root)
     sha = git_sha(root)
 
-    folder_name = f"orpath-{ver}-{platform}"
+    folder_name = f"optdesk-{ver}-{platform}"
     files = iter_files(root)
 
     # Extra top-level install scripts inside the archive root folder
@@ -178,7 +178,7 @@ def pack(root: Path, dist: Path, platform: str) -> Path:
             extras.append((src, f"{folder_name}/{Path(rel).name}"))
 
     meta = {
-        "name": "or-path",
+        "name": "optdesk",
         "version": ver,
         "git_sha": sha,
         "platform": platform,
@@ -232,7 +232,7 @@ def pack(root: Path, dist: Path, platform: str) -> Path:
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(description="Pack OR-Path L2 release zip")
+    ap = argparse.ArgumentParser(description="Pack OptDesk L2 release zip")
     ap.add_argument("--platform", default="win-x64", choices=["win-x64", "linux-x64", "darwin-arm64"])
     ap.add_argument("--dist", type=Path, default=ROOT / "dist")
     ap.add_argument("--no-npm", action="store_true", help="legacy no-op flag kept for compatibility")

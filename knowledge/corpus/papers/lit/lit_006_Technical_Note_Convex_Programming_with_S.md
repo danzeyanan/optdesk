@@ -16,7 +16,7 @@
 
 This note formulates a convex mathematical programming problem in which the usual definition of the feasible region is replaced by a significantly different strategy. Instead of specifying the feasible region by a set of convex inequalities, fi(x) ≦ bi, i = 1, 2, …, m, the feasible region is defined via set containment. Here n convex activity sets {Kj, j = 1, 2, …, n} and a convex resource set K are specified and the feasible region is given by [Formula: see text] where the binary operation + re
 
-## Why in OR-Path corpus
+## Why in OptDesk corpus
 
 Curated from `knowledge/or_papers_top*.json` shortlist for research-context retrieval.
 Solver optima remain solve+validate only.

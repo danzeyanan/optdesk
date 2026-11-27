@@ -140,7 +140,7 @@ def stats(graph: dict[str, Any] | None = None) -> dict[str, Any]:
 
 
 def main(argv: list[str] | None = None) -> int:
-    p = argparse.ArgumentParser(description="Query OR-Path L4 domain seed graph")
+    p = argparse.ArgumentParser(description="Query OptDesk L4 domain seed graph")
     p.add_argument("--class", dest="problem_class", default=None, help="Problem class label")
     p.add_argument("--all", action="store_true", help="Facts for all problem classes")
     p.add_argument("--stats", action="store_true", help="Print node/edge counts")

@@ -59,7 +59,7 @@ def check_draft(draft: str, allowed: set[str]) -> list[str]:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="OR-Path R1 citation whitelist check")
+    parser = argparse.ArgumentParser(description="OptDesk R1 citation whitelist check")
     parser.add_argument("--draft", type=Path, required=True)
     parser.add_argument("--whitelist", type=Path, required=True)
     args = parser.parse_args(argv)

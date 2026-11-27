@@ -1,6 +1,6 @@
 # knowledge/export_allowlist.txt
 # Skills under knowledge/skills/<name>/SKILL.md that may be copied into
-# knowledge/corpus/skills/ for OR-Path hybrid RAG.
+# knowledge/corpus/skills/ for OptDesk hybrid RAG.
 #
 # Rules:
 # - One skill folder name per line

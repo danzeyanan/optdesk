@@ -14,6 +14,6 @@
 | Vehicles | 1 tour | Multiple |
 | Capacity | Usually none | Yes |
 | Solution shape | `tour` | `routes` |
-| OR-Path class | `tsp` | `vrp` |
+| OptDesk class | `tsp` | `vrp` |
 
 Misclassifying CVRP as TSP drops capacity and yields wrong problem.

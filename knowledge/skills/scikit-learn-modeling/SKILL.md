@@ -4,7 +4,7 @@ description: Cross-validated tabular ML pipelines, preprocessing without data le
 ---
 # Scikit-Learn Modeling & Pipeline Discipline
 
-For data-driven modeling, surrogate approximation, classification, regression, forecasting, and clustering tasks in OR-Path (`scikit-learn` + `pandas` + `numpy`).
+For data-driven modeling, surrogate approximation, classification, regression, forecasting, and clustering tasks in OptDesk (`scikit-learn` + `pandas` + `numpy`).
 
 1. **Leakage-Free Pipelines Only**:
    - Wrap ALL imputation (`SimpleImputer`), scaling (`StandardScaler`/`RobustScaler`), and categorical encoding (`OneHotEncoder(handle_unknown='ignore')`) inside `ColumnTransformer` + `sklearn.pipeline.Pipeline` fit **strictly inside cross-validation folds** — never call `fit_transform` on the full dataset before splitting!

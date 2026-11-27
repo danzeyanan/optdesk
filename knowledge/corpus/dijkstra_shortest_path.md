@@ -1,6 +1,6 @@
 # Dijkstra Shortest Path (curated OR note)
 
-This curated note supports OR-Path hybrid retrieval smoke tests. It is **not** a substitute for solver output.
+This curated note supports OptDesk hybrid retrieval smoke tests. It is **not** a substitute for solver output.
 
 ## Problem class
 
@@ -16,7 +16,7 @@ Key properties:
 - Common implementation: binary heap \(O((V+E)\log V)\)
 - NetworkX exposes `shortest_path` / `dijkstra_path` with a weight key
 
-## OR-Path tooling
+## OptDesk tooling
 
 - Preferred SP solver tool: `tools/solve_networkx.py` (honest NetworkX Dijkstra)
 - Objective and path come **only** from the solve tool + `validate_solution` recompute

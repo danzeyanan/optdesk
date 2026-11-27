@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Intake gate (OR-Path 1.1): intake.json contract + forbidden solution keys + brief heuristics.
+"""Intake gate (OptDesk 1.1): intake.json contract + forbidden solution keys + brief heuristics.
 
 See specs/problem-intake.md.
 """
@@ -320,7 +320,7 @@ def check_intake_files(
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="OR-Path 1.1 intake gate")
+    parser = argparse.ArgumentParser(description="OptDesk 1.1 intake gate")
     parser.add_argument("intake_path", type=Path, help="path to outputs/<slug>-intake.json")
     parser.add_argument(
         "--brief",

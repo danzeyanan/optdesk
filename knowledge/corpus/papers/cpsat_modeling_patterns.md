@@ -16,7 +16,7 @@
 - Objective: minimize sum of cost expressions
 - `CpSolver` status: OPTIMAL / FEASIBLE / INFEASIBLE / UNKNOWN
 
-## OR-Path uses
+## OptDesk uses
 
 - Polyomino cover placements
 - Small TSP circuit (optional)

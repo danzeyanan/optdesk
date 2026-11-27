@@ -9,9 +9,9 @@
 
 ## 0. 现行实现：Web Studio 拖拽做题工作舱（Problem Workbench）
 
-现代 OR-Path 支持在 Web Studio（`START.bat` / `START.sh`）直接拖拽赛题目录或题面文件：
+现代 OptDesk 支持在 Web Studio（`START.bat` / `START.sh`）直接拖拽赛题目录或题面文件：
 1. **自动识别与入库**：拖入 `fixtures/` 或外部目录后，后台自动检测 PDF/Markdown/TXT 题面与附带 CSV/XLSX 数据表。
-2. **结构化深度探针（`orpath/studio_analyzer.py`）**：自动提取节点数、矩阵形状、时间序列跨度、数据量纲与疑似物理约束。
+2. **结构化深度探针（`optdesk/studio_analyzer.py`）**：自动提取节点数、矩阵形状、时间序列跨度、数据量纲与疑似物理约束。
 3. **人机协同确认弹窗**：呈现结构化画像（Profile），允许用户核对识别出的题目分类、求解模式建议，并微调时间上限后一键下发求解。
 
 ---
@@ -96,7 +96,7 @@ START
 | 优先级 | 后端 id | 何时用 |
 |--------|---------|--------|
 | 1 | `pdf_text` / `manual_stub` | PDF 文字层非空；或 `.md`/`.txt` 测试原文 |
-| 2 | `ppocr` / `paddleocr`（`ORPATH_PADDLEOCR_PYTHON`） | 图片/扫描；本机 paddle |
+| 2 | `ppocr` / `paddleocr`（`OPTDESK_PADDLEOCR_PYTHON`） | 图片/扫描；本机 paddle |
 | 3 | `paddleocr_mcp` / api token | 本地 paddle 失败且有 token |
 | 4 | **`rapidocr`** | 最终本地回退；**诚实写 backend=rapidocr** |
 | — | placeholder | **禁止**当成功 |
@@ -114,7 +114,7 @@ START
 - CLI 示例形态：
 
 ```bat
-orpath.bat intake --slug demo-b --in path\to\problem.png --in path\to\more.pdf --assets path\to\unzipped
+optdesk.bat intake --slug demo-b --in path\to\problem.png --in path\to\more.pdf --assets path\to\unzipped
 ```
 
 （bat 子命令可在实现时接入；最小验收允许直接 `python tools/intake_ocr.py`。）
@@ -303,10 +303,10 @@ path   # 解答形状；但 sources[] / data_assets[] 元素上的文件 path �
 | `tools/schema_models.py` | 可选：Intake* pydantic |
 | `contracts/intake.json` | 可选：JSON Schema 导出 |
 | `scripts/intake_gate.py` | 1.1 门禁（单元+fixture+负例） |
-| `orpath/nodes.py` | 可选节点 `intake_ocr` / `intake_parse` |
-| `orpath/graph_product.py` + `stage_map.json` | 仅当挂 LG 时更新 |
-| `orpath/control_plane.py` / `run_orpath.py` | seed 字段、CLI |
-| `orpath.bat` | 可选 `intake` 子命令 |
+| `optdesk/nodes.py` | 可选节点 `intake_ocr` / `intake_parse` |
+| `optdesk/graph_product.py` + `stage_map.json` | 仅当挂 LG 时更新 |
+| `optdesk/control_plane.py` / `run_optdesk.py` | seed 字段、CLI |
+| `optdesk.bat` | 可选 `intake` 子命令 |
 | `fixtures/t1_intake/` 或 `fixtures/intake/` | 文本 stub + 负例 json（**小**；勿塞大 PDF 进 git） |
 | `docs/_deprecated/1.1-smoke.md` | 操作说明（closeout 时） |
 

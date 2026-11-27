@@ -66,7 +66,7 @@ class CogneeClient:
         *,
         api_key: str | None = None,
         base_url: str | None = None,
-        dataset: str = "orpath-lessons",
+        dataset: str = "optdesk-lessons",
         use_env: bool = True,
     ) -> None:
         if use_env:
@@ -250,7 +250,7 @@ class CogneeClient:
 
     def smoke(self) -> dict[str, Any]:
         lesson = (
-            "OR-Path lesson: prefer multi-vehicle capacity VRP over single vehicle; "
+            "OptDesk lesson: prefer multi-vehicle capacity VRP over single vehicle; "
             "never treat memory as source of optimal objective values; "
             "numbers truth is solve tools + validate only."
         )

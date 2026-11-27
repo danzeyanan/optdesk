@@ -17,7 +17,7 @@ Industrial-grade adapter over PSPLib-format project instances (``*.sm``):
 Default benchmark: ``fixtures/benchmarks/psplib/j301_1.sm`` (known optimal
 makespan = 43).
 
-Output follows the OR-Path "Numbers Truth" envelope (ADR-0002):
+Output follows the OptDesk "Numbers Truth" envelope (ADR-0002):
   problem_id, problem_class="rcpsp", mode="rcpsp", status, objective, makespan,
   solver, source, num_activities, num_resources, schedule, critical_path,
   precedences, resource_capacities, meta.
@@ -319,7 +319,7 @@ def solve_rcpsp(
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="OR-Path RCPSP solver (PSPLib *.sm via OR-Tools CP-SAT)"
+        description="OptDesk RCPSP solver (PSPLib *.sm via OR-Tools CP-SAT)"
     )
     parser.add_argument(
         "--instance",

@@ -1,10 +1,10 @@
 ---
 name: statistical-analysis
-description: Rigorous hypothesis testing, assumption diagnostics, effect sizes, correlation, and regression validation built exclusively on OR-Path installed packages (`scipy.stats`, `scikit-learn`, `numpy`, `pandas`).
+description: Rigorous hypothesis testing, assumption diagnostics, effect sizes, correlation, and regression validation built exclusively on OptDesk installed packages (`scipy.stats`, `scikit-learn`, `numpy`, `pandas`).
 ---
 # Statistical Analysis & Regression Validation
 
-Tailored to OR-Path's runtime (`scipy.stats`, `sklearn`, `numpy`, `pandas` — **do NOT import uninstalled `pingouin` or `statsmodels`**).
+Tailored to OptDesk's runtime (`scipy.stats`, `sklearn`, `numpy`, `pandas` — **do NOT import uninstalled `pingouin` or `statsmodels`**).
 
 1. **Test Selection Matrix**:
    - **Two independent groups**: check normality (`scipy.stats.shapiro` for `n <= 5000`) & variance homogeneity (`scipy.stats.levene`); use Welch t-test (`ttest_ind(..., equal_var=False)`) by default for continuous means, or Mann-Whitney U (`mannwhitneyu`) for skewed/ordinal rank questions.

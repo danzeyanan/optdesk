@@ -1,0 +1,115 @@
+  <div id="watch-root">
+  <div id="inspectorContainer">
+  <div class="toolstrip">
+    <div class="ctrl">
+      <label>任务 <input type="text" id="slug" value="test" /></label>
+      <label>线程 <input type="text" id="thread" value="test" placeholder="默认=任务" /></label>
+      <button type="button" class="nav-btn primary" id="btnApply">应用</button>
+      <button type="button" class="nav-btn" id="btnRefresh">刷新</button>
+      <button type="button" class="nav-btn primary" id="btnOpenIntake" title="导入题面文件、粘贴赛题或从内置题库加载">导入题库</button>
+      <button type="button" class="chip on" id="btnToggleWorkbench" title="展开/收起题面与结果看板">题面看板</button>
+      <button type="button" id="btnFollow" class="chip on" title="自动跟随最新阶段">跟随最新</button>
+      <button type="button" id="btnPause" class="chip" title="暂停自动刷新">暂停刷新</button>
+      <span class="ctrl-spacer"></span>
+      <label title="影响随后启动的求解会话，不改写已结束任务">
+        模型
+        <select id="modelSelect" aria-label="切换模型"></select>
+      </label>
+      <button type="button" class="nav-btn" id="btnModelApply" title="保存模型偏好">切换</button>
+      <span class="model-toast" id="modelToast">已保存</span>
+    </div>
+  </div>
+
+  <div id="errBanner" data-m1-error-panel="1" data-optdesk-zh-error="1" role="alert" aria-live="polite">
+    <div class="err-bar">
+      <strong id="errTitle">需要处理</strong>
+      <span id="errCopyToast">已复制</span>
+      <div class="err-actions">
+        <button type="button" class="primary" id="errRetry" title="直接在前端重新触发求解与校验">一键重试求解</button>
+        <button type="button" id="errCopy" title="复制错误说明">复制说明</button>
+        <button type="button" id="errJump" title="跳到失败阶段">跳到该步</button>
+        <span class="x" id="errDismiss" title="关闭">✕</span>
+      </div>
+    </div>
+    <div class="ex-headline" id="errHeadline" hidden>
+      <span class="ex-icon" id="errIcon">!</span>
+      <span id="errHeadlineText"></span>
+    </div>
+    <div class="err-meta" id="errMeta"></div>
+    <div class="err-explain" id="errExplain" hidden>
+      <div class="ex-card"><div class="k">怎么了</div><div class="v" id="errWhat"></div></div>
+      <div class="ex-card"><div class="k">为什么</div><div class="v" id="errWhy"></div></div>
+      <div class="ex-card"><div class="k">你怎么做</div><div class="v" id="errDo"></div></div>
+    </div>
+    <details class="err-tech" id="errTechWrap">
+      <summary>技术原文（沙箱异常诊断日志）</summary>
+      <pre id="errText"></pre>
+    </details>
+  </div>
+
+  <div id="problemWorkbench" data-optdesk-problem-workbench="1">
+    <div class="wb-bar">
+      <div class="wb-title-group">
+        <span class="wb-icon">题</span>
+        <span class="wb-title" id="wbTitle">加载题面中…</span>
+        <span id="wbPills" style="display:inline-flex;gap:5px;flex-wrap:wrap"></span>
+      </div>
+      <div class="wb-tabs" id="wbTabs">
+        <button type="button" class="wb-tab active" data-wb-tab="overview">题面与子问</button>
+        <button type="button" class="wb-tab" data-wb-tab="brief">题面原文</button>
+        <button type="button" class="wb-tab" data-wb-tab="schema">数学模型</button>
+        <button type="button" class="wb-tab" data-wb-tab="solution">求解结果</button>
+        <button type="button" class="wb-tab" data-wb-tab="paper">技术报告</button>
+      </div>
+      <div class="wb-actions">
+        <button type="button" class="wb-btn primary" id="wbBtnImport">导入/切换</button>
+        <button type="button" class="wb-btn success" id="wbBtnRun" title="启动运筹建模与求解流水线">开始求解</button>
+        <button type="button" class="wb-btn" id="wbBtnCollapse" title="折叠或展开题面工作台">收起 ▲</button>
+      </div>
+    </div>
+    <div class="wb-body" id="wbBody"></div>
+  </div>
+
+  <!-- One-Click Problem Import & Library Modal -->
+
+
+  <div class="rail" id="rail">
+    <div class="label">过程时间线 · L0</div>
+    <div class="swim" id="swim"></div>
+  </div>
+
+  <main>
+    <section>
+      <h2>阶段列表 · L0 Stages</h2>
+      <div class="scroll" id="stages"></div>
+      <div id="stageDetail" data-m1-stage-detail="1"></div>
+    </section>
+    <section id="dialogueSection" data-optdesk-dialogue="1">
+      <h2>协作与自愈轨迹 <span class="hint">沙箱实录 · 只读观测</span></h2>
+      <div id="dlgBubbles" aria-live="polite"></div>
+    </section>
+    <section>
+      <h2>派工与事件 · L1 / L2 / L3</h2>
+      <div class="scroll" id="mid">
+        <div id="tree"></div>
+        <div id="thinking"></div>
+        <div id="events" aria-live="polite"></div>
+      </div>
+    </section>
+    <section>
+      <h2>产物与说明 · L4</h2>
+      <div class="scroll art" id="artifacts">
+        <div id="artifactList"></div>
+        <div id="tier2Panel" data-optdesk-tier2="1" data-m1-tier2="1" hidden></div>
+      </div>
+    </section>
+  </main>
+  </div> <!-- #inspectorContainer -->
+
+  <footer>
+    <span id="pollInfo">轮询 —</span>
+    <span id="fetchErr"></span>
+    <span id="genInfo"></span>
+  </footer>
+  </div> <!-- #watch-root -->
+

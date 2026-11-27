@@ -21,7 +21,7 @@ Known optima:
   EVPI = 7015.56
   VSS = 1150.0
 
-Output follows the OR-Path "Numbers Truth" envelope (ADR-0002).
+Output follows the OptDesk "Numbers Truth" envelope (ADR-0002).
 """
 from __future__ import annotations
 
@@ -346,7 +346,7 @@ def solve_stochastic_lp(
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="OR-Path Two-Stage Stochastic LP Solver")
+    parser = argparse.ArgumentParser(description="OptDesk Two-Stage Stochastic LP Solver")
     parser.add_argument("problem_id", nargs="?", default="farmer_problem", help="Problem id or fixture name")
     parser.add_argument("--fixture", type=Path, default=None, help="Path to custom stochastic problem JSON")
     parser.add_argument("--output", type=Path, default=None, help="Path to write solution envelope JSON")

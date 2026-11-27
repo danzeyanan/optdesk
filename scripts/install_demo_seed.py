@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Copy demo/seed/<slug>/ trees into ORPATH_WORKDIR (merge, no overwrite by default)."""
+"""Copy demo/seed/<slug>/ trees into OPTDESK_WORKDIR (merge, no overwrite by default)."""
 from __future__ import annotations
 
 import argparse
@@ -14,11 +14,11 @@ DEFAULT_SLUGS = ("m0", "live-btube")
 
 
 def _home() -> Path:
-    return Path(os.environ.get("ORPATH_HOME") or ROOT).resolve()
+    return Path(os.environ.get("OPTDESK_HOME") or ROOT).resolve()
 
 
 def _workdir() -> Path:
-    return Path(os.environ.get("ORPATH_WORKDIR") or _home()).resolve()
+    return Path(os.environ.get("OPTDESK_WORKDIR") or _home()).resolve()
 
 
 def install_seeds(
@@ -55,7 +55,7 @@ def install_seeds(
 
 
 def main(argv: list[str] | None = None) -> int:
-    p = argparse.ArgumentParser(description="Install OR-Path demo seeds into workdir")
+    p = argparse.ArgumentParser(description="Install OptDesk demo seeds into workdir")
     p.add_argument("--seed-root", type=Path, default=None)
     p.add_argument("--workdir", type=Path, default=None)
     p.add_argument("--force", action="store_true", help="overwrite existing files")

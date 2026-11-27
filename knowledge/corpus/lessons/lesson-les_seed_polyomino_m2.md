@@ -3,7 +3,7 @@
 - kind: lesson
 - source_path: knowledge/lessons/les_seed_polyomino_m2.json
 - problem_class: polyomino_cover
-- schema: orpath.lesson.v1
+- schema: optdesk.lesson.v1
 
 ## Summary
 

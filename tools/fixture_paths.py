@@ -1,4 +1,4 @@
-"""Shared fixture path resolution under ORPATH_HOME (relocatable)."""
+"""Shared fixture path resolution under OPTDESK_HOME (relocatable)."""
 from __future__ import annotations
 
 import sys
@@ -10,14 +10,14 @@ if str(_HINT) not in sys.path:
     sys.path.insert(0, str(_HINT))
 
 try:
-    from orpath.paths import orpath_home
+    from optdesk.paths import optdesk_home
 except ImportError:  # pragma: no cover
-    def orpath_home() -> Path:  # type: ignore
+    def optdesk_home() -> Path:  # type: ignore
         return _HINT
 
 
 def root() -> Path:
-    return orpath_home()
+    return optdesk_home()
 
 
 # Back-compat name used across tools
@@ -25,7 +25,7 @@ ROOT = root()
 
 
 def fixture_dir(problem_id: str) -> Path:
-    from orpath.paths import fixture_search_roots
+    from optdesk.paths import fixture_search_roots
 
     roots = fixture_search_roots()
     # 1. Search for custom uploaded inbox datasets

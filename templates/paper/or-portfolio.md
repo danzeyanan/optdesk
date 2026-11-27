@@ -1,4 +1,4 @@
-# OR-Path paper template (portfolio / technical)
+# OptDesk paper template (portfolio / technical)
 
 Use as narrative arc for `papers/<slug>.md` (P1-1).
 

@@ -89,7 +89,7 @@ def corpus_fingerprint(corpus_dir: Path, *, root: Path) -> dict[str, Any]:
     identity = [{"path": e["path"], "sha256": e["sha256"], "size": e["size"]} for e in entries]
     blob = json.dumps(identity, sort_keys=True, separators=(",", ":"))
     return {
-        "schema": "orpath.ingest_fingerprint.v1",
+        "schema": "optdesk.ingest_fingerprint.v1",
         "n_files": len(entries),
         "files_sha256": hashlib.sha256(blob.encode("utf-8")).hexdigest(),
         "files": entries,
@@ -261,7 +261,7 @@ def main(argv: list[str] | None = None) -> int:
         "--profile",
         choices=["demo", "research", "lexical"],
         default=None,
-        help="Override ORPATH_KNOWLEDGE_PROFILE",
+        help="Override OPTDESK_KNOWLEDGE_PROFILE",
     )
     p.add_argument("--force-stub", action="store_true", help="Deprecated no-op flag kept for compatibility")
     p.add_argument(
@@ -272,7 +272,7 @@ def main(argv: list[str] | None = None) -> int:
     args = p.parse_args(argv)
 
     if args.profile:
-        os.environ["ORPATH_KNOWLEDGE_PROFILE"] = args.profile
+        os.environ["OPTDESK_KNOWLEDGE_PROFILE"] = args.profile
 
     try:
         result = ingest_corpus(

@@ -70,7 +70,7 @@ def shortest_path_solution(
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="OR-Path NetworkX shortest-path solver")
+    parser = argparse.ArgumentParser(description="OptDesk NetworkX shortest-path solver")
     parser.add_argument("problem_id")
     parser.add_argument("--source", default="S")
     parser.add_argument("--target", default="T")

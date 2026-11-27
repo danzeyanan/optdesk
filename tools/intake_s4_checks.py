@@ -38,7 +38,7 @@ def legacy_skip_intake_ok(root: Path) -> list[str]:
     if (t1 / "intake.json").is_file():
         errors.append("t1 fixture unexpectedly has intake.json (legacy should not require it)")
     # control_plane seed path should not hard-require intake
-    cp = root / "orpath" / "control_plane.py"
+    cp = root / "optdesk" / "control_plane.py"
     if cp.is_file():
         text = cp.read_text(encoding="utf-8", errors="replace")
         # allow comments mentioning intake; forbid hard required file reads of intake.json

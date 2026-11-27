@@ -7,7 +7,7 @@ Industrial VRP engine supporting:
 * Heterogeneous fleet, multi-depot, service durations, release times
 * Direct loading from Solomon / VRPLIB benchmarks (e.g. C101, R101, RC101)
 
-Output follows OR-Path Numbers Truth envelope (ADR-0002):
+Output follows OptDesk Numbers Truth envelope (ADR-0002):
   problem_id, problem_class="pyvrp", mode="pyvrp",
   status (FEASIBLE for heuristic engines — never a forged OPTIMAL),
   objective, lower_bound=None, optimality_gap=None (heuristic: no proof

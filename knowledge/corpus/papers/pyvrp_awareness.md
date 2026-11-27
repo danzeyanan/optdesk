@@ -13,7 +13,7 @@
 
 State-of-the-art open VRP metaheuristic library (HGS-style lineage).
 
-## OR-Path
+## OptDesk
 
 Optional install for experiments; **default claim ladder** remains ortools routing + validate unless product dispatch is changed.
 

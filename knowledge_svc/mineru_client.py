@@ -107,7 +107,7 @@ def extract_text_from_pdf(pdf_path: Path) -> tuple[str | None, str]:
     return None, "none"
 
 
-def write_minimal_pdf(path: Path, title: str = "OR-Path MinerU fixture") -> Path:
+def write_minimal_pdf(path: Path, title: str = "OptDesk MinerU fixture") -> Path:
     """Write a tiny valid PDF (text as stream) for offline gates — no deps."""
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -153,7 +153,7 @@ def write_or_sample_fixture_pdf(path: Path) -> Path:
     path.parent.mkdir(parents=True, exist_ok=True)
     # Multi-line text via simple Tj - keep ASCII for latin-1 stream
     lines = [
-        "OR-Path sample lecture note",
+        "OptDesk sample lecture note",
         "Shortest path Dijkstra networkx",
         "TSP Routing CP-SAT circuit",
         "CVRP capacity multi vehicle",
@@ -764,7 +764,7 @@ class MinerUClient:
             elif offline_fixture:
                 markdown = (
                     f"# Offline fixture extract: {doc_id}\n\n"
-                    f"This markdown was produced by OR-Path offline fixture "
+                    f"This markdown was produced by OptDesk offline fixture "
                     f"(no MinerU cloud / no PDF text layer).\n\n"
                     f"## Domain hints\n\n"
                     f"- shortest path Dijkstra networkx\n"
@@ -892,9 +892,9 @@ class MinerUClient:
         self.inbox_dir.mkdir(parents=True, exist_ok=True)
         pdf = self.inbox_dir / "fixture_or_mineru_phase1.pdf"
         side = self.inbox_dir / "fixture_or_mineru_phase1.md"
-        write_minimal_pdf(pdf, title="OR-Path MinerU Phase1 Fixture")
+        write_minimal_pdf(pdf, title="OptDesk MinerU Phase1 Fixture")
         side.write_text(
-            "# OR-Path MinerU Phase1 fixture note\n\n"
+            "# OptDesk MinerU Phase1 fixture note\n\n"
             "- kind: paper-mineru\n"
             "- domain: shortest_path\n\n"
             "## Content\n\n"
@@ -914,9 +914,9 @@ class MinerUClient:
         side = self.fixtures_dir / "or_sample_01.md"
         if not side.is_file():
             side.write_text(
-                "# OR-Path sample lecture note\n\n"
+                "# OptDesk sample lecture note\n\n"
                 "- kind: paper-mineru\n"
-                "- title: OR-Path sample lecture note\n"
+                "- title: OptDesk sample lecture note\n"
                 "- source: curated-fixture\n"
                 "- domain: general_or\n\n"
                 "## Topics\n\n"
@@ -933,7 +933,7 @@ class MinerUClient:
         self.manifest_path.parent.mkdir(parents=True, exist_ok=True)
         self.out_dir.mkdir(parents=True, exist_ok=True)
         doc = {
-            "schema": "orpath.mineru_manifest.v1",
+            "schema": "optdesk.mineru_manifest.v1",
             "ts": datetime.now(timezone.utc).isoformat(),
             "token_masked": mask_token(self.token),
             "has_token": bool(self.token),

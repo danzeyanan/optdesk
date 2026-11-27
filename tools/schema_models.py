@@ -1,4 +1,4 @@
-"""Pydantic contracts for OR-Path T2 (exportable to contracts/)."""
+"""Pydantic contracts for OptDesk T2 (exportable to contracts/)."""
 from __future__ import annotations
 
 from enum import Enum

@@ -3,7 +3,7 @@
 - kind: lesson
 - source_path: knowledge/lessons/les_seed_tsp_cpsat.json
 - problem_class: tsp
-- schema: orpath.lesson.v1
+- schema: optdesk.lesson.v1
 
 ## Summary
 

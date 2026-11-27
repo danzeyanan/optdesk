@@ -82,7 +82,7 @@ def step_mineru() -> dict:
 
 
 def main(argv: list[str] | None = None) -> int:
-    p = argparse.ArgumentParser(description="OR-Path knowledge smoke")
+    p = argparse.ArgumentParser(description="OptDesk knowledge smoke")
     p.add_argument(
         "--step",
         choices=["seed", "ingest", "retrieve", "cognee", "mineru", "all"],

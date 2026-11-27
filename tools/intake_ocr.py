@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Problem-surface OCR for OR-Path 1.1 intake (tools only — not an Agent).
+"""Problem-surface OCR for OptDesk 1.1 intake (tools only — not an Agent).
 
 Backends (specs/problem-intake.md §4.1 + openpi-boot plan):
   1. manual_stub — .md / .txt
   2. pdf_text    — PDF text layer via pypdf
   3. paddleocr   — images / scan PDFs via:
-       a) ORPATH_PADDLEOCR_PYTHON (default: system Python311 paddleocr)
+       a) OPTDESK_PADDLEOCR_PYTHON (default: system Python311 paddleocr)
        b) paddleocr api CLI (cloud token PADDLEOCR_ACCESS_TOKEN)
        c) rapidocr-onnxruntime fallback (backend labeled rapidocr)
 
@@ -42,7 +42,7 @@ _OCR_MIN_CHARS = 4
 
 
 def _resolve_paddle_python() -> Path | None:
-    env_py = (os.environ.get("ORPATH_PADDLEOCR_PYTHON") or "").strip()
+    env_py = (os.environ.get("OPTDESK_PADDLEOCR_PYTHON") or "").strip()
     if env_py:
         return Path(env_py)
     found = shutil.which("paddleocr-python")
@@ -272,7 +272,7 @@ raise SystemExit(1)
             text=True,
             encoding="utf-8",
             errors="replace",
-            timeout=int(os.environ.get("ORPATH_OCR_TIMEOUT", "180")),
+            timeout=int(os.environ.get("OPTDESK_OCR_TIMEOUT", "180")),
             env={**os.environ, "PYTHONNOUSERSITE": "1", "PYTHONPATH": ""},
         )
     finally:
@@ -304,11 +304,11 @@ raise SystemExit(1)
 
 def _ocr_via_paddle_api_cli(path: Path) -> tuple[str, list[str]]:
     """Cloud / service via `paddleocr api` CLI if token configured."""
-    token = (os.environ.get("PADDLEOCR_ACCESS_TOKEN") or os.environ.get("ORPATH_PADDLEOCR_TOKEN") or "").strip()
+    token = (os.environ.get("PADDLEOCR_ACCESS_TOKEN") or os.environ.get("OPTDESK_PADDLEOCR_TOKEN") or "").strip()
     if not token:
-        raise RuntimeError("paddleocr api: no PADDLEOCR_ACCESS_TOKEN / ORPATH_PADDLEOCR_TOKEN")
+        raise RuntimeError("paddleocr api: no PADDLEOCR_ACCESS_TOKEN / OPTDESK_PADDLEOCR_TOKEN")
 
-    cli_env = (os.environ.get("ORPATH_PADDLEOCR_CLI") or "").strip()
+    cli_env = (os.environ.get("OPTDESK_PADDLEOCR_CLI") or "").strip()
     exe = shutil.which("paddleocr") or (cli_env if cli_env else "")
     if not exe or (not Path(exe).is_file() and not shutil.which(str(exe))):
         raise RuntimeError(f"paddleocr CLI not found: {exe or '<unset>'}")
@@ -327,7 +327,7 @@ def _ocr_via_paddle_api_cli(path: Path) -> tuple[str, list[str]]:
             "--output",
             str(out_json),
         ]
-        base = (os.environ.get("ORPATH_PADDLEOCR_BASE_URL") or "").strip()
+        base = (os.environ.get("OPTDESK_PADDLEOCR_BASE_URL") or "").strip()
         if base:
             cmd.extend(["--base_url", base])
         proc = subprocess.run(
@@ -336,7 +336,7 @@ def _ocr_via_paddle_api_cli(path: Path) -> tuple[str, list[str]]:
             text=True,
             encoding="utf-8",
             errors="replace",
-            timeout=int(os.environ.get("ORPATH_OCR_TIMEOUT", "300")),
+            timeout=int(os.environ.get("OPTDESK_OCR_TIMEOUT", "300")),
         )
         if proc.returncode != 0:
             raise RuntimeError(
@@ -419,9 +419,9 @@ def _pdf_pages_to_images(path: Path, tmp: Path) -> list[Path]:
 def extract_image_ocr(path: Path) -> tuple[str, int | None, list[str]]:
     """OCR one image: paddle python → paddle api → rapidocr."""
     errors: list[str] = []
-    env_py = (os.environ.get("ORPATH_PADDLEOCR_PYTHON") or "").strip()
+    env_py = (os.environ.get("OPTDESK_PADDLEOCR_PYTHON") or "").strip()
     py = Path(env_py) if env_py else _DEFAULT_PADDLE_PY
-    # allow skip paddle with ORPATH_OCR_BACKEND=rapidocr only via force
+    # allow skip paddle with OPTDESK_OCR_BACKEND=rapidocr only via force
 
     if py is not None:
         try:
@@ -430,7 +430,7 @@ def extract_image_ocr(path: Path) -> tuple[str, int | None, list[str]]:
         except Exception as e:  # noqa: BLE001
             errors.append(f"paddle_python: {e}")
     else:
-        errors.append("paddle_python: ORPATH_PADDLEOCR_PYTHON not configured")
+        errors.append("paddle_python: OPTDESK_PADDLEOCR_PYTHON not configured")
 
     try:
         text, w = _ocr_via_paddle_api_cli(path)
@@ -459,7 +459,7 @@ def extract_paddleocr(path: Path) -> tuple[str, int | None, list[str]]:
 
     if suf in PDF_SUFFIXES:
         # Prefer text layer first when auto path calls us only for failed pdf_text
-        with tempfile.TemporaryDirectory(prefix="orpath-ocr-") as td:
+        with tempfile.TemporaryDirectory(prefix="optdesk-ocr-") as td:
             tmp = Path(td)
             pages_img = _pdf_pages_to_images(path, tmp)
             parts: list[str] = []
@@ -479,7 +479,7 @@ def extract_paddleocr(path: Path) -> tuple[str, int | None, list[str]]:
 def extract_rapidocr_only(path: Path) -> tuple[str, int | None, list[str]]:
     """Force rapidocr path (tests / no paddle)."""
     if path.suffix.lower() in PDF_SUFFIXES:
-        with tempfile.TemporaryDirectory(prefix="orpath-ocr-") as td:
+        with tempfile.TemporaryDirectory(prefix="optdesk-ocr-") as td:
             imgs = _pdf_pages_to_images(path, Path(td))
             parts = []
             warns: list[str] = []
@@ -495,7 +495,7 @@ def extract_rapidocr_only(path: Path) -> tuple[str, int | None, list[str]]:
 def choose_backend(path: Path, forced: str | None = None) -> str:
     if forced:
         return forced
-    env_b = (os.environ.get("ORPATH_OCR_BACKEND") or "").strip().lower()
+    env_b = (os.environ.get("OPTDESK_OCR_BACKEND") or "").strip().lower()
     if env_b in {"manual_stub", "pdf_text", "paddleocr", "rapidocr", "paddleocr_mcp"}:
         # only honor env force for matching kinds lightly
         if env_b == "rapidocr":
@@ -714,7 +714,7 @@ def validate_ocr_meta(meta: dict[str, Any]) -> list[str]:
 
 
 def main(argv: list[str] | None = None) -> int:
-    p = argparse.ArgumentParser(description="OR-Path 1.1 intake OCR")
+    p = argparse.ArgumentParser(description="OptDesk 1.1 intake OCR")
     p.add_argument("--slug", required=True, help="run slug")
     p.add_argument(
         "--in",

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Parse OCR raw → problem-brief.md + intake.json (OR-Path 1.1 S3).
+"""Parse OCR raw → problem-brief.md + intake.json (OptDesk 1.1 S3).
 
 Default path = deterministic template + light regex (specs/problem-intake.md §5.3-A).
 Does NOT call solve / modeler. Does NOT invent objective numbers.
@@ -545,7 +545,7 @@ def run_parse(
 
 
 def main(argv: list[str] | None = None) -> int:
-    p = argparse.ArgumentParser(description="OR-Path 1.1 intake parse (OCR → brief+json)")
+    p = argparse.ArgumentParser(description="OptDesk 1.1 intake parse (OCR → brief+json)")
     p.add_argument("--slug", required=True)
     p.add_argument("--ocr-raw", type=Path, required=True, help="notes/<slug>-ocr.raw.md")
     p.add_argument("--ocr-meta", type=Path, default=None)

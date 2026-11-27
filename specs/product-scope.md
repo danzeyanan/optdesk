@@ -7,7 +7,7 @@
 
 ## 1. 产品名与一句话
 
-**OR-Path Multi-Agent / Graph-OR Agent**
+**OptDesk Multi-Agent / Graph-OR Agent**
 
 自然语言/题面运筹问题 → 研究与建模 → **确定性求解 + validate** → 论文有界打回；真多 Agent 隔离；过程可审计、可可视化。
 
@@ -17,7 +17,7 @@
 
 - 作品集主独立 AI（Track B）  
 - 工程可审计 OR 闭环演示  
-- 本机：`ORPATH_HOME` + Pi + LangGraph  
+- 本机：`OPTDESK_HOME` + Pi + LangGraph  
 - **当前交付焦点：** Demo **M0**（见总流程），不是「全竞赛自动交卷」  
 
 ---
@@ -116,7 +116,7 @@ T1–1.2 closeout = **历史工程资产**，不等于愿景完成。
 
 ## 7. 工作区法
 
-- 根：`Desktop/agent` 或 `ORPATH_HOME`  
+- 根：`Desktop/agent` 或 `OPTDESK_HOME`  
 - 会话标题 ≠ cwd  
 - git：不提交 `.env`、竞赛 PDF 附件、大宗 outputs、node_modules、默认 pi-main/vendor  
 

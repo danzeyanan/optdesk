@@ -1,4 +1,4 @@
-# OR-Path 安装与部署指南（Release 安装包 · 源码部署）
+# OptDesk 安装与部署指南（Release 安装包 · 源码部署）
 
 **目标：** 开箱即用、一键启动 Web Studio 智能工作舱与运筹求解全流程。  
 **使用教程（详细）：** [`user-guide.md`](user-guide.md)  
@@ -26,14 +26,14 @@
 通过 PowerShell 一键拉取并安装官方正式发行版：
 
 ```powershell
-irm https://github.com/lanzaoi/or-path/releases/download/v1.1.0/install.ps1 | iex
+irm https://github.com/lanzaoi/optdesk/releases/download/v1.1.0/install.ps1 | iex
 ```
 
-安装程序默认释出至目录：`%LOCALAPPDATA%\Programs\orpath`
+安装程序默认释出至目录：`%LOCALAPPDATA%\Programs\optdesk`
 
 安装完成后直接运行：
 ```bat
-cd %LOCALAPPDATA%\Programs\orpath
+cd %LOCALAPPDATA%\Programs\optdesk
 START.bat
 ```
 浏览器将自动弹出并呈现 Web Studio 智能工作台。
@@ -44,14 +44,14 @@ START.bat
 
 ```bash
 # 1. 克隆代码仓库
-git clone https://github.com/lanzaoi/or-path.git
-cd or-path
+git clone https://github.com/lanzaoi/optdesk.git
+cd optdesk
 
 # 2. 安装 Python 核心依赖
 .venv/bin/pip install -r requirements.txt
 
 # 3. 运行环境诊断
-.venv/bin/python scripts/orpath_doctor.py
+.venv/bin/python scripts/optdesk_doctor.py
 
 # 4. 一键启动 Web Studio 智能做题工作舱
 # Windows 环境:
@@ -76,11 +76,11 @@ cat VERSION  # 1.1.0
 .venv/bin/python scripts/pack_release.py --platform linux-x64
 
 # 4. 运行 Release 完整性校验门禁
-.venv/bin/python scripts/l2_release_gate.py --zip dist/orpath-1.1.0-win-x64.zip --quick
-.venv/bin/python scripts/l2_release_gate.py --zip dist/orpath-1.1.0-linux-x64.zip --quick
+.venv/bin/python scripts/l2_release_gate.py --zip dist/optdesk-1.1.0-win-x64.zip --quick
+.venv/bin/python scripts/l2_release_gate.py --zip dist/optdesk-1.1.0-linux-x64.zip --quick
 
 # 5. 发布 GitHub Release
-# gh release create v1.1.0 dist/orpath-1.1.0-win-x64.zip dist/orpath-1.1.0-linux-x64.zip dist/SHA256SUMS dist/install.ps1 --title "OR-Path v1.1.0 Official Release" --notes-file docs/releases/v1.1.0-notes.md
+# gh release create v1.1.0 dist/optdesk-1.1.0-win-x64.zip dist/optdesk-1.1.0-linux-x64.zip dist/SHA256SUMS dist/install.ps1 --title "OptDesk v1.1.0 Official Release" --notes-file docs/releases/v1.1.0-notes.md
 ```
 
 ---
@@ -90,6 +90,6 @@ cat VERSION  # 1.1.0
 | 异常现象 | 根因排查 | 解决方案 |
 |----------|----------|----------|
 | 缺少 C 库编译错误 | 缺少 C/C++ 编译器 | Windows 安装 Visual C++ Build Tools；Linux 执行 `apt install build-essential` |
-| Web Studio 界面空白 | 静态资产未构建 | 执行 `.venv/bin/python orpath/web/build.py` 重新生成静态页面 |
-| 离线回归挂起 | 误触实时 API 调用 | 确认环境变量设置 `ORPATH_LIVE_SUBAGENT=0` |
+| Web Studio 界面空白 | 静态资产未构建 | 执行 `.venv/bin/python optdesk/web/build.py` 重新生成静态页面 |
+| 离线回归挂起 | 误触实时 API 调用 | 确认环境变量设置 `OPTDESK_LIVE_SUBAGENT=0` |
 | 端口冲突 (8000/8765) | 历史服务未关闭 | 任务管理器关闭旧 Python 进程，或指定端口 `START.bat --port 8080` |

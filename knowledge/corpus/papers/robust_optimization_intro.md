@@ -13,4 +13,4 @@
 Optimize against uncertainty sets rather than single forecast.
 
 ## Honesty
-Advanced research topic; not default OR-Path demo claim.
+Advanced research topic; not default OptDesk demo claim.

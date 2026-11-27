@@ -25,7 +25,7 @@
 | **派工树 L1** | 哪站 spawn 了哪个 or-*（真 toolCall，不是旁白） |
 | **Sub 过程 L2** | 选中 sub 后可见：工具调用序、读写路径、assistant 片段 |
 | **思考 L3** | 有 thinking/reasoning 则展示（默认可折叠）；**无则明确标 `thinking_unavailable`**，禁止装有 |
-| **入口固定** | `orpath.bat watch` / menu 明确项 / 本地 URL 三者至少一，**写进 README** |
+| **入口固定** | `optdesk.bat watch` / menu 明确项 / 本地 URL 三者至少一，**写进 README** |
 
 ### 0.2 什么叫「未达标」（假交付）
 
@@ -110,7 +110,7 @@ M0 — V0 + 可信数字 + 真 sub 证据（总流程）
 ### 3.1 唯一产品答案（实现后必须成立）
 
 ```text
-命令:  orpath.bat watch --slug <slug> [--thread-id <id>]
+命令:  optdesk.bat watch --slug <slug> [--thread-id <id>]
   或:  menu →「实时过程台 / Live Watch」
 
 浏览器: http://127.0.0.1:<port>/   （本机，默认打开）
@@ -192,9 +192,9 @@ LG/Pi 写盘
 
 | 模块（目标名） | 职责 |
 |----------------|------|
-| `orpath/timeline.py` 或 `orpath/watch_api.py` | 聚合 L0–L4 |
-| `scripts/orpath_watch.py` | HTTP + 静态页 |
-| `orpath.bat watch` | 启动并打开浏览器 |
+| `optdesk/timeline.py` 或 `optdesk/watch_api.py` | 聚合 L0–L4 |
+| `scripts/optdesk_watch.py` | HTTP + 静态页 |
+| `optdesk.bat watch` | 启动并打开浏览器 |
 | menu 项 | 与 bat 同入口 |
 
 **禁止：** 聚合器用 LLM 生成「协作故事」当 snapshot 主数据。
@@ -205,12 +205,12 @@ LG/Pi 写盘
 
 ### 6.1 硬勾选
 
-- [ ] `orpath.bat watch --slug …` 有文档且可跑  
+- [ ] `optdesk.bat watch --slug …` 有文档且可跑  
 - [ ] 浏览器本机页自动刷新 ≤3s  
 - [ ] 进行中 run 能看到阶段变化（L0）  
 - [ ] live MA run 能看到 sub 节点（L1）与事件（L2）  
 - [ ] L3 有或诚实无  
-- [ ] README/ORPATH **写明：实时过程台在 watch**  
+- [ ] README/OPTDESK **写明：实时过程台在 watch**  
 - [ ] 无 V0 不得宣称「可视化多 Agent 产品完成」  
 
 ### 6.2 负例
@@ -250,14 +250,14 @@ LG/Pi 写盘
 ### 9.1 S1 定义
 
 ```text
-Tier-1 脸（V0 必须）：OR-Path Watch
-  orpath.bat watch → 本机页
+Tier-1 脸（V0 必须）：OptDesk Watch
+  optdesk.bat watch → 本机页
   数据：runs/stages + outputs/.agents lead log + solution 路径
   （可选）.pi-subagents transcript
 
 Tier-2 深看 sub（增强）：
   pi-kanban / Pi FleetView
-  前提：产品 LIVE 可写 Pi session（ORPATH_PI_SESSION=1 时不传 --no-session）
+  前提：产品 LIVE 可写 Pi session（OPTDESK_PI_SESSION=1 时不传 --no-session）
   CI/gate 仍默认 --no-session
 
 Tier-3 研发/作品集（可选后置）：
@@ -277,12 +277,12 @@ Tier-3 研发/作品集（可选后置）：
 
 | 路径 | 职责 | 状态（2026-08） |
 |------|------|----------------|
-| `orpath/watch_snapshot.py` | 聚合 L0–L4 JSON | **已有**（V0 工程） |
-| `scripts/orpath_watch.py` | HTTP + 轮询 | **已有** |
-| `orpath/web/watch.html` | 三栏 UI | **已有** |
-| `orpath.bat watch` / menu 6 | 入口 | **已有** |
+| `optdesk/watch_snapshot.py` | 聚合 L0–L4 JSON | **已有**（V0 工程） |
+| `scripts/optdesk_watch.py` | HTTP + 轮询 | **已有** |
+| `optdesk/web/watch.html` | 三栏 UI | **已有** |
+| `optdesk.bat watch` / menu 6 | 入口 | **已有** |
 | `scripts/v0_watch_gate.py` | V0 门禁 | **已有** |
-| `ORPATH_PI_SESSION` | 写 session 供 kanban | **未/未普及** |
+| `OPTDESK_PI_SESSION` | 写 session 供 kanban | **未/未普及** |
 | pi-kanban / Langfuse | Tier-2/3 | **P4 session 桥 + P5 文档/开关**；kanban 安装与 LF span **可选未强制** |
 
 **诚实：** `docs/archive/closeouts/m0-closeout.md` 记 V0 **工程** PASS；用户体感仍「不理想」→ 见 **§11 五阶段完工**（目标 = **真·实时可视体验**，不是再勾一次 gate）。
@@ -352,10 +352,10 @@ Tier-3 研发/作品集（可选后置）：
 
 | 做 | 状态 |
 |----|------|
-| `orpath.bat watch-run` / menu 7 | ✅ |
+| `optdesk.bat watch-run` / menu 7 | ✅ |
 | mock 默认；`--live` 可选；`--keep-watch` | ✅ |
 | 证据 `outputs/<slug>-watch-run.json`（本 slug stages_grew） | ✅ |
-| `p3_watch_run_gate` / `orpath.bat p3-gate` | ✅ |
+| `p3_watch_run_gate` / `optdesk.bat p3-gate` | ✅ |
 | `docs/_deprecated/v0-smoke.md` 主路径改 P3 | ✅ |
 
 **PASS 话术：** 「这就是实时可视化主路径（watch-run）」——Tier-2 kanban 仍归 P4。
@@ -368,7 +368,7 @@ Tier-3 研发/作品集（可选后置）：
 
 | 做 | 状态 |
 |----|------|
-| `ORPATH_PI_SESSION=1` → lead 不加 `--no-session`；默认/0 仍 ephemeral | ✅ |
+| `OPTDESK_PI_SESSION=1` → lead 不加 `--no-session`；默认/0 仍 ephemeral | ✅ |
 | lead 头写 `pi_session` / `sessions_root` | ✅ |
 | Watch `tier2` + UI 面板；honesty `tier2_session_off` | ✅ |
 | `docs/_deprecated/p4-tier2-deep-look.md`；`p4-gate` | ✅ |

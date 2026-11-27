@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Unified solve dispatch — one interface, many adapters (ADR-0002).
 
-Callers (orpath.gates, CLIs) should use ``solve()`` / ``validate()`` here
+Callers (optdesk.gates, CLIs) should use ``solve()`` / ``validate()`` here
 instead of hard-coding tools/solve_*.py names.
 """
 from __future__ import annotations
@@ -119,9 +119,9 @@ def _run_py(
 ) -> tuple[int, str, str]:
     cmd = [sys.executable, str(script), *args]
     env = os.environ.copy()
-    env["ORPATH_WORKDIR"] = str(cwd)
+    env["OPTDESK_WORKDIR"] = str(cwd)
     if timeout_sec is None:
-        raw_env = (env.get("ORPATH_SOLVER_TIMEOUT") or "").strip()
+        raw_env = (env.get("OPTDESK_SOLVER_TIMEOUT") or "").strip()
         eff_to = int(raw_env) if raw_env.isdigit() and int(raw_env) > 0 else 120
     else:
         eff_to = int(timeout_sec)
@@ -603,10 +603,10 @@ def solve(
         ready = input_readiness()
         if not ready["ok"]:
             # Public installs ship the original contest attachments EXCLUDED,
-            # so a real solve is impossible. When ORPATH_TUBE_REUSE=1 and a
+            # so a real solve is impossible. When OPTDESK_TUBE_REUSE=1 and a
             # shipped (public-verified) q*-envelope exists on disk, honor it;
             # otherwise fail safe with the honest BLOCKED envelope.
-            reuse = str(os.environ.get("ORPATH_TUBE_REUSE") or "").strip() == "1"
+            reuse = str(os.environ.get("OPTDESK_TUBE_REUSE") or "").strip() == "1"
             shipped = None
             if reuse:
                 for cand in _tube_out_dirs(root):
@@ -639,7 +639,7 @@ def solve(
             raw = json.dumps(data, ensure_ascii=False)
             return True, data, raw
         # Adapter uses install-root paths for CSV/OUT — run with install cwd.
-        if os.environ.get("ORPATH_TUBE_REUSE") == "1":
+        if os.environ.get("OPTDESK_TUBE_REUSE") == "1":
             # Demo path: reuse the already-shipped b-tube-cut answers instead of
             # re-running the Q1–Q4 beam search (minutes). Env-gated, off by default.
             try:
@@ -669,17 +669,17 @@ def solve(
         if not ok_e:
             return False, data, "envelope: " + "; ".join(e_errs)
         return True, data, raw
-    prev_wd = os.environ.get("ORPATH_WORKDIR")
-    os.environ["ORPATH_WORKDIR"] = str(root)
+    prev_wd = os.environ.get("OPTDESK_WORKDIR")
+    os.environ["OPTDESK_WORKDIR"] = str(root)
     try:
         handled, code, out, err = _try_in_proc(script_name, args)
         if not handled:
             code, out, err = _run_py(script, args, root)
     finally:
         if prev_wd is None:
-            os.environ.pop("ORPATH_WORKDIR", None)
+            os.environ.pop("OPTDESK_WORKDIR", None)
         else:
-            os.environ["ORPATH_WORKDIR"] = prev_wd
+            os.environ["OPTDESK_WORKDIR"] = prev_wd
     if code != 0:
         return False, {}, (err or out).strip()
     try:
@@ -768,7 +768,7 @@ def list_adapters() -> dict[str, str]:
 def main(argv: list[str] | None = None) -> int:
     import argparse
 
-    p = argparse.ArgumentParser(description="OR-Path unified solve dispatch (ADR-0002)")
+    p = argparse.ArgumentParser(description="OptDesk unified solve dispatch (ADR-0002)")
     p.add_argument("problem_id")
     p.add_argument(
         "--mode",

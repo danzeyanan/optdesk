@@ -1,8 +1,8 @@
-# LangGraph stage map for OR-Path (research view)
+# LangGraph stage map for OptDesk (research view)
 
 
 - kind: paper-note
-- title: LangGraph stage map for OR-Path (research view)
+- title: LangGraph stage map for OptDesk (research view)
 - source: curated
 
 - kind: paper-note

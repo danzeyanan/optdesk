@@ -3,13 +3,13 @@
 把题面文件丢这里，然后：
 
 ```bat
-orpath.bat run-full --slug myrun --thread-id myrun
+optdesk.bat run-full --slug myrun --thread-id myrun
 ```
 
 或只审题：
 
 ```bat
-orpath.bat intake-auto --slug myrun
+optdesk.bat intake-auto --slug myrun
 ```
 
 ## 接受的扩展名

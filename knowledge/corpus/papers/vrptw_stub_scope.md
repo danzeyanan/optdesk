@@ -14,7 +14,7 @@
 
 Each customer has [ready, due] service window; waiting may be allowed; lateness often forbidden.
 
-## OR-Path honesty
+## OptDesk honesty
 
 - T2 multi-vehicle CVRP is **without** time windows
 - Seed graph may list `time_window` as optional stub constraint

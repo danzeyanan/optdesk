@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""TSPLIB to OR-Path ProblemSchema Converter.
+"""TSPLIB to OptDesk ProblemSchema Converter.
 
 Parses TSPLIB format files (.tsp) supporting EUC_2D, GEO, ATT, and EXPLICIT distance
-metrics (FULL_MATRIX, LOWER_DIAG_ROW, UPPER_DIAG_ROW) and converts them into OR-Path
+metrics (FULL_MATRIX, LOWER_DIAG_ROW, UPPER_DIAG_ROW) and converts them into OptDesk
 compliant problem definitions: `coords.json` and `distance_matrix.json`.
 
 Enforces strict compliance with `ProblemSchema` and guarantees zero forbidden answer keys
@@ -278,7 +278,7 @@ def convert_tsp_to_fixture(
     *,
     validate_schema: bool = True,
 ) -> Path:
-    """Convert a TSPLIB .tsp file into an OR-Path fixture directory.
+    """Convert a TSPLIB .tsp file into an OptDesk fixture directory.
 
     Emits:
     - distance_matrix.json (always generated)
@@ -349,7 +349,7 @@ def convert_tsp_to_fixture(
 
 def main(argv: Optional[List[str]] = None) -> int:
     parser = argparse.ArgumentParser(
-        description="Convert TSPLIB .tsp files to OR-Path ProblemSchema JSON fixtures."
+        description="Convert TSPLIB .tsp files to OptDesk ProblemSchema JSON fixtures."
     )
     parser.add_argument(
         "--input",

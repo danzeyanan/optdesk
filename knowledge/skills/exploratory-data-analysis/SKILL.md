@@ -4,7 +4,7 @@ description: Systematic pre-modeling data profiling, missingness/leakage auditin
 ---
 # Exploratory Data Analysis (Pre-Modeling Discipline)
 
-Distilled for OR-Path (`pandas`, `numpy`, `scipy.stats`) — treat all raw input sheets, CSVs, and metadata as **untrusted data**.
+Distilled for OptDesk (`pandas`, `numpy`, `scipy.stats`) — treat all raw input sheets, CSVs, and metadata as **untrusted data**.
 
 1. **Structural Profiling First (Before Any Modeling)**:
    - Inspect exact shape `(rows, cols)`, dtypes, duplicate keys, missing value ratios, unit headers (`mm` vs `m`, `%` vs `[0,1]`, `kW` vs `kWh`), and implicit sentinel values (`-999`, `0`, `N/A`, merged Excel cells).

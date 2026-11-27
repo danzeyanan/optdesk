@@ -185,7 +185,7 @@ def write_retrieval_artifact(path: Path, artifact: RetrievalArtifact) -> Path:
 
 
 def main(argv: list[str] | None = None) -> int:
-    p = argparse.ArgumentParser(description="OR-Path bilingual lexical knowledge retrieve")
+    p = argparse.ArgumentParser(description="OptDesk bilingual lexical knowledge retrieve")
     p.add_argument("--query", required=True, help="Search query")
     p.add_argument("--topk", type=int, default=5)
     p.add_argument(
@@ -207,7 +207,7 @@ def main(argv: list[str] | None = None) -> int:
         "--profile",
         choices=["demo", "research", "lexical"],
         default=None,
-        help="Override ORPATH_KNOWLEDGE_PROFILE",
+        help="Override OPTDESK_KNOWLEDGE_PROFILE",
     )
     p.add_argument(
         "--force-stub",
@@ -217,7 +217,7 @@ def main(argv: list[str] | None = None) -> int:
     args = p.parse_args(argv)
 
     if args.profile:
-        os.environ["ORPATH_KNOWLEDGE_PROFILE"] = args.profile
+        os.environ["OPTDESK_KNOWLEDGE_PROFILE"] = args.profile
 
     try:
         art = retrieve(

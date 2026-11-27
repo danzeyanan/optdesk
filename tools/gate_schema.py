@@ -8,14 +8,14 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-# also expose the repo root so the full orpath.domain_registry (22 classes)
+# also expose the repo root so the full optdesk.domain_registry (22 classes)
 # resolves in subprocess mode (cwd may be a workdir without the package).
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from schema_models import FORBIDDEN_SCHEMA_KEYS, walk_forbidden_keys  # noqa: E402
 
 # Prefer package registry when available (product install)
 try:
-    from orpath.domain_registry import (  # type: ignore
+    from optdesk.domain_registry import (  # type: ignore
         CUSTOM_OPTIMIZATION_CLASSES,
         MICROGRID_SCHEMA_KEYS,
         POLYOMINO_SCHEMA_KEYS,
@@ -187,7 +187,7 @@ def check_schema(data: dict) -> list[str]:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="OR-Path modeler schema gate")
+    parser = argparse.ArgumentParser(description="OptDesk modeler schema gate")
     parser.add_argument("schema_path", type=Path)
     args = parser.parse_args(argv)
     path: Path = args.schema_path

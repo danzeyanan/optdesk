@@ -11,7 +11,7 @@ Shift rostering (nurse / workforce scheduling) over a planning horizon with:
 
 Default benchmark: 8 nurses × 14 days, demand Morning=2 / Afternoon=2 / Night=1.
 
-Output follows the OR-Path "Numbers Truth" envelope (ADR-0002):
+Output follows the OptDesk "Numbers Truth" envelope (ADR-0002):
   problem_id, problem_class="staff_rostering", mode="staff_rostering",
   status, objective, solver, source, num_employees, num_days, shifts,
   roster (dict[str, list[str]]), schedule_by_day (list[dict]),
@@ -247,7 +247,7 @@ def solve_staff_rostering(
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="OR-Path Staff Rostering solver (OR-Tools CP-SAT)"
+        description="OptDesk Staff Rostering solver (OR-Tools CP-SAT)"
     )
     parser.add_argument("--employees", type=int, default=8)
     parser.add_argument("--days", type=int, default=14)

@@ -323,7 +323,7 @@ def verify_custom_sandbox(
         checks.append(ast_res)
         if ast_res["ok"]:
             env = dict(os.environ)
-            env["ORPATH_WORKDIR"] = str(root)
+            env["OPTDESK_WORKDIR"] = str(root)
             env.setdefault("CUSTOM_MIP_OUT_DIR", str(solution_path.parent))
             try:
                 proc = subprocess.run(
@@ -434,7 +434,7 @@ def verify_custom_sandbox(
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="OR-Path Numbers Truth 2.0 custom sandbox gate")
+    parser = argparse.ArgumentParser(description="OptDesk Numbers Truth 2.0 custom sandbox gate")
     parser.add_argument("--workdir", type=Path, default=Path.cwd())
     parser.add_argument("--slug", required=True)
     parser.add_argument("--solution", type=Path, default=None)

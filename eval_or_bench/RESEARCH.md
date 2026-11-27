@@ -1,4 +1,4 @@
-# OR-Path Benchmark Research & Selection Report (M1)
+# OptDesk Benchmark Research & Selection Report (M1)
 
 **Milestone:** M1 (R1: Deep Research & Benchmark Selection)  
 **Author:** M1 Worker 1  
@@ -9,16 +9,16 @@
 
 ## 1. Executive Summary & Objectives
 
-This document establishes the official benchmark evaluation research, public suite analysis, instance selection strategy, schema mapping rules, distance metric formulations, risk mitigations, and out-of-scope boundaries for the OR-Path evaluation framework (`eval_or_bench/`).
+This document establishes the official benchmark evaluation research, public suite analysis, instance selection strategy, schema mapping rules, distance metric formulations, risk mitigations, and out-of-scope boundaries for the OptDesk evaluation framework (`eval_or_bench/`).
 
-OR-Path evaluates combinatorial optimization problems through a deterministic multi-stage pipeline:
+OptDesk evaluates combinatorial optimization problems through a deterministic multi-stage pipeline:
 $$\text{Problem Intake} \longrightarrow \text{ProblemSchema Validation} \longrightarrow \text{solve\_dispatch} \longrightarrow \text{solve\_envelope} \longrightarrow \text{validate\_solution}$$
 
 To ensure absolute adherence to **"Numbers Truth"** (where reported objectives derive exclusively from independent deterministic recomputation rather than unverified prose claims), this report:
-1. Conducts a comparative evaluation of five major public benchmark suites (TSPLIB, CVRPLIB, Solomon VRPTW, OR-Library, MIPLIB) against OR-Path repository capabilities.
+1. Conducts a comparative evaluation of five major public benchmark suites (TSPLIB, CVRPLIB, Solomon VRPTW, OR-Library, MIPLIB) against OptDesk repository capabilities.
 2. Selects a canonical suite of 8 TSPLIB benchmark instances (`burma14`, `ulysses16`, `gr17`, `bayg29`, `swiss42`, `att48`, `eil51`, `kroA100`) covering dimensions $14 \le N \le 100$, multiple metric types (`EUC_2D`, `GEO`, `ATT`, `EXPLICIT`), and exact published mathematical optimal values backed by literature citations.
 3. Formulates a strict 3-tier reference solution taxonomy (`optimal`, `bks`, `unknown`).
-4. Specifies the lossless mapping protocol from standard `.tsp` formats to OR-Path `ProblemSchema` JSON specifications (`coords.json`, `distance_matrix.json`).
+4. Specifies the lossless mapping protocol from standard `.tsp` formats to OptDesk `ProblemSchema` JSON specifications (`coords.json`, `distance_matrix.json`).
 5. Details the exact mathematical distance metric rounding rules (`EUC_2D`, `GEO`, `ATT`, `EXPLICIT`) and establishes the mandatory architectural requirement that `distance_matrix.json` must be generated for all instances to prevent validation distance mismatch errors.
 6. Analyzes key execution risks (indexing shifts, solver timeouts, metric rounding) and declares explicit out-of-scope boundaries.
 
@@ -26,15 +26,15 @@ To ensure absolute adherence to **"Numbers Truth"** (where reported objectives d
 
 ## 2. Public Benchmark Suite Comparison Matrix
 
-OR-Path natively registers five canonical problem classes in `orpath/domain_registry.py`: `shortest_path`, `tsp`, `vrp`, `tube_cut`, and `polyomino_cover`. The matrix below compares standard public benchmark libraries against these engine capabilities:
+OptDesk natively registers five canonical problem classes in `optdesk/domain_registry.py`: `shortest_path`, `tsp`, `vrp`, `tube_cut`, and `polyomino_cover`. The matrix below compares standard public benchmark libraries against these engine capabilities:
 
-| Benchmark Suite | Primary Problem Domains | Fit with OR-Path Engine | Supported Solvers in OR-Path | Schema & Converter Compatibility | Recommendation & Rationale |
+| Benchmark Suite | Primary Problem Domains | Fit with OptDesk Engine | Supported Solvers in OptDesk | Schema & Converter Compatibility | Recommendation & Rationale |
 |---|---|---|---|---|---|
 | **TSPLIB** | Symmetric TSP, Asymmetric TSP (ATSP), CVRP, Hamiltonian Cycle | **High / Full Alignment** (`tsp`, `vrp`) | `cpsat` (exact, small $N \le 20$), `highs` (MILP), `ortools` (routing/metaheuristics) | Direct mapping to `coords.json` and `distance_matrix.json` | **PRIMARY SELECTION (M1/M2).** Standardized `.tsp` format, mathematically proven optimal values, clean mapping into `tsp` domain schema. |
 | **CVRPLIB** | Capacitated Vehicle Routing Problem (Augerat, Christofides, Golden) | **High Alignment** (`vrp`) | `ortools` (VRP routing engine with vehicle capacity checks) | Maps to `locations.json`, `demands`, `capacities`, `vehicle_count` | **SECONDARY CANDIDATE (M2 extension).** Ideal for testing multi-vehicle capacity constraints and fleet routing. |
 | **Solomon VRPTW** | Vehicle Routing with Time Windows (56 instances: C1, C2, R1, R2, RC1, RC2) | **Partial Alignment** (`vrp` with time windows) | `validate_solution.py` has basic TW checks; `solve_ortools.py` requires TW adapter expansion | Maps to `locations.json` + `time_windows` / `service_times` | **FUTURE EXPANSION.** Requires extending solver builders in `solve_ortools.py` to handle window constraints natively. |
 | **OR-Library (Beasley)** | Set Cover, Bin Packing, Job Shop, Knapsack, TSP | **Partial Alignment** (specific sub-domains) | `tube` (1D stock cut), `polyomino` (2D cover), `networkx`/`cpsat` (TSP) | Domain-specific schemas (`board.json` / stock item specs) | **SELECTIVE USE.** Supported sub-problems can be converted, but arbitrary OR-Lib LPs require dedicated domain schemas. |
-| **MIPLIB (2017/2024)** | General Mixed Integer Linear Programming (`.mps` / `.lp`) | **Low / Out-of-Scope** (`status: "BLOCKED"`) | `highs` (generic LP/MILP solver) | Lacks domain `ProblemSchema`; violates structural domain invariants | **OUT OF SCOPE.** OR-Path requires domain-structured schema inputs rather than raw unstructured MILP constraint matrices. |
+| **MIPLIB (2017/2024)** | General Mixed Integer Linear Programming (`.mps` / `.lp`) | **Low / Out-of-Scope** (`status: "BLOCKED"`) | `highs` (generic LP/MILP solver) | Lacks domain `ProblemSchema`; violates structural domain invariants | **OUT OF SCOPE.** OptDesk requires domain-structured schema inputs rather than raw unstructured MILP constraint matrices. |
 
 ---
 
@@ -57,7 +57,7 @@ We select 8 canonical TSPLIB benchmark instances covering dimensions from $N = 1
 
 ## 4. Reference Solution Taxonomy
 
-To prevent misrepresenting heuristic upper bounds as mathematical proofs, OR-Path strictly categorizes reference target values into three distinct taxonomy levels:
+To prevent misrepresenting heuristic upper bounds as mathematical proofs, OptDesk strictly categorizes reference target values into three distinct taxonomy levels:
 
 1. **`optimal`**:
    - **Definition**: Mathematically proven global optimal objective value. The upper bound equals the lower bound ($\text{gap} = 0.0\%$).
@@ -73,7 +73,7 @@ To prevent misrepresenting heuristic upper bounds as mathematical proofs, OR-Pat
 
 ---
 
-## 5. Mapping Strategy: `.tsp` Format to OR-Path `ProblemSchema`
+## 5. Mapping Strategy: `.tsp` Format to OptDesk `ProblemSchema`
 
 ### 5.1 Input File Specification (`.tsp` Format)
 TSPLIB `.tsp` files comprise header key-value metadata followed by raw data sections:
@@ -98,7 +98,7 @@ For each instance, `eval_or_bench/tsplib_converter.py` emits a clean directory u
 
 ### 5.3 Node Indexing Normalization
 - TSPLIB nodes are 1-indexed (`1`, `2`, ..., `N`).
-- OR-Path solvers (`cpsat`, `ortools`, `highs`) and `validate_solution.py` expect 0-indexed string labels (`"0"`, `"1"`, ..., `"n-1"`).
+- OptDesk solvers (`cpsat`, `ortools`, `highs`) and `validate_solution.py` expect 0-indexed string labels (`"0"`, `"1"`, ..., `"n-1"`).
 - **Mapping Rule**: TSPLIB node ID $k \in \{1 \dots N\}$ maps to label `"k-1"`.
 - When reporting tours, solver tour `["0", "3", "1", "0"]` maps back to 1-indexed IDs `[1, 4, 2, 1]` for external literature comparison.
 

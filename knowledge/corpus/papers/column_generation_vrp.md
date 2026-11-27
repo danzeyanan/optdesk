@@ -13,4 +13,4 @@
 Master problem selects routes; pricing generates negative reduced-cost columns (often ESPPRC).
 
 ## Product honesty
-OR-Path default VRP remains OR-Tools Routing + validate. Column generation is research vocabulary unless a registered solve_mode exists.
+OptDesk default VRP remains OR-Tools Routing + validate. Column generation is research vocabulary unless a registered solve_mode exists.

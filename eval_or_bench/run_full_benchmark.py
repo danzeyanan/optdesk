@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Full TSPLIB Benchmark Runner for OR-Path.
+"""Full TSPLIB Benchmark Runner for OptDesk.
 
 Runs solve_dispatch -> validate_solution on all 8 TSPLIB instances,
 computes gap vs published optimal, and generates:
@@ -39,7 +39,7 @@ def run_benchmark():
     total_optimal = 0
 
     print("=" * 70)
-    print("OR-Path TSPLIB Benchmark — Full Evaluation Run")
+    print("OptDesk TSPLIB Benchmark — Full Evaluation Run")
     print(f"Timestamp: {datetime.now(timezone(timedelta(hours=8))).isoformat()}")
     print("=" * 70)
 
@@ -135,7 +135,7 @@ def run_benchmark():
             "failed": "Solve or validate error",
         },
         "not_tested": [
-            "LIVE Multi-Agent pipeline (run_orpath.py)",
+            "LIVE Multi-Agent pipeline (run_optdesk.py)",
             "Watch process visibility UI",
             "Paper generation chain",
             "Polyomino / Cutting Stock problem classes",
@@ -152,7 +152,7 @@ def run_benchmark():
     # Write Markdown
     md_path = _RESULTS_DIR / "summary.md"
     with open(md_path, "w", encoding="utf-8") as f:
-        f.write("# OR-Path TSPLIB Benchmark Results\n\n")
+        f.write("# OptDesk TSPLIB Benchmark Results\n\n")
         f.write(f"**Suite:** TSPLIB  \n")
         f.write(f"**Run:** {summary['run_timestamp']}  \n")
         f.write(f"**Pass:** {total_pass}/{len(INSTANCES)}  |  ")

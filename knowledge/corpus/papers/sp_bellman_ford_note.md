@@ -19,8 +19,8 @@ Relax all edges |V|−1 times; detects negative cycles.
 |-------|--------|
 | Non-negative weights | Dijkstra (default product) |
 | Negative edges, no neg cycle needed handling | Bellman–Ford |
-| Dense all-pairs | Floyd–Warshall (not default OR-Path SP) |
+| Dense all-pairs | Floyd–Warshall (not default OptDesk SP) |
 
 ## Product note
 
-OR-Path default SP track remains NetworkX Dijkstra unless a future adapter registers BF. Research may mention BF; solve still uses dispatch.
+OptDesk default SP track remains NetworkX Dijkstra unless a future adapter registers BF. Research may mention BF; solve still uses dispatch.

@@ -473,12 +473,12 @@ def _validate_tube_v2(problem_id: str, sol: dict, qs: dict) -> list[dict]:
                 "strict v2 geometry recomputation skipped (numbers truth preserved)",
             )
         ]
-    if not isinstance(model, dict) or model.get("schema") != "orpath.tube_model.v2":
+    if not isinstance(model, dict) or model.get("schema") != "optdesk.tube_model.v2":
         return [
             _tube_check(
                 "strict_model_snapshot",
                 False,
-                "orpath.tube_model.v2 snapshot required; stale/light outputs are not strictly valid",
+                "optdesk.tube_model.v2 snapshot required; stale/light outputs are not strictly valid",
             )
         ]
     lengths = model.get("lengths")

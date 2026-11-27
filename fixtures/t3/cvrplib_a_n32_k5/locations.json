@@ -76,6 +76,6 @@
   "provenance": {
     "instance": "https://galgos.inf.puc-rio.br/cvrplib/en/download/instance/4",
     "best_known_solution": "https://galgos.inf.puc-rio.br/cvrplib/en/download/bks/4",
-    "index_conversion": "CVRPLIB node ids 1..32 converted to OR-Path labels 0..31; depot 1 became 0"
+    "index_conversion": "CVRPLIB node ids 1..32 converted to OptDesk labels 0..31; depot 1 became 0"
   }
 }

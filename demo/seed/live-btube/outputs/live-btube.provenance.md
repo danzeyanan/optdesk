@@ -57,6 +57,6 @@ Final candidate rule (Feynman): revised > cited > draft > paper.
 - runs_dir: C:\Users\Lanzao\Desktop\agent\runs\live-btube
 - artifact_manifest_path: C:\Users\Lanzao\Desktop\agent\runs\live-btube\artifact_hashes.json
 - last_snapshot_path: C:\Users\Lanzao\Desktop\agent\runs\live-btube\stages\0050_human_stop.json
-- orpath_checkpoint_id: 
+- optdesk_checkpoint_id: 
 - pipeline: product
-- orpath_checkpoint_id: 1f18f414-466d-6d80-802d-62e6986fbb95
+- optdesk_checkpoint_id: 1f18f414-466d-6d80-802d-62e6986fbb95

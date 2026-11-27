@@ -1,7 +1,7 @@
-# docs/ — OR-Path 官方文档导航
+# docs/ — OptDesk 官方文档导航
 
 **原则：** 顶层只放「当前生效且必须查阅的文档」。历史关单报告、早期施工计划、原始运行证据已统一沉淀至 **`archive/`** 目录。  
-系统核心法条位于 **`../specs/`**；日常命令速查见仓库根目录 **`../ORPATH.md`**；一键启动见 **`../START.bat`** / **`../START.sh`**。
+系统核心法条位于 **`../specs/`**；日常命令速查见仓库根目录 **`../OPTDESK.md`**；一键启动见 **`../START.bat`** / **`../START.sh`**。
 
 ---
 
@@ -13,7 +13,7 @@
 | **[`watch-studio.md`](watch-studio.md)** | ★ **Web Studio 与 Live Watch 前端实现架构**（双向工作舱、实时看板、数据流） | 前端 / 全栈开发者 |
 | **[`../START.bat`](../START.bat)** | Windows / WSL 智能做题工作舱一键启动器 | 全体用户 |
 | **[`../START.sh`](../START.sh)** | Linux / macOS 智能做题工作舱一键启动器 | 全体用户 |
-| **[`../ORPATH.md`](../ORPATH.md)** | 命令行日常指令极速备忘清单（CLI CheatSheet） | 开发者 / 自动化运维 |
+| **[`../OPTDESK.md`](../OPTDESK.md)** | 命令行日常指令极速备忘清单（CLI CheatSheet） | 开发者 / 自动化运维 |
 
 ---
 

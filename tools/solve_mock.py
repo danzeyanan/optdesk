@@ -29,7 +29,7 @@ def load_solution(problem_id: str) -> dict:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="OR-Path mock solver (fixture JSON)")
+    parser = argparse.ArgumentParser(description="OptDesk mock solver (fixture JSON)")
     parser.add_argument("problem_id", help="Fixture id under fixtures/t1|t2/<id>/")
     args = parser.parse_args(argv)
     try:

@@ -204,7 +204,7 @@ def solve_tsp_highs(problem_id: str, *, time_limit_s: float = 30.0) -> dict[str,
 
 
 def main(argv: list[str] | None = None) -> int:
-    p = argparse.ArgumentParser(description="OR-Path exact HiGHS TSP")
+    p = argparse.ArgumentParser(description="OptDesk exact HiGHS TSP")
     p.add_argument("problem_id")
     p.add_argument("--time-limit-s", type=float, default=30.0)
     args = p.parse_args(argv)

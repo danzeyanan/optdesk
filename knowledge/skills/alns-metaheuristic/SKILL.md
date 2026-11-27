@@ -6,7 +6,7 @@ description: ALNS adaptive large neighbourhood search framework for heuristic ro
 # alns-metaheuristic (upstream material)
 
 > Vendored pointer skill. Source: https://cdn.jsdelivr.net/gh/N-Wouda/ALNS@main/README.md
-> OR-Path numbers authority remains `tools/solve_*` + validate unless you explicitly switch engines.
+> OptDesk numbers authority remains `tools/solve_*` + validate unless you explicitly switch engines.
 
 Install: `pip install ALNS`. Metaheuristic — never claim proven optimal.
 

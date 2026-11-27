@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """P0-2: Claim map gate — every strong numeric/external claim must map to solution or research evidence.
 
-Not full NLI; enforces traceability contracts used by OR-Path papers:
+Not full NLI; enforces traceability contracts used by OptDesk papers:
 - objective-like and large numerics ⊆ solution tokens (aligns with R2) OR labeled non-result
 - each HTTP(S) URL ⊆ whitelist
 - research path / chunk_id / seed id mentioned when knowledge_mode != off and retrieval has ids
@@ -306,7 +306,7 @@ def build_claim_map(
         # fallback to solution.meta.proven_optimal
         proven = False
         try:
-            from orpath.agents.optimality_claim_auditor import OptimalityClaimAuditor
+            from optdesk.agents.optimality_claim_auditor import OptimalityClaimAuditor
             auditor = OptimalityClaimAuditor()
             proven, reason = auditor.verify_mathematical_proof(
                 solver_metadata=solution.get("meta"),
@@ -336,7 +336,7 @@ def build_claim_map(
 
 
 def main(argv: list[str] | None = None) -> int:
-    p = argparse.ArgumentParser(description="OR-Path P0 claim map gate")
+    p = argparse.ArgumentParser(description="OptDesk P0 claim map gate")
     p.add_argument("--draft", type=Path, required=True)
     p.add_argument("--solution", type=Path, required=True)
     p.add_argument("--whitelist", type=Path, default=None)

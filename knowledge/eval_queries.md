@@ -31,7 +31,7 @@ Run after `knowledge-sync` or `knowledge-rebuild`.
 ## Runner
 
 ```bat
-orpath.bat knowledge-eval
+optdesk.bat knowledge-eval
 :: or: .venv-314\Scripts\python.exe scripts/knowledge_eval.py
 ```
 

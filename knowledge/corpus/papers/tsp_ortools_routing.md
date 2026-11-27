@@ -13,7 +13,7 @@
 
 Traveling Salesman Problem (TSP): visit each city once and return to the depot; minimize tour length.
 
-## Product wiring (OR-Path)
+## Product wiring (OptDesk)
 
 - `problem_class`: `tsp`
 - Default exact-ish track for small n: OR-Tools Routing (`tools/solve_ortools.py`) or CP-SAT circuit on tiny n

@@ -609,7 +609,7 @@ def main(argv: list[str] | None = None) -> int:
                 )
                 data["problem_id"] = args.problem_id
             except FileNotFoundError:
-                if args.is_replay or os.environ.get("ORPATH_FIXTURE_REPLAY") == "1":
+                if args.is_replay or os.environ.get("OPTDESK_FIXTURE_REPLAY") == "1":
                     data = solve_q1_min_cover()
                     data["problem_id"] = args.problem_id
                     meta = data.setdefault("meta", {})

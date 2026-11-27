@@ -1,6 +1,6 @@
 {
   "id": "les_seed_vrp_routing",
-  "schema": "orpath.lesson.v1",
+  "schema": "optdesk.lesson.v1",
   "slug": "seed",
   "problem_class": "vrp",
   "created": "2026-08-04T00:00:00Z",

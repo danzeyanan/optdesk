@@ -18,9 +18,9 @@
 ## 预处理（v2 Phase 1）
 
 ```bat
-orpath.bat knowledge-preprocess
-orpath.bat knowledge-sync
-orpath.bat phase1-mineru-gate
+optdesk.bat knowledge-preprocess
+optdesk.bat knowledge-sync
+optdesk.bat phase1-mineru-gate
 ```
 
 - 有 `MINERU_API_TOKEN`：尝试云提交（可选）  
@@ -30,12 +30,12 @@ orpath.bat phase1-mineru-gate
 ## 语料规模（v2 Phase 3）
 
 - `papers/**` 目标 ≥40（含 `_from_mineru`）
-- 门禁：`orpath.bat phase3-scale-gate`
+- 门禁：`optdesk.bat phase3-scale-gate`
 - 索引：`knowledge/CORPUS.md`
 
 ```bat
-orpath.bat knowledge-sync
-orpath.bat knowledge-retrieve --query "polyomino CP-SAT" --mode hybrid --topk 5
+optdesk.bat knowledge-sync
+optdesk.bat knowledge-retrieve --query "polyomino CP-SAT" --mode hybrid --topk 5
 ```
 
 ## 禁止
