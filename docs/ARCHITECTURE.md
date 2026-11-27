@@ -18,7 +18,7 @@
   ├─ AGENTS.md / CLAUDE.md     项目最高法与智能体守则
   ├─ optdesk/                   LangGraph 控制面 (graph_product.py, control_plane.py) · 4 精锐、adaptive_graph 与 Web Studio
   ├─ tools/                    27 台重型运筹求解器 (solve_*.py) · 独立验证器 (validate_solution.py / validators/)
-  ├─ knowledge/                19 份运筹建模技能 (knowledge/skills/，含 or-reduction-playbook) + 语料种子
+  ├─ knowledge/                27 份运筹建模技能 (knowledge/skills/，含 or-reduction-playbook) + 语料种子
   ├─ knowledge_svc/            本地双语词法检索（BM25 + SQLite FTS5 + 中英运筹扩写）
   ├─ contracts/                领域协作与工件 JSON Schema 契约
   ├─ scripts/                  CLI 控制器 · custom_sandbox_gate · DIMO 红队门禁 · 诊断脚本

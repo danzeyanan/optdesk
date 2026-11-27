@@ -19,7 +19,7 @@
 ## 核心工程资产概览
 
 1. **Web Studio 智能做题舱 (`START.bat`, `START.sh`, `optdesk/web/`, `optdesk/studio_analyzer.py`)**
-   - 原生支持 `.env` 配置的讯飞星火 `spark-x2.6` 与 DeepSeek 模型，配合本地 ONNX `bge-m3` + FTS5 混合知识检索（`knowledge_svc/`）。
+   - 原生支持 `.env` 配置的讯飞星火 `spark-x2.6` 与 DeepSeek 模型，配合本地 BM25 + SQLite FTS5 双语词法检索（`knowledge_svc/`）。
    - 支持拖拽导入题面文件夹/PDF/Markdown/文本、三视角并发机理拆解、交互式反问对齐与一键求解（以实时 Live Watch 看板为准，不以静态文件夹作为假交付）。
 2. **硬核运筹求解器矩阵 (`tools/` & `scripts/`)**
    - **图与路径规划**：`tools/solve_ortools.py`, `tools/solve_highs.py`, `tools/solve_networkx.py`
@@ -28,10 +28,9 @@
    - **园区光储充微电网多时段规划与滚动 MPC**：`tools/solve_microgrid.py`, `tools/microgrid_reporting.py`
 3. **独立物理与数学验证器 (`tools/validate_solution.py` & `tools/validators/`)**
    - 所有求解结果必须通过确定性验证器的独立重算校验（Numbers Truth）。
-4. **单元测试与门禁验证体系 (`tools/test_*.py` & `scripts/*_gate.py`)**
+4. **单元测试与门禁验证体系 (`tools/test_*.py` & `scripts/custom_sandbox_gate.py`)**
    - `pytest tools/ -q -p no:langsmith`
-   - `python scripts/problem_workbench_gate.py`
-   - `python scripts/v0_watch_gate.py`
+   - `python scripts/custom_sandbox_gate.py`
 
 ---
 
@@ -53,14 +52,10 @@ optdesk.bat validate --problem-id tube_cut_b2026 --solution outputs/live-btube-s
 
 :: 3. 知识库检索与同步
 optdesk.bat knowledge-sync
-optdesk.bat knowledge-retrieve --query "polyomino CP-SAT" --mode hybrid --topk 5
+optdesk.bat knowledge-retrieve --query "polyomino CP-SAT" --topk 5
 optdesk.bat promote-run --slug <slug>
 
 :: 4. 核心门禁验证
-optdesk.bat workbench-gate
-optdesk.bat v0-watch-gate
-optdesk.bat t1-gate
-optdesk.bat t2-gate
-optdesk.bat m1-gate
-optdesk.bat m2-gate
+optdesk.bat test
+optdesk.bat doctor
 ```

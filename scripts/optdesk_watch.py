@@ -665,7 +665,7 @@ class WatchHandler(SimpleHTTPRequestHandler):
             rel_sub = path.split("/", 2)[-1]
             cand = (WEB_DIR / "src" / rel_sub).resolve()
             src_root = (WEB_DIR / "src").resolve()
-            if cand.is_file() and str(cand).startswith(str(src_root)):
+            if cand.is_file() and cand.is_relative_to(src_root):
                 ext = cand.suffix.lower()
                 ctype = "text/plain"
                 if ext == ".css":

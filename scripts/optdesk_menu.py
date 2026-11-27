@@ -46,7 +46,7 @@ def main() -> int:
     print("  5) Microgrid Solver         - 园区光储充微电网多时段 LP 与滚动 MPC")
     print("  6) Routing Solver           - 最短路 / TSP / CVRP / VRPTW 路径规划")
     print("  7) Demo M0                  - 运行 M0 最短路基准演示与独立验证")
-    print("  8) Workbench Gate           - 运行 Web Studio 智能做题工作舱门禁")
+    print("  8) Unit Tests               - 运行核心单元测试套件 (pytest tools/)")
     print("  d) Doctor                   - 运行系统环境、求解器与验证器健康检查")
     print("  0) Quit                     - 退出")
     print("======================================================================")
@@ -81,7 +81,7 @@ def main() -> int:
         slug = input("Slug [m0]: ").strip() or "m0"
         return _run(["demo-m0", "--slug", slug, "--no-live"])
     if choice == "8":
-        return _run(["workbench-gate"])
+        return _run(["test"])
     if choice.lower() in {"d", "doctor"}:
         return _run(["doctor"])
     print("unknown choice")

@@ -100,6 +100,30 @@ def _resolve_root() -> Path:
     return Path.cwd()
 
 
+def _resolve_home() -> Path:
+    """Resolve install/repository root (OPTDESK_HOME) for built-in benchmark fixtures."""
+    try:
+        from optdesk.paths import optdesk_home
+
+        return optdesk_home().resolve()
+    except Exception:
+        return Path(__file__).resolve().parents[2]
+
+
+def _resolve_fixture_path(rel_or_path: str | Path) -> Path:
+    """Resolve a benchmark fixture path, preferring OPTDESK_HOME over OPTDESK_WORKDIR."""
+    p = Path(rel_or_path)
+    if p.is_absolute():
+        return p
+    home_cand = _resolve_home() / p
+    if home_cand.is_file():
+        return home_cand
+    work_cand = _resolve_root() / p
+    if work_cand.is_file():
+        return work_cand
+    return home_cand
+
+
 def _json(payload: dict[str, Any]) -> str:
     return json.dumps(payload, ensure_ascii=False, indent=2, default=str)
 
@@ -149,10 +173,7 @@ def profile_routing_data(solomon_path: str = "fixtures/benchmarks/vrp/c101.txt")
         JSON with instance shape, integrity flags, worst triangle-inequality
         violations, and the coordinate SHA-256 hash.
     """
-    root = _resolve_root()
-    p = Path(solomon_path)
-    if not p.is_absolute():
-        p = root / p
+    p = _resolve_fixture_path(solomon_path)
     if not p.is_file():
         return _json({"ok": False, "error": f"instance not found: {p}"})
     try:
@@ -310,9 +331,8 @@ def profile_scheduling_data(instance: str = "ft06") -> str:
     Returns:
         JSON with instance shape, published bounds, and recomputed work content.
     """
-    root = _resolve_root()
     inst = instance.strip()
-    cand = root / "fixtures" / "benchmarks" / "taillard" / "jssp" / f"{inst}.json"
+    cand = _resolve_fixture_path(Path("fixtures") / "benchmarks" / "taillard" / "jssp" / f"{inst}.json")
     if not cand.is_file():
         return _json({"ok": False, "error": f"instance not found: {cand}"})
     data = _load_json(cand)
@@ -637,8 +657,7 @@ def profile_facility_data(benchmark: str = "cap41") -> str:
     Returns:
         JSON with instance shape, aggregate demand, and known optimum.
     """
-    root = _resolve_root()
-    cand = root / "fixtures" / "benchmarks" / "orlib_cflp" / f"{benchmark}.txt"
+    cand = _resolve_fixture_path(Path("fixtures") / "benchmarks" / "orlib_cflp" / f"{benchmark}.txt")
     if not cand.is_file():
         return _json({"ok": False, "error": f"benchmark not found: {cand}"})
     lines = [ln.split() for ln in cand.read_text(encoding="utf-8").splitlines() if ln.split()]
@@ -742,10 +761,7 @@ def profile_pricing_data(fixture: str = "fixtures/benchmarks/stochastic/farmer_p
     Returns:
         JSON with scenario count, crop structure, and price/demand summary.
     """
-    root = _resolve_root()
-    p = Path(fixture)
-    if not p.is_absolute():
-        p = root / p
+    p = _resolve_fixture_path(fixture)
     if not p.is_file():
         return _json({"ok": False, "error": f"fixture not found: {p}"})
     data = _load_json(p)
@@ -827,8 +843,7 @@ def profile_project_data(instance: str = "j301_1") -> str:
     Returns:
         JSON with instance shape, DAG stats, and resource profile.
     """
-    root = _resolve_root()
-    cand = root / "fixtures" / "benchmarks" / "psplib" / f"{instance}.sm"
+    cand = _resolve_fixture_path(Path("fixtures") / "benchmarks" / "psplib" / f"{instance}.sm")
     if not cand.is_file():
         return _json({"ok": False, "error": f"instance not found: {cand}"})
     try:

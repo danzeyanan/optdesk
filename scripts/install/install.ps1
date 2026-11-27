@@ -1,13 +1,13 @@
-# OptDesk installer (Windows)
+﻿# OptDesk installer (Windows)
 # Usage:
-#   irm https://github.com/lanzaoi/optdesk/releases/download/v1.1.0/install.ps1 | iex
-#   powershell -File install.ps1 -LocalZip .\dist\optdesk-1.1.0-win-x64.zip
-#   powershell -File install.ps1 -Version 1.1.0
+#   irm https://github.com/danzeyanan/optdesk/releases/download/v1.1.1/install.ps1 | iex
+#   powershell -File install.ps1 -LocalZip .\dist\optdesk-1.1.1-win-x64.zip
+#   powershell -File install.ps1 -Version 1.1.1
 
 param(
   [string]$Version = "latest",
   [string]$InstallDir = "",
-  [string]$Repo = "lanzaoi/optdesk",
+  [string]$Repo = "danzeyanan/optdesk",
   [string]$LocalZip = "",
   [switch]$SkipSetup,
   [switch]$NoPath

@@ -142,7 +142,7 @@ EOF
     run_py optdesk/run_optdesk.py list "$@"
     ;;
   gui-demo)
-    run_py optdesk/run_optdesk.py run --fresh --auto-intake --slug gui-demo --thread-id gui-demo --problem-id shortest_path --solve-mode mock --intake-in "$OPTDESK_HOME/fixtures/intake/ok/source.txt"
+    run_py optdesk/run_optdesk.py run --fresh --auto-intake --no-live-subagent --workdir "$OPTDESK_WORKDIR" --slug gui-demo --thread-id gui-demo --problem-id shortest_path --solve-mode mock --intake-in "$OPTDESK_HOME/fixtures/intake/ok/source.txt"
     ;;
   paper)
     run_py scripts/optdesk_paper.py "$@"
@@ -189,10 +189,6 @@ EOF
   mcp)
     echo "[OptDesk] MCP stdio: $PY -m optdesk.mcp_server"
     run_py -m optdesk.mcp_server
-    ;;
-  mcp-ortools)
-    echo "[OptDesk] OR-Tools MCP (vendored Jacck/mcp-ortools)"
-    run_py -m mcp_ortools.server
     ;;
   pack-release)
     run_py scripts/pack_release.py "$@"

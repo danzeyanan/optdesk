@@ -10,7 +10,7 @@ if "!RAW_HOME:~-1!"=="\" set "RAW_HOME=!RAW_HOME:~0,-1!"
 set "WSL_RAW_HOME=!RAW_HOME:\=/!"
 
 set "WSL_DISTRO="
-set "WSL_LINUX_DIR=/home/lanzao/antigravity/dazzling-bell"
+set "WSL_LINUX_DIR="
 set "IS_WSL_UNC=0"
 if /i "!RAW_HOME:~0,16!"=="\\wsl.localhost\" (
     set "IS_WSL_UNC=1"
@@ -158,7 +158,6 @@ if /i "%CMD%"=="memory-record" goto :memory_record
 if /i "%CMD%"=="memory-list" goto :memory_list
 if /i "%CMD%"=="tools-list" goto :tools_list
 if /i "%CMD%"=="mcp" goto :mcp
-if /i "%CMD%"=="mcp-ortools" goto :mcp_ortools
 if /i "%CMD%"=="pack-release" goto :pack_release
 if /i "%CMD%"=="test" goto :pytest
 if /i "%CMD%"=="pytest" goto :pytest
@@ -178,15 +177,16 @@ if /i "!CMD!"=="watch" (
     if "%~2"=="" goto :wsl_studio
 )
 if defined WSL_DISTRO (
-    wsl.exe -d "!WSL_DISTRO!" bash -lc "IFS=; D=$(wslpath -u $1 2>/dev/null || echo $2); W=$(wslpath -u $3 2>/dev/null || echo $D); export OPTDESK_HOME=$D; export OPTDESK_WORKDIR=$W; shift 3; cd $D && exec ./optdesk.sh $*" -- "!WSL_RAW_HOME!" "!WSL_LINUX_DIR!" "!WSL_RAW_WORKDIR!" !CMD! !SUB_ARGS!
+    wsl.exe -d "!WSL_DISTRO!" bash -lc "IFS=; D=$(wslpath -u $1 2>/dev/null || echo $2); [ -n \"$D\" ] || { echo '[ERROR] cannot resolve WSL path for '$1 >&2; exit 1; }; W=$(wslpath -u $3 2>/dev/null || echo $D); export OPTDESK_HOME=$D; export OPTDESK_WORKDIR=$W; shift 3; cd \"$D\" && exec ./optdesk.sh $*" -- "!WSL_RAW_HOME!" "!WSL_LINUX_DIR!" "!WSL_RAW_WORKDIR!" !CMD! !SUB_ARGS!
 ) else (
-    wsl.exe bash -lc "IFS=; D=$(wslpath -u $1 2>/dev/null || echo $2); W=$(wslpath -u $3 2>/dev/null || echo $D); export OPTDESK_HOME=$D; export OPTDESK_WORKDIR=$W; shift 3; cd $D && exec ./optdesk.sh $*" -- "!WSL_RAW_HOME!" "!WSL_LINUX_DIR!" "!WSL_RAW_WORKDIR!" !CMD! !SUB_ARGS!
+    wsl.exe bash -lc "IFS=; D=$(wslpath -u $1 2>/dev/null || echo $2); [ -n \"$D\" ] || { echo '[ERROR] cannot resolve WSL path for '$1 >&2; exit 1; }; W=$(wslpath -u $3 2>/dev/null || echo $D); export OPTDESK_HOME=$D; export OPTDESK_WORKDIR=$W; shift 3; cd \"$D\" && exec ./optdesk.sh $*" -- "!WSL_RAW_HOME!" "!WSL_LINUX_DIR!" "!WSL_RAW_WORKDIR!" !CMD! !SUB_ARGS!
 )
 set "EC=!ERRORLEVEL!"
 if "!PUSHD_OK!"=="1" popd
 exit /b !EC!
 
 :wsl_studio
+if not defined OPTDESK_HOST set "OPTDESK_HOST=127.0.0.1"
 set "PORT=%~2"
 if "!PORT!"=="" set "PORT=8765"
 set "SLUG=%~3"
@@ -204,9 +204,9 @@ echo ======================================================================
 echo.
 start "" "!URL!"
 if defined WSL_DISTRO (
-    wsl.exe -d "!WSL_DISTRO!" bash -lc "IFS=; D=$(wslpath -u $1 2>/dev/null || echo $2); cd $D && exec .venv/bin/python scripts/optdesk_watch.py --slug $3 --thread-id $4 --host 0.0.0.0 --port $5 --no-browser" -- "!WSL_RAW_HOME!" "!WSL_LINUX_DIR!" "!SLUG!" "!THREAD!" "!PORT!"
+    wsl.exe -d "!WSL_DISTRO!" bash -lc "IFS=; D=$(wslpath -u $1 2>/dev/null || echo $2); [ -n \"$D\" ] || { echo '[ERROR] cannot resolve WSL path for '$1 >&2; exit 1; }; cd \"$D\" && exec .venv/bin/python scripts/optdesk_watch.py --slug $3 --thread-id $4 --host $6 --port $5 --no-browser" -- "!WSL_RAW_HOME!" "!WSL_LINUX_DIR!" "!SLUG!" "!THREAD!" "!PORT!" "!OPTDESK_HOST!"
 ) else (
-    wsl.exe bash -lc "IFS=; D=$(wslpath -u $1 2>/dev/null || echo $2); cd $D && exec .venv/bin/python scripts/optdesk_watch.py --slug $3 --thread-id $4 --host 0.0.0.0 --port $5 --no-browser" -- "!WSL_RAW_HOME!" "!WSL_LINUX_DIR!" "!SLUG!" "!THREAD!" "!PORT!"
+    wsl.exe bash -lc "IFS=; D=$(wslpath -u $1 2>/dev/null || echo $2); [ -n \"$D\" ] || { echo '[ERROR] cannot resolve WSL path for '$1 >&2; exit 1; }; cd \"$D\" && exec .venv/bin/python scripts/optdesk_watch.py --slug $3 --thread-id $4 --host $6 --port $5 --no-browser" -- "!WSL_RAW_HOME!" "!WSL_LINUX_DIR!" "!SLUG!" "!THREAD!" "!PORT!" "!OPTDESK_HOST!"
 )
 set "EC=!ERRORLEVEL!"
 if "!PUSHD_OK!"=="1" popd
@@ -396,7 +396,7 @@ if "!PUSHD_OK!"=="1" popd
 exit /b !EC!
 
 :gui_demo
-"%PY%" "!OPTDESK_HOME!\optdesk\run_optdesk.py" run --fresh --auto-intake --slug gui-demo --thread-id gui-demo --problem-id shortest_path --solve-mode mock --intake-in "!OPTDESK_HOME!\fixtures\intake\ok\source.txt"
+"%PY%" "!OPTDESK_HOME!\optdesk\run_optdesk.py" run --fresh --auto-intake --no-live-subagent --workdir "!OPTDESK_WORKDIR!" --slug gui-demo --thread-id gui-demo --problem-id shortest_path --solve-mode mock --intake-in "!OPTDESK_HOME!\fixtures\intake\ok\source.txt"
 set "EC=!ERRORLEVEL!"
 if "!PUSHD_OK!"=="1" popd
 exit /b !EC!
@@ -496,13 +496,6 @@ exit /b !EC!
 :mcp
 echo [OptDesk] MCP stdio server — connect host to: "%PY%" -m optdesk.mcp_server
 "%PY%" -m optdesk.mcp_server
-set "EC=!ERRORLEVEL!"
-if "!PUSHD_OK!"=="1" popd
-exit /b !EC!
-
-:mcp_ortools
-echo [OptDesk] OR-Tools MCP (vendored Jacck/mcp-ortools)
-"%PY%" -m mcp_ortools.server
 set "EC=!ERRORLEVEL!"
 if "!PUSHD_OK!"=="1" popd
 exit /b !EC!

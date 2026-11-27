@@ -15,6 +15,7 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 from typing import Any
 
@@ -127,15 +128,33 @@ def _resolve_safe_write_path(file_path: str) -> tuple[Path | None, str]:
     return target, ""
 
 
+_FORBIDDEN_READ_FILENAMES: frozenset[str] = frozenset({".env", ".env.local", "backend.env"})
+
+
+def _is_safe_read_target(resolved: Path, workdir: Path) -> bool:
+    """Block secret env files and restrict reads to workdir, REPO_ROOT, or system temp."""
+    if resolved.name.lower() in _FORBIDDEN_READ_FILENAMES:
+        return False
+    allowed_roots = (
+        workdir.resolve(),
+        REPO_ROOT.resolve(),
+        Path(tempfile.gettempdir()).resolve(),
+    )
+    return any(resolved.is_relative_to(base) for base in allowed_roots)
+
+
 def _resolve_read_file(file_path: str) -> Path | None:
-    """Resolve an existing readable file against workdir and repo knowledge/skills."""
+    """Resolve an existing readable file against workdir, repo, and temp boundaries."""
     raw = str(file_path or "").strip()
     if not raw:
         return None
     root = _resolve_root().resolve()
     cand = Path(raw).expanduser()
     if cand.is_absolute():
-        return cand if cand.is_file() else None
+        resolved = cand.resolve()
+        if resolved.is_file() and _is_safe_read_target(resolved, root):
+            return resolved
+        return None
 
     name = Path(raw).name
     candidates = [
@@ -153,8 +172,9 @@ def _resolve_read_file(file_path: str) -> Path | None:
         candidates.append(REPO_ROOT / norm_raw)
 
     for c in candidates:
-        if c.is_file():
-            return c
+        resolved = c.resolve()
+        if resolved.is_file() and _is_safe_read_target(resolved, root):
+            return resolved
     return None
 
 

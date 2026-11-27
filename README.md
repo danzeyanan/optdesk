@@ -15,7 +15,7 @@
 
 点击下方动图可查看或下载 **`1080p` 完整有声演示视频**（04:48，完整演示 2025 数模国赛 A 题导入对齐、快/深双模切换、8 阶段状态流转、6 轮演化抽屉、7 项物理校验、6 章全屏论文审阅、人导断点介入以及 30 秒国一标尺消融对照表）：
 
-[![OptDesk 演示视频预览](./docs/media/optdesk-demo-preview.gif)](https://github.com/lanzaoi/optdesk/raw/main/docs/media/optdesk-demo.mp4)
+[![OptDesk 演示视频预览](./docs/media/optdesk-demo-preview.gif)](https://github.com/danzeyanan/optdesk/raw/main/docs/media/optdesk-demo.mp4)
 
 > 📺 **完整视频文件**：[`docs/media/optdesk-demo.mp4`](./docs/media/optdesk-demo.mp4)（`22 MB`，`1920×1080`，H.264/AAC）。
 
@@ -43,9 +43,9 @@
 | **适用场景** | 日常作业、时间受限场景（性价比最高） | 复杂多阶段竞赛难题、高价值工业排产与论文全案交付 |
 
 ### 代码级防线与工程底座
-- **三阶段可复用算子核（[`tools/or_kernels/`](./tools/or_kernels/)）**：`物理几何离散提取 → 通用运筹规约（HiGHS / OR-Tools）→ 连续局部抛光`，统一调度 24 类求解模块。
+- **三阶段可复用算子核（[`tools/or_kernels/`](./tools/or_kernels/)）**：`物理几何离散提取 → 通用运筹规约（HiGHS / OR-Tools）→ 连续局部抛光`，统一调度 27 类求解模块。
 - **三道硬隔离门禁**：AST 静态禁导求解库 + 沙箱读写权限门禁与硬编码伪造拦截 + 5 类数据篡改注入测试（检验校验器真能抓假）+ 最优性措辞审计。
-- **LangGraph 16 节点文件指针流水线（[`optdesk/graph_product.py`](./optdesk/graph_product.py)）**：大体积解向量与表格全量落盘，状态仅传文件指针防上下文溢出；基于 SQLite 持久化支持断点续跑；历史经验先剥离具体坐标与数值后再回灌本地混合知识库（BM25 + FTS5 + BGE-M3 + RRF），杜绝跨题串数。
+- **LangGraph 16 节点文件指针流水线（[`optdesk/graph_product.py`](./optdesk/graph_product.py)）**：大体积解向量与表格全量落盘，状态仅传文件指针防上下文溢出；基于 SQLite 持久化支持断点续跑；历史经验先剥离具体坐标与数值后再回灌本地双语词法知识库（BM25 + SQLite FTS5），杜绝跨题串数。
 
 ---
 
@@ -96,5 +96,5 @@ pytest tools/ -q -p no:langsmith
 | [`optdesk/agents/`](./optdesk/agents/) | 4 常驻智能体、10 套领域专家插件（`cartridges.py`）与双轨演化账本 |
 | [`tools/or_kernels/`](./tools/or_kernels/) | 三阶段通用运筹算子核（物理提取、MILP 规约、连续遮蔽/LNS 局部抛光） |
 | [`tools/validate_solution.py`](./tools/validate_solution.py) | 独立物理重算校验总入口与 [`tools/validators/`](./tools/validators/) 各域校验器 |
-| [`knowledge/skills/`](./knowledge/skills/) & [`knowledge_svc/`](./knowledge_svc/) | 领域专家 Skill 知识包与本地混合检索底座（BM25 + FTS5 + BGE-M3） |
+| [`knowledge/skills/`](./knowledge/skills/) & [`knowledge_svc/`](./knowledge_svc/) | 领域专家 Skill 知识包与本地双语词法检索底座（BM25 + SQLite FTS5） |
 | [`docs/media/`](./docs/media/) | 演示视频（`.mp4`）、预览动图（`.gif`）与核心功能/对照实验截图 |

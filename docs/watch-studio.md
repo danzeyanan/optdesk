@@ -19,19 +19,20 @@ optdesk/web/
 ├── src/
 │   ├── css/
 │   │   ├── base.css        # 全局变量、排版重置与 mode-studio / mode-inspector 容器布局
-│   │   ├── studio.css      # 做题工作舱专属样式：卡片、滚动条、问答表单、成果下载
-│   │   └── inspector.css   # 过程检视台样式：工具栏、阶段泳道、对话表单、模态框
+│   │   ├── studio/         # 做题工作舱专属样式（cards, drawer, layout, pipeline_intake, viz）
+│   │   └── watch/          # 过程检视台样式（layout, panels, workbench）
 │   ├── html/
 │   │   ├── header.html     # 顶栏导航、双模式切换按钮与状态徽标
-│   │   ├── studio.html     # 做题工作舱三步卡片结构
-│   │   ├── inspector.html  # 专家检视台原生布局与底部栏
-│   │   └── modals.html     # 题目导入弹窗与工件查看器
+│   │   ├── studio/         # 做题工作舱模板（analysis, drawer, result, shell）
+│   │   └── watch/          # 专家检视台模板与弹窗（modals, shell）
 │   └── js/
 │       ├── common.js       # 核心工具函数、状态字典与模式切换
-│       ├── studio.js       # 做题舱前端逻辑：拖拽解析、API 配置、研判、确认求解
-│       └── inspector.js    # 检视台前端逻辑：轮询/SSE 双轨、阶段渲染、Steer 表单
+│       ├── intake.js       # 题目导入共用逻辑
+│       ├── studio/         # 做题舱前端逻辑（analyze, boot, drawer, files, result, state, viz）
+│       └── watch/          # 检视台前端逻辑（boot, dialogue, intake_modal, state, timeline, workbench）
 ├── build.py                # 本地构建装配器（比对时间戳按需生成）
-└── watch.html              # 最终生成的单文件（提交进仓库，供服务与门禁使用）
+├── studio.html             # 最终生成的 Studio 单文件
+└── watch.html              # 最终生成的 Watch 单文件（提交进仓库，供服务与门禁使用）
 ```
 
 ## 3. 构建与静态服务
@@ -44,8 +45,8 @@ optdesk/web/
 
 验证构建与门禁：
 ```bash
-python optdesk/web/build.py --force
-.venv/bin/python scripts/problem_workbench_gate.py
+.venv/bin/python optdesk/web/build.py --force
+.venv/bin/pytest tools/test_frontend_health.py tools/test_watch_multiagent_api.py -q -p no:langsmith
 ```
 
 ## 4. 缺陷根因与修复

@@ -15,8 +15,11 @@ so product CI does not require MCP deps.
 from __future__ import annotations
 
 import json
+import os
+import re
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 from typing import Any
 
@@ -127,10 +130,25 @@ def _call_tool(name: str, arguments: dict[str, Any] | None) -> dict[str, Any]:
         )
         return {"path": str(path)}
     if name == "optdesk_validate_check":
-        pid = str(args.get("problem_id") or "")
-        sol = str(args.get("solution_path") or "")
+        pid = str(args.get("problem_id") or "").strip()
+        if not pid or not re.fullmatch(r"[A-Za-z0-9_-]+", pid):
+            raise ValueError(f"invalid problem_id: {pid!r} (only [A-Za-z0-9_-]+ allowed)")
+        sol = str(args.get("solution_path") or "").strip()
+        if not sol:
+            raise ValueError("solution_path is required")
+        wd_raw = (os.environ.get("OPTDESK_WORKDIR") or "").strip()
+        workdir = Path(wd_raw).expanduser().resolve() if wd_raw else ROOT.resolve()
+        sol_cand = Path(sol).expanduser()
+        sol_resolved = sol_cand.resolve() if sol_cand.is_absolute() else (workdir / sol_cand).resolve()
+        allowed_bases = (
+            workdir,
+            ROOT.resolve(),
+            Path(tempfile.gettempdir()).resolve(),
+        )
+        if not any(sol_resolved.is_relative_to(base) for base in allowed_bases):
+            raise ValueError(f"solution_path escapes workspace/temp boundaries: {sol!r}")
         script = ROOT / "tools" / "validate_solution.py"
-        cmd = [sys.executable, str(script), "--problem-id", pid, "--solution", sol]
+        cmd = [sys.executable, str(script), "--problem-id", pid, "--solution", str(sol_resolved)]
         r = subprocess.run(
             cmd, cwd=str(ROOT), text=True, encoding="utf-8", errors="replace", capture_output=True
         )

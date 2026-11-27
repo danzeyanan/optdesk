@@ -943,8 +943,22 @@ def run_deterministic_doc_gate(state: Mapping[str, Any]) -> dict[str, Any]:
             candidates.add(str(int(v)))
         if not any(c in text for c in candidates):
             errors.append(f"declared objective {v} not present in paper (Numbers Truth binding)")
-    if not state.get("proven_optimal") and "全局最优" in text:
-        errors.append("proven_optimal=False but paper claims 全局最优 (optimality honesty violation)")
+    if not state.get("proven_optimal"):
+        from optdesk.agents.optimality_claim_auditor import ClaimSeverity, OptimalityClaimAuditor
+
+        auditor = OptimalityClaimAuditor()
+        audit_res = auditor.audit_text(
+            text,
+            solver_metadata={"proven_optimal": False},
+            solution_envelope={"proven_optimal": False},
+        )
+        if not audit_res.passed:
+            viol_terms = ", ".join(
+                sorted({c.term for c in audit_res.claims if c.severity == ClaimSeverity.VIOLATION})
+            )
+            errors.append(
+                f"proven_optimal=False but paper claims unproven optimality ({viol_terms}) (optimality honesty violation)"
+            )
     if _FAKE_CITE_RE.search(text):
         errors.append("fabricated citation placeholder detected in paper (伪造引用占位符)")
     if state.get("require_knowledge_citations"):

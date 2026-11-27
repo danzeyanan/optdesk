@@ -2,7 +2,7 @@
 
 **目标：** 开箱即用、一键启动 Web Studio 智能工作舱与运筹求解全流程。  
 **使用教程（详细）：** [`user-guide.md`](user-guide.md)  
-**当前版本：** 仓库根 `VERSION`（**1.1.0 正式版**）
+**当前版本：** 仓库根 `VERSION`（**1.1.1 正式版**）
 
 ---
 
@@ -21,12 +21,12 @@
 
 ## 2. Release 正式版安装包（推荐普通用户）
 
-### v1.1.0 正式版一键安装
+### v1.1.1 正式版一键安装
 
 通过 PowerShell 一键拉取并安装官方正式发行版：
 
 ```powershell
-irm https://github.com/lanzaoi/optdesk/releases/download/v1.1.0/install.ps1 | iex
+irm https://github.com/danzeyanan/optdesk/releases/download/v1.1.1/install.ps1 | iex
 ```
 
 安装程序默认释出至目录：`%LOCALAPPDATA%\Programs\optdesk`
@@ -44,7 +44,7 @@ START.bat
 
 ```bash
 # 1. 克隆代码仓库
-git clone https://github.com/lanzaoi/optdesk.git
+git clone https://github.com/danzeyanan/optdesk.git
 cd optdesk
 
 # 2. 安装 Python 核心依赖
@@ -66,21 +66,20 @@ START.bat
 
 ```bash
 # 1. 确认版本文件
-cat VERSION  # 1.1.0
+cat VERSION  # 1.1.1
 
-# 2. 导出或校验演示种子
-.venv/bin/python scripts/export_demo_seed.py --slug all
+# 2. 释放或校验演示种子
+.venv/bin/python scripts/install_demo_seed.py
 
 # 3. 执行官方多平台打包（生成 zip 与 SHA256SUMS）
 .venv/bin/python scripts/pack_release.py --platform win-x64
 .venv/bin/python scripts/pack_release.py --platform linux-x64
 
-# 4. 运行 Release 完整性校验门禁
-.venv/bin/python scripts/l2_release_gate.py --zip dist/optdesk-1.1.0-win-x64.zip --quick
-.venv/bin/python scripts/l2_release_gate.py --zip dist/optdesk-1.1.0-linux-x64.zip --quick
+# 4. 运行核心单元测试验证
+.venv/bin/pytest tools/ -q -p no:langsmith
 
 # 5. 发布 GitHub Release
-# gh release create v1.1.0 dist/optdesk-1.1.0-win-x64.zip dist/optdesk-1.1.0-linux-x64.zip dist/SHA256SUMS dist/install.ps1 --title "OptDesk v1.1.0 Official Release" --notes-file docs/releases/v1.1.0-notes.md
+# gh release create v1.1.1 dist/optdesk-1.1.1-win-x64.zip dist/optdesk-1.1.1-linux-x64.zip dist/SHA256SUMS dist/install.ps1 --title "OptDesk v1.1.1 Official Release" --notes-file docs/releases/v1.1.0-notes.md
 ```
 
 ---
@@ -92,4 +91,4 @@ cat VERSION  # 1.1.0
 | 缺少 C 库编译错误 | 缺少 C/C++ 编译器 | Windows 安装 Visual C++ Build Tools；Linux 执行 `apt install build-essential` |
 | Web Studio 界面空白 | 静态资产未构建 | 执行 `.venv/bin/python optdesk/web/build.py` 重新生成静态页面 |
 | 离线回归挂起 | 误触实时 API 调用 | 确认环境变量设置 `OPTDESK_LIVE_SUBAGENT=0` |
-| 端口冲突 (8000/8765) | 历史服务未关闭 | 任务管理器关闭旧 Python 进程，或指定端口 `START.bat --port 8080` |
+| 端口冲突 (8765) | 历史服务未关闭 | 任务管理器关闭旧 Python 进程，或指定端口 `START.bat --port 8080` |

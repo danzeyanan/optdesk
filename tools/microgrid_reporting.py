@@ -454,7 +454,7 @@ def generate_audit_markdown(sol: dict[str, Any], checks: list[dict[str, Any]]) -
 ## 4. 交付文件完整性与结构审计清单
 
 所有 5 份竞赛官方结果 Excel 表格均已严格按照题目规定路径与模板结构落盘：
-路径基准：`/mnt/c/Users/Lanzao/Downloads/CUMCM2026Problems/C题/附件/附件5/`
+路径基准：`fixtures/benchmarks/microgrid/`
 
 | 文件名 | 对应题目 | 数据行数 | 数据列数 | 结构对齐与空值核验 |
 | :--- | :--- | :--- | :--- | :--- |

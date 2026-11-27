@@ -72,6 +72,7 @@ def solve_min_cost_flow(
             "status": "INFEASIBLE",
             "objective": -1,
             "solver": "networkx-network-simplex",
+            "source": "tools/solve_network_flow.py",
             "flow": {},
         }
 

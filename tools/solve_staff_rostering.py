@@ -157,7 +157,7 @@ def solve_staff_rostering(
             "problem_class": "staff_rostering",
             "mode": "staff_rostering",
             "status": "INFEASIBLE",
-            "objective": None,
+            "objective": 0.0,
             "solver": DEFAULT_SOLVER,
             "source": "tools/solve_staff_rostering.py",
             "num_employees": num_employees,

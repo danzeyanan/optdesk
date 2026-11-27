@@ -63,8 +63,8 @@ OptDesk 是由纯 Python 原生驱动的**多智能体运筹优化（Operations 
 START.bat
 ```
 
-启动后，系统会在本地启动 FastAPI/Uvicorn 服务并自动唤起浏览器打开：
-`http://127.0.0.1:8000`
+启动后，系统会在本地启动 stdlib HTTP 服务并自动唤起浏览器打开：
+`http://127.0.0.1:8765`
 
 ---
 
@@ -116,14 +116,14 @@ START.bat
 # 运行核心单元测试与数学真理测试
 .venv/bin/pytest tools/test_sop_doc.py tools/test_lean_cartridges_and_graph.py -q -p no:langsmith
 
-# 运行 DIMO 5 类变异对抗拦截红队门禁
-.venv/bin/python scripts/universal_redteam_gate.py
+# 运行 DIMO 5 类变异对抗拦截单测
+.venv/bin/pytest tools/test_task51_dimo_mutator.py -q -p no:langsmith
 
-# 运行 Web Studio 工作舱全功能集成门禁
-.venv/bin/python scripts/problem_workbench_gate.py
+# 运行自定义沙箱静态禁导门禁
+.venv/bin/python scripts/custom_sandbox_gate.py
 
-# 运行 10 领域装备包全生命周期门禁
-.venv/bin/python scripts/or_swarms_master_gate.py
+# 运行 Web Studio 与 Live Watch 前端健康与 API 回归
+.venv/bin/pytest tools/test_frontend_health.py tools/test_watch_multiagent_api.py -q -p no:langsmith
 ```
 
 ---

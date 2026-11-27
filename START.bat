@@ -8,7 +8,7 @@ if "!RAW_HOME:~-1!"=="\" set "RAW_HOME=!RAW_HOME:~0,-1!"
 set "WSL_RAW_HOME=!RAW_HOME:\=/!"
 
 set "WSL_DISTRO="
-set "WSL_LINUX_DIR=/home/lanzao/antigravity/dazzling-bell"
+set "WSL_LINUX_DIR="
 set "IS_WSL_UNC=0"
 if /i "!RAW_HOME:~0,16!"=="\\wsl.localhost\" (
   set "IS_WSL_UNC=1"
@@ -102,9 +102,9 @@ if not defined OPTDESK_HOST set "OPTDESK_HOST=127.0.0.1"
 echo [INFO] 检测到 WSL 虚拟环境 (.venv/bin/python)，正在通过 WSL 启动服务并打开浏览器...
 start "" "!URL!"
 if defined WSL_DISTRO (
-  wsl.exe -d "!WSL_DISTRO!" bash -lc "IFS=; D=$(wslpath -u $1 2>/dev/null || echo $2); cd $D && exec .venv/bin/python scripts/optdesk_watch.py --slug $3 --thread-id $4 --host $6 --port $5 --no-browser" -- "!WSL_RAW_HOME!" "!WSL_LINUX_DIR!" "!SLUG!" "!THREAD!" "!PORT!" "!OPTDESK_HOST!"
+  wsl.exe -d "!WSL_DISTRO!" bash -lc "IFS=; D=$(wslpath -u $1 2>/dev/null || echo $2); [ -n \"$D\" ] || { echo '[ERROR] cannot resolve WSL path for '$1 >&2; exit 1; }; cd \"$D\" && exec .venv/bin/python scripts/optdesk_watch.py --slug $3 --thread-id $4 --host $6 --port $5 --no-browser" -- "!WSL_RAW_HOME!" "!WSL_LINUX_DIR!" "!SLUG!" "!THREAD!" "!PORT!" "!OPTDESK_HOST!"
 ) else (
-  wsl.exe bash -lc "IFS=; D=$(wslpath -u $1 2>/dev/null || echo $2); cd $D && exec .venv/bin/python scripts/optdesk_watch.py --slug $3 --thread-id $4 --host $6 --port $5 --no-browser" -- "!WSL_RAW_HOME!" "!WSL_LINUX_DIR!" "!SLUG!" "!THREAD!" "!PORT!" "!OPTDESK_HOST!"
+  wsl.exe bash -lc "IFS=; D=$(wslpath -u $1 2>/dev/null || echo $2); [ -n \"$D\" ] || { echo '[ERROR] cannot resolve WSL path for '$1 >&2; exit 1; }; cd \"$D\" && exec .venv/bin/python scripts/optdesk_watch.py --slug $3 --thread-id $4 --host $6 --port $5 --no-browser" -- "!WSL_RAW_HOME!" "!WSL_LINUX_DIR!" "!SLUG!" "!THREAD!" "!PORT!" "!OPTDESK_HOST!"
 )
 set "EC=!ERRORLEVEL!"
 if not "!EC!"=="0" (

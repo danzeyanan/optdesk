@@ -870,7 +870,6 @@ def export_excel_all(
             template_dir.parent / "附件5" / tpl_name,
             template_dir / "附件5" / tpl_name,
             ROOT / "fixtures" / "benchmarks" / "microgrid" / tpl_name,
-            Path("/mnt/c/Users/Lanzao/Downloads/CUMCM2026Problems/C题/老版本测试结果/附件5") / tpl_name,
         ]
         for c in cands:
             if c.is_file():
@@ -1281,7 +1280,7 @@ def main(argv: list[str] | None = None) -> int:
     if (case_dir is None or not case_dir.is_dir()) and (
         args.is_replay or os.environ.get("OPTDESK_FIXTURE_REPLAY") == "1"
     ):
-        cand = ROOT / "eval_or_bench" / "instances" / "microgrid"
+        cand = ROOT / "fixtures" / "benchmarks" / "microgrid"
         if cand.is_dir():
             case_dir = cand
 
@@ -1304,7 +1303,7 @@ def main(argv: list[str] | None = None) -> int:
                 "proven_optimal": False,
                 "blocked": True,
                 "blocked_code": code,
-                "is_replay": False,
+                "is_replay": bool(args.is_replay or os.environ.get("OPTDESK_FIXTURE_REPLAY") == "1"),
                 "reason": reason,
             },
         }
