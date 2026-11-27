@@ -93,36 +93,45 @@ def retrieve(
             query=q, knowledge_mode="seed", hits=hits, seed_facts=seed_facts
         )
 
-    bm25 = BM25Index(root=root)
-    bm25.load()
     fts = FTSIndex(root=root)
-
     expanded_q, expanded_terms = expand_query(q, problem_class=problem_class) if q else ("", [])
     fetch_k = max(topk * 3, 12)
-    bm25_raw = bm25.search(q, topk=fetch_k) if q else []
     has_cjk = bool(re.search(r"[\u4e00-\u9fff]", q)) if q else False
-    if expanded_terms:
-        if has_cjk:
-            # Isolate English OR terms from raw CJK tokens whose high corpus IDF skews English papers out.
-            bm25_exp_q = " ".join([*re.findall(r"[A-Za-z0-9_]+", q), *expanded_terms])
-            w_raw, w_exp, w_fts = 0.65, 0.95, 0.90
+
+    if fts.db_path.is_file():
+        # Primary disk-backed SQLite FTS5 path (~20 MB RSS, no 270 MB BM25 RAM load).
+        fts_raw = fts.search(q, topk=fetch_k) if q else []
+        if expanded_terms:
+            if has_cjk:
+                exp_only_q = " ".join([*re.findall(r"[A-Za-z0-9_]+", q), *expanded_terms])
+                fts_exp = fts.search(exp_only_q, topk=fetch_k)
+                fused = merge_lexical_expanded(
+                    fts_raw, fts_exp, [], w_raw=0.65, w_expanded=0.95, topk=topk
+                )
+            else:
+                fts_exp = fts.search(expanded_q, topk=fetch_k)
+                fused = merge_lexical_expanded(
+                    fts_raw, fts_exp, [], w_raw=1.0, w_expanded=0.6, topk=topk
+                )
         else:
-            bm25_exp_q = expanded_q
-            w_raw, w_exp, w_fts = 1.0, 0.6, 0.8
-        bm25_exp = bm25.search(bm25_exp_q, topk=fetch_k)
+            fused = fts_raw[:topk]
     else:
-        bm25_exp = []
-        w_raw, w_exp, w_fts = 1.0, 0.0, 0.8
-    fts_hits = fts.search(expanded_q or q, topk=fetch_k) if q else []
-    fused = merge_lexical_expanded(
-        bm25_raw,
-        bm25_exp,
-        fts_hits,
-        w_raw=w_raw,
-        w_expanded=w_exp,
-        w_fts=w_fts,
-        topk=topk,
-    )
+        bm25 = BM25Index(root=root)
+        bm25.load()
+        bm25_raw = bm25.search(q, topk=fetch_k) if q else []
+        if expanded_terms:
+            if has_cjk:
+                bm25_exp_q = " ".join([*re.findall(r"[A-Za-z0-9_]+", q), *expanded_terms])
+                w_raw, w_exp = 0.65, 0.95
+            else:
+                bm25_exp_q = expanded_q
+                w_raw, w_exp = 1.0, 0.6
+            bm25_exp = bm25.search(bm25_exp_q, topk=fetch_k)
+            fused = merge_lexical_expanded(
+                bm25_raw, bm25_exp, [], w_raw=w_raw, w_expanded=w_exp, topk=topk
+            )
+        else:
+            fused = bm25_raw[:topk]
 
     active_mode: KnowledgeMode = "lexical" if mode == "lexical" else "hybrid"
     art = RetrievalArtifact(

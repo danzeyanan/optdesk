@@ -158,6 +158,7 @@ _ACRONYM_EXPANSIONS: dict[str, tuple[str, ...]] = {
     "milp": ("mixed", "integer", "linear", "programming"),
     "minlp": ("mixed", "integer", "nonlinear", "programming"),
     "alns": ("large", "neighborhood", "search"),
+    "forbid": ("forbidden",),
 }
 
 _CLASS_ANCHORS: dict[str, tuple[str, ...]] = {

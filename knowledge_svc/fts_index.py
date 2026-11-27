@@ -35,7 +35,7 @@ class FTSIndex:
                     chunk_id UNINDEXED,
                     doc_id UNINDEXED,
                     source_path UNINDEXED,
-                    title UNINDEXED,
+                    title,
                     text,
                     tokenize = 'porter unicode61'
                 );
@@ -139,7 +139,7 @@ class FTSIndex:
                 rows = conn.execute(
                     """
                     SELECT chunk_id, source_path, text,
-                           bm25(chunks_fts) AS rank
+                           bm25(chunks_fts, 0.0, 0.0, 0.0, 3.0, 1.0) AS rank
                     FROM chunks_fts
                     WHERE chunks_fts MATCH ?
                     ORDER BY rank
