@@ -1,6 +1,6 @@
 {
-  "version": 1,
-  "description": "OptDesk L4 domain seed graph: ProblemClass–Constraint–Solver–Case",
+  "version": 2,
+  "description": "OptDesk L4 domain seed graph: ProblemClass–Constraint–Solver–Case covering all 10 DomainCartridge packs and 2025-2026 OR solvers",
   "nodes": [
     {
       "id": "pc_shortest_path",
@@ -25,8 +25,8 @@
       "type": "ProblemClass",
       "label": "vrp",
       "props": {
-        "aliases": ["vehicle routing", "cvrp", "capacitated vrp", "vrp"],
-        "summary": "Route multiple vehicles from a depot under capacity; cover all customers."
+        "aliases": ["vehicle routing", "cvrp", "capacitated vrp", "vrp", "vrptw", "pyvrp"],
+        "summary": "Route multiple vehicles from a depot under capacity and optional time windows; cover all customers."
       }
     },
     {
@@ -39,11 +39,137 @@
       }
     },
     {
+      "id": "pc_network_flow",
+      "type": "ProblemClass",
+      "label": "network_flow",
+      "props": {
+        "aliases": ["max_flow", "min_cost_flow", "transshipment", "network flow"],
+        "summary": "Compute maximum flow or minimum-cost flow on directed capacitated networks."
+      }
+    },
+    {
+      "id": "pc_jssp",
+      "type": "ProblemClass",
+      "label": "jssp",
+      "props": {
+        "aliases": ["fjssp", "job_shop", "job shop", "scheduling", "makespan"],
+        "summary": "Job Shop / Flexible Job Shop scheduling with machine disjunctions and optional sequence-dependent setup times."
+      }
+    },
+    {
+      "id": "pc_rcpsp",
+      "type": "ProblemClass",
+      "label": "rcpsp",
+      "props": {
+        "aliases": ["project scheduling", "psplib", "cumulative scheduling"],
+        "summary": "Resource-Constrained Project Scheduling with activity DAG precedence and renewable resource capacities."
+      }
+    },
+    {
+      "id": "pc_staff_rostering",
+      "type": "ProblemClass",
+      "label": "staff_rostering",
+      "props": {
+        "aliases": ["rostering", "nurse scheduling", "shift scheduling"],
+        "summary": "Assign staff to shifts satisfying coverage demand, rest rules, and contract hour limits."
+      }
+    },
+    {
+      "id": "pc_facility_location",
+      "type": "ProblemClass",
+      "label": "facility_location",
+      "props": {
+        "aliases": ["cflp", "flp", "warehouse location", "p-median"],
+        "summary": "Capacitated Facility Location selecting open sites and customer allocations to minimize fixed plus transport cost."
+      }
+    },
+    {
+      "id": "pc_hub_location",
+      "type": "ProblemClass",
+      "label": "hub_location",
+      "props": {
+        "aliases": ["hub", "p-hub", "hub and spoke"],
+        "summary": "Select hub nodes and route origin-destination flows with inter-hub consolidation discounts."
+      }
+    },
+    {
+      "id": "pc_lot_sizing",
+      "type": "ProblemClass",
+      "label": "lot_sizing",
+      "props": {
+        "aliases": ["wagner_whitin", "clsp", "ulsp", "inventory", "mrp"],
+        "summary": "Single- or multi-item dynamic lot sizing balancing setup, production, and inventory holding costs."
+      }
+    },
+    {
+      "id": "pc_portfolio_opt",
+      "type": "ProblemClass",
+      "label": "portfolio_opt",
+      "props": {
+        "aliases": ["portfolio", "markowitz", "risk_parity", "mean-variance"],
+        "summary": "Mean-variance convex QP or risk-parity asset allocation over the simplex under return/risk constraints."
+      }
+    },
+    {
+      "id": "pc_stochastic_lp",
+      "type": "ProblemClass",
+      "label": "stochastic_lp",
+      "props": {
+        "aliases": ["two-stage stochastic", "newsvendor", "recourse", "pricing"],
+        "summary": "Two-stage stochastic linear programming with first-stage decisions and scenario-dependent recourse."
+      }
+    },
+    {
+      "id": "pc_microgrid_dispatch",
+      "type": "ProblemClass",
+      "label": "microgrid_dispatch",
+      "props": {
+        "aliases": ["microgrid", "energy_storage", "pv-bess", "mpc"],
+        "summary": "Multi-period PV-BESS-EV microgrid economic dispatch with TOU arbitrage, SOC dynamics, and rolling-horizon MPC."
+      }
+    },
+    {
+      "id": "pc_tube_cut",
+      "type": "ProblemClass",
+      "label": "tube_cut",
+      "props": {
+        "aliases": ["cutting stock", "tube", "co-cut", "1d cutting"],
+        "summary": "3D/1D metal tube laser co-cut nesting with kerf, orientation, and cross-batch remnant inheritance."
+      }
+    },
+    {
+      "id": "pc_bin_packing",
+      "type": "ProblemClass",
+      "label": "bin_packing",
+      "props": {
+        "aliases": ["binpack", "1d bin packing"],
+        "summary": "Pack items of varying sizes into the minimum number of fixed-capacity bins."
+      }
+    },
+    {
+      "id": "pc_polyomino_cover",
+      "type": "ProblemClass",
+      "label": "polyomino_cover",
+      "props": {
+        "aliases": ["polyomino", "grid tiling", "exact cover"],
+        "summary": "Minimum-piece or exact cover of a 2D grid using polyomino tiles with symmetry breaking and LNS repair."
+      }
+    },
+    {
+      "id": "pc_nlp_minlp",
+      "type": "ProblemClass",
+      "label": "nlp_minlp",
+      "props": {
+        "aliases": ["nlp", "minlp", "interval_coverage", "nonconvex"],
+        "summary": "Nonlinear / mixed-integer nonlinear and continuous interval coverage problems solved via 3-stage physics-to-OR reduction plus polish."
+      }
+    },
+    {
       "id": "c_capacity",
       "type": "Constraint",
       "label": "capacity",
       "props": {
-        "summary": "Vehicle load must not exceed capacity on any route segment."
+        "summary": "Vehicle, facility, or bin load must not exceed capacity."
       }
     },
     {
@@ -51,8 +177,7 @@
       "type": "Constraint",
       "label": "time_window",
       "props": {
-        "summary": "Service must occur within customer time windows (stub; out of T2 VRP scope).",
-        "t2_status": "stub_only"
+        "summary": "Service must occur within customer time windows [e_i, l_i] with arrival propagation."
       }
     },
     {
@@ -69,6 +194,78 @@
       "label": "visit_once",
       "props": {
         "summary": "Each customer/city visited exactly once (TSP/VRP customer coverage)."
+      }
+    },
+    {
+      "id": "c_no_overlap",
+      "type": "Constraint",
+      "label": "no_overlap",
+      "props": {
+        "summary": "Operations assigned to the same machine cannot overlap; include sequence-dependent setup times when present."
+      }
+    },
+    {
+      "id": "c_precedence",
+      "type": "Constraint",
+      "label": "precedence",
+      "props": {
+        "summary": "Activity or job operation precedence DAG: end(u) <= start(v) with acyclic routing."
+      }
+    },
+    {
+      "id": "c_cumulative_resource",
+      "type": "Constraint",
+      "label": "cumulative_resource",
+      "props": {
+        "summary": "Sum of concurrent activity resource usages must not exceed renewable resource capacity at any time."
+      }
+    },
+    {
+      "id": "c_shift_rest",
+      "type": "Constraint",
+      "label": "shift_rest",
+      "props": {
+        "summary": "At most one shift per day, mandatory rest after night shifts, and contract hour caps."
+      }
+    },
+    {
+      "id": "c_flow_conservation",
+      "type": "Constraint",
+      "label": "flow_conservation",
+      "props": {
+        "summary": "Flow or inventory balance across nodes or periods: I(t-1) + x(t) - I(t) = d(t)."
+      }
+    },
+    {
+      "id": "c_soc_dynamics",
+      "type": "Constraint",
+      "label": "soc_dynamics",
+      "props": {
+        "summary": "Power balance buy+pv+dis-ch>=load, battery SOC recursion within [SOC_min, SOC_max], and charge/discharge mutual exclusion."
+      }
+    },
+    {
+      "id": "c_simplex_budget",
+      "type": "Constraint",
+      "label": "simplex_budget",
+      "props": {
+        "summary": "Portfolio weights lie on the unit simplex sum(w)=1 with long-only or box bounds."
+      }
+    },
+    {
+      "id": "c_kerf_remnant",
+      "type": "Constraint",
+      "label": "kerf_remnant",
+      "props": {
+        "summary": "Cutting length plus kerf minus verified co-cut gain <= stock length; cross-batch remnant inventory never negative."
+      }
+    },
+    {
+      "id": "c_non_anticipation",
+      "type": "Constraint",
+      "label": "non_anticipation",
+      "props": {
+        "summary": "First-stage decisions are scenario-independent; scenario probabilities sum to 1 and recourse balances each scenario."
       }
     },
     {
@@ -90,7 +287,7 @@
         "library": "ortools",
         "api": "ortools.constraint_solver.pywrapcp RoutingModel",
         "tool": "tools/solve_ortools.py",
-        "summary": "Google OR-Tools Routing for TSP and capacitated VRP."
+        "summary": "Google OR-Tools Routing heuristic for TSP and capacitated VRP/VRPTW (feasible, non-proven)."
       }
     },
     {
@@ -100,7 +297,173 @@
       "props": {
         "library": "ortools",
         "api": "ortools.sat.python.cp_model",
-        "summary": "CP-SAT for discrete OR models; optional SP/assignment parity."
+        "tool": "tools/solve_cpsat.py",
+        "summary": "OR-Tools 9.x CP-SAT for exact discrete OR models (TSP circuit, scheduling, rostering, polyomino, assignment)."
+      }
+    },
+    {
+      "id": "s_highs",
+      "type": "Solver",
+      "label": "highs",
+      "props": {
+        "library": "highspy",
+        "api": "highspy.Highs / scipy.optimize.milp",
+        "tool": "tools/solve_highs.py",
+        "summary": "Open-source industrial LP/MILP solver backbone with proven dual bounds and optimality gaps."
+      }
+    },
+    {
+      "id": "s_pyvrp",
+      "type": "Solver",
+      "label": "pyvrp",
+      "props": {
+        "library": "pyvrp",
+        "api": "pyvrp.Model.solve",
+        "tool": "tools/solve_pyvrp.py",
+        "summary": "State-of-the-art Hybrid Genetic Search (HGS) VRP/VRPTW/MDVRP solver (feasible heuristic, non-proven)."
+      }
+    },
+    {
+      "id": "s_pyjobshop",
+      "type": "Solver",
+      "label": "pyjobshop",
+      "props": {
+        "library": "pyjobshop",
+        "api": "pyjobshop.Model.solve (CP-SAT backend)",
+        "tool": "tools/solve_jssp.py",
+        "summary": "PyJobShop CP-SAT engine for JSSP/FJSSP with sequence-dependent setup times and Gantt export."
+      }
+    },
+    {
+      "id": "s_rcpsp_cpsat",
+      "type": "Solver",
+      "label": "rcpsp_cpsat",
+      "props": {
+        "library": "ortools",
+        "api": "cp_model.AddCumulative + CPM lower bound",
+        "tool": "tools/solve_rcpsp.py",
+        "summary": "CPM critical-path lower bound plus CP-SAT cumulative scheduling for PSPLib RCPSP."
+      }
+    },
+    {
+      "id": "s_rostering_cpsat",
+      "type": "Solver",
+      "label": "rostering_cpsat",
+      "props": {
+        "library": "ortools",
+        "api": "ortools.sat.python.cp_model",
+        "tool": "tools/solve_staff_rostering.py",
+        "summary": "CP-SAT shift rostering with hard coverage/rest rules and soft preference penalties."
+      }
+    },
+    {
+      "id": "s_facility_milp",
+      "type": "Solver",
+      "label": "facility_milp",
+      "props": {
+        "library": "highspy",
+        "api": "HiGHS MILP",
+        "tool": "tools/solve_facility.py",
+        "summary": "Exact MILP solver for CFLP and Hub Location (tools/solve_hub_location.py)."
+      }
+    },
+    {
+      "id": "s_lot_sizing_dp_milp",
+      "type": "Solver",
+      "label": "lot_sizing_dp_milp",
+      "props": {
+        "library": "highspy",
+        "api": "Wagner-Whitin DP + HiGHS CLSP MILP",
+        "tool": "tools/solve_lot_sizing.py",
+        "summary": "Exact O(T^2) Wagner-Whitin DP for ULSP and HiGHS MILP for capacitated CLSP."
+      }
+    },
+    {
+      "id": "s_portfolio_qp",
+      "type": "Solver",
+      "label": "portfolio_qp",
+      "props": {
+        "library": "scipy",
+        "api": "convex QP / SLSQP",
+        "tool": "tools/solve_portfolio.py",
+        "summary": "Markowitz mean-variance convex QP and Risk Parity optimizer."
+      }
+    },
+    {
+      "id": "s_stochastic_lp_highs",
+      "type": "Solver",
+      "label": "stochastic_lp_highs",
+      "props": {
+        "library": "highspy",
+        "api": "HiGHS deterministic equivalent LP",
+        "tool": "tools/solve_stochastic_lp.py",
+        "summary": "Exact two-stage stochastic LP deterministic equivalent with EVPI and VSS reporting."
+      }
+    },
+    {
+      "id": "s_microgrid_lp_mpc",
+      "type": "Solver",
+      "label": "microgrid_lp_mpc",
+      "props": {
+        "library": "highspy",
+        "api": "HiGHS LP/MILP + rolling-horizon MPC",
+        "tool": "tools/solve_microgrid.py",
+        "summary": "Multi-period PV-BESS-EV microgrid dispatch with TOU arbitrage and degradation cost."
+      }
+    },
+    {
+      "id": "s_tube_cut_engine",
+      "type": "Solver",
+      "label": "tube_cut_engine",
+      "props": {
+        "library": "ortools / custom geometry",
+        "api": "scripts/b_tube_solve.py",
+        "tool": "tools/solve_tube_cut_b2026.py",
+        "summary": "3D tube co-cut geometry, orientation nesting, and cross-batch remnant optimization."
+      }
+    },
+    {
+      "id": "s_binpack_milp",
+      "type": "Solver",
+      "label": "binpack_milp",
+      "props": {
+        "library": "highspy / ortools",
+        "api": "MILP / CP-SAT bin packing",
+        "tool": "tools/solve_binpack.py",
+        "summary": "1D bin packing exact MILP/CP-SAT with symmetry breaking."
+      }
+    },
+    {
+      "id": "s_polyomino_cpsat",
+      "type": "Solver",
+      "label": "polyomino_cpsat",
+      "props": {
+        "library": "ortools",
+        "api": "CP-SAT exact cover + AddHint LNS window repair",
+        "tool": "tools/solve_polyomino.py",
+        "summary": "Polyomino minimum cover with area lower bound, symmetry breaking, and sub-grid LNS."
+      }
+    },
+    {
+      "id": "s_networkx_flow",
+      "type": "Solver",
+      "label": "networkx_flow",
+      "props": {
+        "library": "networkx",
+        "api": "networkx.maximum_flow / min_cost_flow",
+        "tool": "tools/solve_network_flow.py",
+        "summary": "Exact polynomial-time max-flow, min-cost flow, and bipartite matching."
+      }
+    },
+    {
+      "id": "s_or_kernels_hybrid",
+      "type": "Solver",
+      "label": "or_kernels_hybrid",
+      "props": {
+        "library": "highspy / ortools / scipy",
+        "api": "tools.or_kernels (milp_reduction, lns_hybrid, nlp_minlp, interval_coverage)",
+        "tool": "tools/or_kernels/milp_reduction.py",
+        "summary": "Three-stage physics-to-OR reduction: NumPy candidate generation -> MILP/CP-SAT backbone -> low-D continuous polish."
       }
     },
     {
@@ -122,7 +485,7 @@
         "fixture": "fixtures/t2/tsp_n8",
         "problem_id": "tsp_n8",
         "n": 8,
-        "notes": "T2 TSP n=8; solve with ortools routing."
+        "notes": "T2 TSP n=8; solve with ortools routing or cpsat circuit."
       }
     },
     {
@@ -155,6 +518,43 @@
     {"id": "e15", "source": "case_t2_tsp_n8", "target": "s_ortools_routing", "rel": "uses_solver"},
     {"id": "e16", "source": "case_t2_vrp_tiny", "target": "pc_vrp", "rel": "instance_of"},
     {"id": "e17", "source": "case_t2_vrp_tiny", "target": "s_ortools_routing", "rel": "uses_solver"},
-    {"id": "e18", "source": "case_t2_vrp_tiny", "target": "c_capacity", "rel": "requires"}
+    {"id": "e18", "source": "case_t2_vrp_tiny", "target": "c_capacity", "rel": "requires"},
+    {"id": "e19", "source": "pc_tsp", "target": "s_ortools_cpsat", "rel": "solved_by_optional"},
+    {"id": "e20", "source": "pc_tsp", "target": "s_highs", "rel": "solved_by_optional"},
+    {"id": "e21", "source": "pc_vrp", "target": "s_pyvrp", "rel": "solved_by_optional"},
+    {"id": "e22", "source": "pc_network_flow", "target": "s_networkx_flow", "rel": "solved_by"},
+    {"id": "e23", "source": "pc_network_flow", "target": "c_flow_conservation", "rel": "has_constraint"},
+    {"id": "e24", "source": "pc_network_flow", "target": "c_capacity", "rel": "has_constraint"},
+    {"id": "e25", "source": "pc_jssp", "target": "s_pyjobshop", "rel": "solved_by"},
+    {"id": "e26", "source": "pc_jssp", "target": "s_ortools_cpsat", "rel": "solved_by_optional"},
+    {"id": "e27", "source": "pc_jssp", "target": "c_no_overlap", "rel": "has_constraint"},
+    {"id": "e28", "source": "pc_jssp", "target": "c_precedence", "rel": "has_constraint"},
+    {"id": "e29", "source": "pc_rcpsp", "target": "s_rcpsp_cpsat", "rel": "solved_by"},
+    {"id": "e30", "source": "pc_rcpsp", "target": "c_precedence", "rel": "has_constraint"},
+    {"id": "e31", "source": "pc_rcpsp", "target": "c_cumulative_resource", "rel": "has_constraint"},
+    {"id": "e32", "source": "pc_staff_rostering", "target": "s_rostering_cpsat", "rel": "solved_by"},
+    {"id": "e33", "source": "pc_staff_rostering", "target": "c_shift_rest", "rel": "has_constraint"},
+    {"id": "e34", "source": "pc_facility_location", "target": "s_facility_milp", "rel": "solved_by"},
+    {"id": "e35", "source": "pc_facility_location", "target": "s_highs", "rel": "solved_by_optional"},
+    {"id": "e36", "source": "pc_facility_location", "target": "c_capacity", "rel": "has_constraint"},
+    {"id": "e37", "source": "pc_hub_location", "target": "s_facility_milp", "rel": "solved_by"},
+    {"id": "e38", "source": "pc_hub_location", "target": "c_capacity", "rel": "has_constraint"},
+    {"id": "e39", "source": "pc_lot_sizing", "target": "s_lot_sizing_dp_milp", "rel": "solved_by"},
+    {"id": "e40", "source": "pc_lot_sizing", "target": "c_flow_conservation", "rel": "has_constraint"},
+    {"id": "e41", "source": "pc_lot_sizing", "target": "c_capacity", "rel": "has_constraint_optional"},
+    {"id": "e42", "source": "pc_portfolio_opt", "target": "s_portfolio_qp", "rel": "solved_by"},
+    {"id": "e43", "source": "pc_portfolio_opt", "target": "c_simplex_budget", "rel": "has_constraint"},
+    {"id": "e44", "source": "pc_stochastic_lp", "target": "s_stochastic_lp_highs", "rel": "solved_by"},
+    {"id": "e45", "source": "pc_stochastic_lp", "target": "c_non_anticipation", "rel": "has_constraint"},
+    {"id": "e46", "source": "pc_microgrid_dispatch", "target": "s_microgrid_lp_mpc", "rel": "solved_by"},
+    {"id": "e47", "source": "pc_microgrid_dispatch", "target": "s_highs", "rel": "solved_by_optional"},
+    {"id": "e48", "source": "pc_microgrid_dispatch", "target": "c_soc_dynamics", "rel": "has_constraint"},
+    {"id": "e49", "source": "pc_tube_cut", "target": "s_tube_cut_engine", "rel": "solved_by"},
+    {"id": "e50", "source": "pc_tube_cut", "target": "c_kerf_remnant", "rel": "has_constraint"},
+    {"id": "e51", "source": "pc_bin_packing", "target": "s_binpack_milp", "rel": "solved_by"},
+    {"id": "e52", "source": "pc_bin_packing", "target": "c_capacity", "rel": "has_constraint"},
+    {"id": "e53", "source": "pc_polyomino_cover", "target": "s_polyomino_cpsat", "rel": "solved_by"},
+    {"id": "e54", "source": "pc_nlp_minlp", "target": "s_or_kernels_hybrid", "rel": "solved_by"},
+    {"id": "e55", "source": "pc_nlp_minlp", "target": "s_highs", "rel": "solved_by_optional"}
   ]
 }

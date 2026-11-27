@@ -1,20 +1,14 @@
-# PyVRP awareness (optional engine)
-
+# PyVRP (Hybrid Genetic Search VRP Engine)
 
 - kind: paper-note
-- title: PyVRP awareness (optional engine)
+- title: PyVRP (Hybrid Genetic Search VRP Engine)
 - source: curated
-
-- kind: paper-note
 - domain: vrp
-- source: curated
 
-## What
+## Role in OptDesk
 
-State-of-the-art open VRP metaheuristic library (HGS-style lineage).
+**PyVRP** implements state-of-the-art Hybrid Genetic Search (HGS) for Vehicle Routing Problems (CVRP, VRPTW, multi-depot, heterogeneous fleet, prize-collecting, optional clients).
 
-## OptDesk
-
-Optional install for experiments; **default claim ladder** remains ortools routing + validate unless product dispatch is changed.
-
-Research may mention PyVRP; do not invent routes from the name alone.
+- Product solver: `tools/solve_pyvrp.py` (alongside `tools/solve_ortools.py` for OR-Tools Routing).
+- Supports hard time windows, load capacities, reload/multiple depots, and VRPLIB / Solomon benchmarks.
+- Always pair PyVRP runs with `tools/validate_solution.py` to independently recompute route distances, capacities, and time-window feasibility (Numbers Truth).

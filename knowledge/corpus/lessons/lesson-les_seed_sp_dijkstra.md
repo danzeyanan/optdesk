@@ -17,7 +17,7 @@ SP runs: use networkx Dijkstra as default exact track; mock only for CI fixtures
 
 ## Pitfalls
 
-- Do not use Routing/ortools as SP propaganda track
+- Do not route shortest_path through VRP/Routing heuristics when exact Dijkstra applies
 - Do not invent path length in research notes
 
 ## Tags

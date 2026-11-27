@@ -10,7 +10,7 @@
 - venue: Optimization Methods and Software
 - authors: K. C. Toh, M. J. Todd, R. H. Tütüncü
 - landing: https://doi.org/10.1080/10556789908805762
-- note: Bibliography note for Pi hybrid retrieve — **not** full PDF text; not numeric authority.
+- note: Bibliography note for OptDesk hybrid retrieve — **not** full PDF text; not numeric authority.
 
 ## Abstract / snippet
 

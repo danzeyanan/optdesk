@@ -10,7 +10,7 @@
 - venue: Mathematical Programming
 - authors: Marco A. Duran, Ignacio E. Grossmann
 - landing: https://doi.org/10.1007/bf02592064
-- note: Bibliography note for Pi hybrid retrieve — **not** full PDF text; not numeric authority.
+- note: Bibliography note for OptDesk hybrid retrieve — **not** full PDF text; not numeric authority.
 
 ## Abstract / snippet
 

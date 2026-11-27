@@ -1,45 +1,29 @@
-# knowledge/corpus — Pi RAG 语料根
+# knowledge/corpus — OptDesk RAG 语料根
 
-**给谁用：** 运行时 **Pi research** 检索，不是人用网站。  
-**不是：** 微调训练数据仓；solution/optima 权威。
+**给谁用：** 运行时 OptDesk 检索（`or_analyst` / `or_modeler` / `or_writer` 通过 SQLite FTS5 + 中英双语查询扩展检索），不是人用静态网站。  
+**不是：** 微调训练数据仓；`solution.json` / 最优值权威。
 
 ## 目录约定
 
-| 路径 | 内容 | 谁写 |
+| 路径 | 内容 | 来源 |
 |------|------|------|
-| `papers/` | 论文笔记 / 领域短 md | 人 |
-| `papers/_from_mineru/` | **PDF 预处理产出 md**（v2 Phase 1） | `knowledge-preprocess` |
-| `skills/` | 从 `.pi/skills` **导出的副本** | `knowledge-export` |
-| `lessons/` | 从 `knowledge/lessons` JSON **导出的 md** | `knowledge-export` |
-| 根下已有 `*.md` | 历史 curated 笔记 | 人 |
+| `papers/*.md` | 策展运筹学方法笔记与顶刊领域目录 | 人工维护 |
+| `papers/_from_mineru/` | PDF 全文提取 `.md`（开源 OR 论文） | MinerU / pypdf 预处理 |
+| `papers/lit_abs/` & `papers/lit/` | 顶刊论文摘要与建模要点笔记 | Crossref / arXiv 元数据 |
+| `skills/` | 从 `knowledge/skills/` 按白名单导出的检索副本 | `scripts/export_agent_knowledge_corpus.py` |
+| `lessons/` | 从 `knowledge/lessons/*.json` 导出的流程经验副本 | `scripts/export_agent_knowledge_corpus.py` |
+| 根下 `*.md` | 核心锚点笔记（Dijkstra、CVRP） | 人工维护 |
 
-**PDF 投放：** `knowledge/inbox_pdf/`
+## 同步与重建
 
-## 预处理（v2 Phase 1）
-
-```bat
-optdesk.bat knowledge-preprocess
-optdesk.bat knowledge-sync
-optdesk.bat phase1-mineru-gate
+```bash
+.venv/bin/python scripts/export_agent_knowledge_corpus.py --clear-exports
+.venv/bin/python -m knowledge_svc.ingest --clear
+.venv/bin/python -m knowledge_svc.retrieve --query "polyomino CP-SAT" --mode hybrid --topk 5
 ```
 
-- 有 `MINERU_API_TOKEN`：尝试云提交（可选）  
-- 无 token：本地提取 / sidecar `.md` / offline fixture  
-- manifest：`notes/mineru-last.json`
+## 铁律（Numbers Truth）
 
-## 语料规模（v2 Phase 3）
-
-- `papers/**` 目标 ≥40（含 `_from_mineru`）
-- 门禁：`optdesk.bat phase3-scale-gate`
-- 索引：`knowledge/CORPUS.md`
-
-```bat
-optdesk.bat knowledge-sync
-optdesk.bat knowledge-retrieve --query "polyomino CP-SAT" --mode hybrid --topk 5
-```
-
-## 禁止
-
-- solution/validate 最优值当语料权威  
-- 「用 corpus 训练了模型」  
-- 二进制 PDF 不经预处理直接当 chunk 正文  
+- 禁止将 `solution.json` / `validate` 最优值当作语料权威写入。
+- 禁止宣称 RAG 微调了模型权重。
+- 二进制 PDF 须经文本预处理后再入库，禁止直接当 chunk 正文。

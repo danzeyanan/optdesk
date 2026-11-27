@@ -9,7 +9,7 @@
 - source_pdf: knowledge/inbox_pdf/or_fulltext/r014_10.1109_access.2020.2990567_pymoo_multi-objective_optimization_in_python.pdf
 - preprocess_mode: offline_extract
 - extract_backend: pypdf
-- note: RAG text for Pi retrieve; not numeric authority.
+- note: RAG text for OptDesk hybrid retrieve; not numeric authority.
 
 ---
 Received March 13, 2020, accepted March 30, 2020, date of publication April 27, 2020, date of current version May 22, 2020.

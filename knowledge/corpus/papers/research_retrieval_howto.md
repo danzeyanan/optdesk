@@ -1,27 +1,23 @@
-# How research should use retrieval
-
+# How Agents Should Use Retrieval (`retrieval.json`)
 
 - kind: paper-note
-- title: How research should use retrieval
+- title: How agents should use retrieval (retrieval.json)
 - source: curated
-
-- kind: paper-note
 - domain: general_or
-- source: curated
 
 ## Artifact
 
-`notes/<slug>-retrieval.json` from `node_retrieve` when `knowledge_mode` is seed/hybrid.
+`notes/<slug>-retrieval.json` produced by `knowledge_svc.retrieve` when `knowledge_mode` is `seed` or `hybrid`.
 
 ## Practice
 
-1. Open retrieval path from brief
-2. Prefer hits with `source_path`
-3. Fill evidence table with chunk_ids
-4. Never copy a number from a chunk as proven optimum
+1. Open the retrieval JSON path from the stage brief.
+2. Prefer hits with verifiable `source_path` under `knowledge/corpus/`.
+3. Cite method pointers and DOIs using chunk IDs / source paths.
+4. Never copy a number from a retrieved chunk as a proven optimum for the active problem instance.
 
 ## Modes
 
-- `off`: no retrieval required
-- `seed`: domain seed graph facts
-- `hybrid`: BM25/FTS + semantic RRF over corpus
+- `off`: no retrieval required.
+- `seed`: domain seed graph facts (`knowledge/seed_graph/or_domain_seed.json`).
+- `hybrid`: zero-embedding SQLite FTS5 (`porter unicode61`, 3x title weight) + bilingual ZH→EN query expansion over `knowledge/corpus/` merged with seed facts.

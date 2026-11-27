@@ -57,7 +57,7 @@ Fix the discrete skeleton (`selected`, `selected_regimes`) returned by Stage 2, 
    - **Multi-depot / pickup-delivery / open VRP / prize-collecting routing** -> reduce via dummy depot, big-M arcs, or PyVRP variant (`solve_pyvrp.py` / `solve_ortools.py`).
    - **Sequence-dependent setup scheduling / parallel machines / flow shop** -> reduce to FJSSP/JSSP (`solve_jssp.py`) or cumulative CP-SAT (`solve_rcpsp.py`).
    - **Assignment / bipartite matching / max-flow / min-cost transport / transshipment** -> reduce to `network_flow` (`solve_network_flow.py`) or `solve_assignment_milp`.
-   - **Budgeted selection / multi-dimensional knapsack / 1D cutting** -> reduce to `bin_packing` (`solve_binpack.py`), `lot_sizing` (`solve_lotsizing.py`), or `solve_budgeted_coverage_milp`.
+   - **Budgeted selection / multi-dimensional knapsack / 1D cutting** -> reduce to `bin_packing` (`solve_binpack.py`), `lot_sizing` (`solve_lot_sizing.py`), or `solve_budgeted_coverage_milp`.
    - **Multi-objective optimization (weighted-sum / ε-constraint)** -> sweep scalarized subproblems using exact LP/MILP (`solve_general_milp`).
    - **Spatiotemporal / multi-agent / multi-mode coverage** -> 3-stage reduction via `select_max_union_subset(..., regime_groups=..., target_intervals_by_item=...)` + `solve_multistart_polish`.
 3. **If reduced to a built-in solver (`problem_class: "custom_reduced"`)**:

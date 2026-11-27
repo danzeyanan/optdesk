@@ -9,7 +9,7 @@
 - source_pdf: knowledge/inbox_pdf/or_fulltext/r009_10.1016_j.ejor.2020.07.063_machine_learning_for_combinatorial_optimization_a_methodolog.pdf
 - preprocess_mode: offline_extract
 - extract_backend: pypdf
-- note: RAG text for Pi retrieve; not numeric authority.
+- note: RAG text for OptDesk hybrid retrieve; not numeric authority.
 
 ---
 arXiv:1811.06128v2  [cs.LG]  12 Mar 2020

@@ -11,10 +11,10 @@
     "always validate recompute after solve"
   ],
   "pitfalls": [
-    "Do not use Routing/ortools as SP propaganda track",
+    "Do not route shortest_path through VRP/Routing heuristics when exact Dijkstra applies",
     "Do not invent path length in research notes"
   ],
-  "skills_used": ["or-solver-select", "or-numbers-truth", "or-model-discipline"],
+  "skills_used": ["or-solver-select", "or-numbers-truth", "or-modeling"],
   "artifact_paths": ["docs/solver-stack.md", "tools/solve_networkx.py"],
   "tags": ["shortest_path", "networkx", "exact", "seed"]
 }

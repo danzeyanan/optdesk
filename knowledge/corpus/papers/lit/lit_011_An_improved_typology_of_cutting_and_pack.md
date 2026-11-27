@@ -10,7 +10,7 @@
 - venue: European Journal of Operational Research
 - authors: Gerhard Wäscher, Heike Haußner, Holger Schumann
 - landing: https://doi.org/10.1016/j.ejor.2005.12.047
-- note: Bibliography note for Pi hybrid retrieve — **not** full PDF text; not numeric authority.
+- note: Bibliography note for OptDesk hybrid retrieve — **not** full PDF text; not numeric authority.
 
 ## Abstract / snippet
 

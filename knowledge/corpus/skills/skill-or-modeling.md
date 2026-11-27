@@ -136,17 +136,17 @@ description: 运筹优化数学建模辅助工具。当用户需要将实际问�
 
 ### 论文搜索命令
 
-**在技能执行目录下运行：**
+**在仓库根目录下运行：**
 
 ```bash
 # 默认双源搜索（OpenAlex + Semantic Scholar）
-python3 scripts/paper_search.py "问题关键词" --max-results 5
+.venv/bin/python knowledge/skills/or-modeling/scripts/paper_search.py "问题关键词" --max-results 5
 
 # 仅 OpenAlex（推荐，更稳定）
-python3 scripts/paper_search.py "问题关键词" --source openalex --max-results 5
+.venv/bin/python knowledge/skills/or-modeling/scripts/paper_search.py "问题关键词" --source openalex --max-results 5
 
 # 仅 Semantic Scholar
-python3 scripts/paper_search.py "问题关键词" --source semantic_scholar --max-results 5
+.venv/bin/python knowledge/skills/or-modeling/scripts/paper_search.py "问题关键词" --source semantic_scholar --max-results 5
 ```
 
 ### 文献调研输出格式
@@ -255,12 +255,13 @@ python3 scripts/paper_search.py "问题关键词" --source semantic_scholar --ma
 | 整数变量比例 | 100% | 全二元变量 |
 | 预计求解难度 | 中等/困难 | 大规模图需启发式 |
 
-### 建议求解策略
+### 建议求解策略（OptDesk 2025–2026 开源优先栈）
 
-- **小规模（|V| < 1000）**：精确算法 → CPLEX / Gurobi / MIP求解器
-- **中等规模（1000 < |V| < 10000）**：约束规划 / 分支定价
-- **大规模（|V| > 10000）**：元启发式算法 → 遗传算法、模拟退火
-- **实时需求**：A* 变体算法 + 预计算
+- **LP / MILP（中小型至中大型）**：`HiGHS` (`highspy` / `scipy.optimize.milp`)；可选商业求解器 Gurobi / CPLEX
+- **离散调度 / 排班 / 覆盖 / 回路**：`OR-Tools 9.x CP-SAT` (`cp_model`) 或 `PyJobShop`（JSSP/FJSSP 含换模时延）
+- **图论与网络流（最短路、最大流、最小费用流）**：`NetworkX` 多项式精确算法
+- **车辆路径 (CVRP / VRPTW / MDVRP)**：`PyVRP` (HGS) 或 `OR-Tools Routing`（诚实标注 `FEASIBLE`，不宣称全局最优）
+- **非凸物理/几何耦合问题**：三阶段规约（纯 NumPy 物理建列 → `tools.or_kernels` MILP/CP-SAT 组合主干 → 低维连续抛光）
 ```
 
 ---
@@ -319,7 +320,6 @@ python3 scripts/paper_search.py "问题关键词" --source semantic_scholar --ma
 **LaTeX模型独立成块，解释说明分离在后：**
 
 ````latex
-\begin alihnment}
 \section{数学模型名称}
 
 \subsection{集合定义}
@@ -349,7 +349,6 @@ python3 scripts/paper_search.py "问题关键词" --source semantic_scholar --ma
 & \sum_{j:(i,j) \in E} x_{ij} = \sum_{j:(j,i) \in E} x_{ji}, \quad && \forall i \in V \setminus \{s,t\} \\
 & \sum_{j:(s,j) \in E} x_{sj} = 1, \quad \sum_{i:(i,t) \in E} x_{it} = 1
 \end{aligned}
-\end alihnment}
 ````
 
 **模型解释说明（独立于LaTeX之外）：**
@@ -386,5 +385,6 @@ python3 scripts/paper_search.py "问题关键词" --source semantic_scholar --ma
 
 ## 参考资料
 
-- 基础建模模板：[or-problems.md](references/or-problems.md)
-- 高级建模技术：[advanced-models.md](references/advanced-models.md)（如有）
+- 基础建模模板：[or-problems.md](../or-problems.md)
+- 规约与自定义建模手册：[or-reduction-playbook](../or-reduction-playbook/SKILL.md)
+- 求解器选型与声明阶梯：[or-solver-select](../or-solver-select/SKILL.md)

@@ -10,7 +10,7 @@
 - venue: Mathematical Programming
 - authors: A. Ben-Tal, A. Goryashko, E. Guslitzer, A. Nemirovski
 - landing: https://doi.org/10.1007/s10107-003-0454-y
-- note: Bibliography note for Pi hybrid retrieve — **not** full PDF text; not numeric authority.
+- note: Bibliography note for OptDesk hybrid retrieve — **not** full PDF text; not numeric authority.
 
 ## Abstract / snippet
 

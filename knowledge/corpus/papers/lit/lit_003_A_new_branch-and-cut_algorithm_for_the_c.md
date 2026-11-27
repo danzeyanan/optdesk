@@ -10,7 +10,7 @@
 - venue: Mathematical Programming
 - authors: Jens Lysgaard, Adam N. Letchford, Richard W. Eglese
 - landing: https://doi.org/10.1007/s10107-003-0481-8
-- note: Bibliography note for Pi hybrid retrieve — **not** full PDF text; not numeric authority.
+- note: Bibliography note for OptDesk hybrid retrieve — **not** full PDF text; not numeric authority.
 
 ## Abstract / snippet
 

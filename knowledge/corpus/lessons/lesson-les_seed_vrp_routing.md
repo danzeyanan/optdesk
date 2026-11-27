@@ -7,22 +7,22 @@
 
 ## Summary
 
-VRP/CVRPTW product path: OR-Tools Routing for feasible multi-vehicle solutions; claim ladder stays non-proven; validate capacity/TW.
+VRP/CVRPTW product path: OR-Tools Routing or PyVRP (HGS) for feasible multi-vehicle solutions; claim ladder stays non-proven; validate capacity and time windows.
 
 ## Key decisions
 
-- default mode=ortools
+- default mode=ortools (or pyvrp for SOTA HGS CVRP/VRPTW/MDVRP)
 - schema must include capacity / vehicle / demand fields when needed
-- paper wording: feasible + recompute, not global optimum
+- paper wording: feasible + independently recomputed, never global optimum
 
 ## Pitfalls
 
 - Missing distance_matrix or capacity often fails validate
-- Do not upgrade Routing OPTIMAL label to MIP proven in prose
+- Do not upgrade Routing or PyVRP feasible solutions to MIP proven optimal in prose
 
 ## Tags
 
-vrp, ortools, routing, seed
+vrp, ortools, pyvrp, routing, seed
 
 ## Authority
 

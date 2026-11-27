@@ -10,7 +10,7 @@
 - venue: Linear Algebra and its Applications
 - authors: Miguel Sousa Lobo, Lieven Vandenberghe, Stephen Boyd, Hervé Lebret
 - landing: https://doi.org/10.1016/s0024-3795(98)10032-0
-- note: Bibliography note for Pi hybrid retrieve — **not** full PDF text; not numeric authority.
+- note: Bibliography note for OptDesk hybrid retrieve — **not** full PDF text; not numeric authority.
 
 ## Abstract / snippet
 

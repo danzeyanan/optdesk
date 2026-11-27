@@ -10,7 +10,7 @@
 - venue: IEEE Transactions on Circuits and Systems
 - authors: D. Tank, J. Hopfield
 - landing: https://doi.org/10.1109/tcs.1986.1085953
-- note: Bibliography note for Pi hybrid retrieve — **not** full PDF text; not numeric authority.
+- note: Bibliography note for OptDesk hybrid retrieve — **not** full PDF text; not numeric authority.
 
 ## Abstract / snippet
 

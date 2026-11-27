@@ -10,7 +10,7 @@
 - venue: Computers &amp; Operations Research
 - authors: Carlos A.S. Oliveira, Panos M. Pardalos
 - landing: https://doi.org/10.1016/j.cor.2003.12.007
-- note: Bibliography note for Pi hybrid retrieve — **not** full PDF text; not numeric authority.
+- note: Bibliography note for OptDesk hybrid retrieve — **not** full PDF text; not numeric authority.
 
 ## Abstract / snippet
 

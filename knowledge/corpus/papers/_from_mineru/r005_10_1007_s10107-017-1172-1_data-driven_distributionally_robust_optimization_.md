@@ -9,7 +9,7 @@
 - source_pdf: knowledge/inbox_pdf/or_fulltext/r005_10.1007_s10107-017-1172-1_data-driven_distributionally_robust_optimization_using_the_w.pdf
 - preprocess_mode: offline_extract
 - extract_backend: pypdf
-- note: RAG text for Pi retrieve; not numeric authority.
+- note: RAG text for OptDesk hybrid retrieve; not numeric authority.
 
 ---
 Math. Program., Ser. A (2018) 171:115–166

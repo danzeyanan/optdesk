@@ -9,7 +9,7 @@
 - source_pdf: knowledge/inbox_pdf/or_fulltext/r012_10.1007_s12532-020-00179-2_osqp_an_operator_splitting_solver_for_quadratic_programs.pdf
 - preprocess_mode: offline_extract
 - extract_backend: pypdf
-- note: RAG text for Pi retrieve; not numeric authority.
+- note: RAG text for OptDesk hybrid retrieve; not numeric authority.
 
 ---
 OSQP: An Operator Splitting Solver for

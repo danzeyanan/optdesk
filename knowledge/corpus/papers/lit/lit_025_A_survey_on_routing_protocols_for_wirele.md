@@ -10,7 +10,7 @@
 - venue: Ad Hoc Networks
 - authors: Kemal Akkaya, Mohamed Younis
 - landing: https://doi.org/10.1016/j.adhoc.2003.09.010
-- note: Bibliography note for Pi hybrid retrieve — **not** full PDF text; not numeric authority.
+- note: Bibliography note for OptDesk hybrid retrieve — **not** full PDF text; not numeric authority.
 
 ## Abstract / snippet
 

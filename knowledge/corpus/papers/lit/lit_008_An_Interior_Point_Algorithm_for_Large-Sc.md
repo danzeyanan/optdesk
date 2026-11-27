@@ -10,7 +10,7 @@
 - venue: SIAM Journal on Optimization
 - authors: Richard H. Byrd, Mary E. Hribar, Jorge Nocedal
 - landing: https://doi.org/10.1137/s1052623497325107
-- note: Bibliography note for Pi hybrid retrieve — **not** full PDF text; not numeric authority.
+- note: Bibliography note for OptDesk hybrid retrieve — **not** full PDF text; not numeric authority.
 
 ## Abstract / snippet
 

@@ -10,7 +10,7 @@
 - venue: IEEE Circuits and Systems Magazine
 - authors: Frank L. Lewis, Draguna Vrabie
 - landing: https://doi.org/10.1109/mcas.2009.933854
-- note: Bibliography note for Pi hybrid retrieve — **not** full PDF text; not numeric authority.
+- note: Bibliography note for OptDesk hybrid retrieve — **not** full PDF text; not numeric authority.
 
 ## Abstract / snippet
 

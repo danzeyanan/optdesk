@@ -4,17 +4,17 @@
   "slug": "seed",
   "problem_class": "vrp",
   "created": "2026-08-04T00:00:00Z",
-  "summary": "VRP/CVRPTW product path: OR-Tools Routing for feasible multi-vehicle solutions; claim ladder stays non-proven; validate capacity/TW.",
+  "summary": "VRP/CVRPTW product path: OR-Tools Routing or PyVRP (HGS) for feasible multi-vehicle solutions; claim ladder stays non-proven; validate capacity and time windows.",
   "key_decisions": [
-    "default mode=ortools",
+    "default mode=ortools (or pyvrp for SOTA HGS CVRP/VRPTW/MDVRP)",
     "schema must include capacity / vehicle / demand fields when needed",
-    "paper wording: feasible + recompute, not global optimum"
+    "paper wording: feasible + independently recomputed, never global optimum"
   ],
   "pitfalls": [
     "Missing distance_matrix or capacity often fails validate",
-    "Do not upgrade Routing OPTIMAL label to MIP proven in prose"
+    "Do not upgrade Routing or PyVRP feasible solutions to MIP proven optimal in prose"
   ],
-  "skills_used": ["or-solver-select", "or-model-discipline", "or-validate-repair"],
-  "artifact_paths": ["tools/solve_ortools.py", "docs/solver-stack.md"],
-  "tags": ["vrp", "ortools", "routing", "seed"]
+  "skills_used": ["or-solver-select", "or-modeling", "pyvrp-engine", "or-numbers-truth"],
+  "artifact_paths": ["tools/solve_ortools.py", "tools/solve_pyvrp.py", "docs/solver-stack.md"],
+  "tags": ["vrp", "ortools", "pyvrp", "routing", "seed"]
 }

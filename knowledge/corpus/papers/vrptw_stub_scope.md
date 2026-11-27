@@ -1,25 +1,18 @@
-# VRPTW time windows — scope stub
-
+# VRPTW Time Windows (Hard & Soft Time Windows)
 
 - kind: paper-note
-- title: VRPTW time windows — scope stub
+- title: VRPTW time windows — modeling & solver guide (formerly scope stub)
 - source: curated
-
-- kind: paper-note
 - domain: vrp
-- source: curated
-- t2_status: stub_only
 
-## Idea
+## Problem class
 
-Each customer has [ready, due] service window; waiting may be allowed; lateness often forbidden.
+In **VRPTW** (Vehicle Routing Problem with Time Windows), each customer $i$ has a service time window $[e_i, l_i]$ and service duration $s_i$:
+- **Hard time windows**: arrival before $e_i$ incurs waiting time $w_i = \max(0, e_i - a_i)$; arrival after $l_i$ is infeasible.
+- **Soft time windows** (e.g., cold-chain / 冷链配送软时间窗): lateness $\max(0, a_i - l_i)$ is allowed with a linear penalty $\beta_i \max(0, a_i - l_i)$ in the objective.
 
-## OptDesk honesty
+## OptDesk solver stack
 
-- T2 multi-vehicle CVRP is **without** time windows
-- Seed graph may list `time_window` as optional stub constraint
-- Do not claim TW optima unless a registered solve_mode + validate exists
-
-## Research tip
-
-Cite TW literature for modeling inspiration; keep schema free of fabricated time-feasible routes.
+- **PyVRP HGS** (`tools/solve_pyvrp.py`): primary high-performance solver for CVRP, VRPTW, multi-depot, and time-windowed routing.
+- **OR-Tools Routing** (`tools/solve_ortools.py`): supports time dimensions (`AddDimension` with waiting slack and soft/hard upper bounds `SetCumulVarSoftUpperBound`).
+- **Numbers Truth**: never emit routes, arrival times, or costs without running the solver and verifying feasibility via `tools/validate_solution.py`.

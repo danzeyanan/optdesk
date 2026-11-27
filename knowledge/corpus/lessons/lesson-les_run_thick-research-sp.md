@@ -7,25 +7,22 @@
 
 ## Summary
 
-Promoted method from run `thick-research-sp` class=shortest_path mode=networkx: validate OK. Skill `or-method-shortest-path-thick-research-sp` + 3 paper hit(s).
+Promoted method from run `thick-research-sp` class=shortest_path mode=networkx: validate OK via exact Dijkstra.
 
 ## Key decisions
 
 - solve_mode_used=networkx
 - problem_class=shortest_path
 - preferred_solve_mode=networkx
-- schema_field source present
-- schema_field target present
-- schema_field weight_key present
+- schema_field source, target, weight_key present
 - schema must not carry path/tour/routes/objective as answers
-- Research for `shortest_path` / `shortest_path`. Retrieval mode=hybrid.
-- Mandatory:** use retrieval hits for candidate methods (e.g. column generation, residual knapsack,
-- 2. Validate must recompute objective.
+- retrieval mode=hybrid (bilingual lexical FTS5 + BM25 + seed graph)
+- validate must independently recompute objective
 
 ## Pitfalls
 
-- branch-and-price, co-cut geometry). Do not invent optima; methods only.
-- 1. Use deterministic solvers (networkx/cpsat/highs/ortools); never LLM optima.
+- Use deterministic solvers (networkx/cpsat/highs/ortools); never invent LLM optima
+- Switch to Bellman-Ford if negative edge weights appear (without negative cycles)
 - Do not invent objective/path in prose or skill text
 
 ## Tags

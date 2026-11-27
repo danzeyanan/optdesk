@@ -1,22 +1,18 @@
-# LangGraph stage map for OptDesk (research view)
-
-
-- kind: paper-note
-- title: LangGraph stage map for OptDesk (research view)
-- source: curated
+# LangGraph Stage Map for OptDesk (v1.0 Architecture)
 
 - kind: paper-note
-- domain: general_or
+- title: LangGraph stage map for OptDesk (v1.0 architecture)
 - source: curated product architecture
+- domain: general_or
 
 ## Flow
 
-intake? → orchestrate → retrieve → research → model → gate_schema → solve → gate_validate → explain → paper…
+`preflight (0-token)` → `retrieve (FTS5)` → `or_analyst` → `or_modeler` → `gate_schema` → `solve` → `gate_validate` → `or_writer` → `or_reviewer` (+ deterministic R1/R2 gates)
 
 ## Ownership
 
-- LG: stage order, retries, HUMAN_REQUIRED
-- Pi: station-local subagents for research/model/cite/review
-- Tools: numeric truth
+- **LangGraph (`optdesk/graph_product.py`)**: deterministic control plane, stage routing, retries, and `DomainCartridge` mounting.
+- **4 LLM Specialists (`optdesk/agents/`)**: `or_analyst`, `or_modeler`, `or_writer`, `or_reviewer` running in isolated contexts via file handoffs (`notes/`, `outputs/`, `papers/`).
+- **Deterministic Tools (`tools/`)**: numeric truth (`tools/solve_*.py` + `tools/validate_solution.py`).
 
-Retrieval strengthens research; it does not replace solve.
+Retrieval strengthens modeling and literature grounding; it never replaces solver execution or validation.

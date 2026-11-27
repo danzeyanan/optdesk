@@ -10,7 +10,7 @@
 - venue: Lecture Notes in Computer Science
 - authors: Paul Shaw
 - landing: https://doi.org/10.1007/3-540-49481-2_30
-- note: Bibliography note for Pi hybrid retrieve — **not** full PDF text; not numeric authority.
+- note: Bibliography note for OptDesk hybrid retrieve — **not** full PDF text; not numeric authority.
 
 ## Abstract / snippet
 

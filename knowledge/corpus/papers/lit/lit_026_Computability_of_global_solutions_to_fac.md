@@ -10,7 +10,7 @@
 - venue: Mathematical Programming
 - authors: Garth P. McCormick
 - landing: https://doi.org/10.1007/bf01580665
-- note: Bibliography note for Pi hybrid retrieve — **not** full PDF text; not numeric authority.
+- note: Bibliography note for OptDesk hybrid retrieve — **not** full PDF text; not numeric authority.
 
 ## Abstract / snippet
 

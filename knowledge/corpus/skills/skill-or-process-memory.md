@@ -8,28 +8,30 @@
 
 ---
 name: or-process-memory
-description: Use OptDesk process memory — past solve process and key decisions via lessons retrieve/record; not standard answers; not Cognee.
+description: Use OptDesk process memory — past solve process and key decisions via lessons retrieve/record; never numeric authority.
 ---
 
-# Process memory (≠ Skill)
+# Process Memory (≠ Skill)
 
-- **Memory** = how we solved before + key pitfalls/decisions  
-- **Skill** = general how-to playbooks (this file family)  
-- **Never** treat lesson numbers as authority; always L0 solution + validate
+- **Memory (`knowledge/lessons/*.json`)** = how a past problem class was solved + key pitfalls and modeling decisions.
+- **Skill (`knowledge/skills/*/SKILL.md`)** = reusable OR methodology and solver playbooks.
+- **Never** treat lesson numbers as authority; always compute and verify via `tools/solve_*` + `tools/validate_solution.py`.
 
-## Auto path (product)
+## Auto Path (Product Pipeline)
 
-Retrieve node writes `notes/<slug>-lessons.json` via `optdesk.process_memory`.
+The deterministic retrieve stage writes `notes/<slug>-lessons.json` and `notes/<slug>-lessons.md` via `optdesk.process_memory` (zero-embedding lexical matching).
 
 ## CLI
 
-```bat
-optdesk.bat memory-search --query "VRP capacity" --class vrp
-optdesk.bat memory-record --slug <slug> --class <pc> --summary "..."
+```bash
+./optdesk.sh memory-search --query "VRP capacity" --class vrp
+./optdesk.sh memory-record --slug <slug> --class <pc> --summary "..."
 ```
 
-## When researching/modeling
+(On Windows, use `optdesk.bat` with the same arguments.)
 
-1. Read `notes/<slug>-lessons.md` if present.  
-2. Apply **process** tips only.  
-3. Do not copy past objective/tour into schema or paper as truth.
+## When Researching or Modeling
+
+1. Read `notes/<slug>-lessons.md` if present.
+2. Apply **process and constraint-check** tips only.
+3. Never copy past objectives, routes, or schedules into schema, code, or paper prose as truth.

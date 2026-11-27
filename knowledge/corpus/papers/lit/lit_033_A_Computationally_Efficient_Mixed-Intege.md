@@ -10,7 +10,7 @@
 - venue: IEEE Transactions on Power Systems
 - authors: M. Carrion, J.M. Arroyo
 - landing: https://doi.org/10.1109/tpwrs.2006.876672
-- note: Bibliography note for Pi hybrid retrieve — **not** full PDF text; not numeric authority.
+- note: Bibliography note for OptDesk hybrid retrieve — **not** full PDF text; not numeric authority.
 
 ## Abstract / snippet
 

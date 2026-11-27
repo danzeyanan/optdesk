@@ -10,7 +10,7 @@
 - venue: Mathematical Programming
 - authors: Yu. Nesterov
 - landing: https://doi.org/10.1007/s10107-004-0552-5
-- note: Bibliography note for Pi hybrid retrieve — **not** full PDF text; not numeric authority.
+- note: Bibliography note for OptDesk hybrid retrieve — **not** full PDF text; not numeric authority.
 
 ## Abstract / snippet
 

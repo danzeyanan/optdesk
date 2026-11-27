@@ -708,3 +708,42 @@ u_i - u_j + 1 \leq (n-1)(1-x_{ij}), \quad \forall i,j, i \neq j
 & -P_{\text{grid}}^{\max} \leq P_{\text{grid}, t} \leq P_{\text{grid}}^{\max}, \quad \forall t \quad \text{(变压器联络线容量约束)}
 ```
 
+
+---
+
+## 23. 核心工业规划补充范式与 2025–2026 求解器选型速查
+
+### 23.1 柔性作业车间调度（FJSSP + 序列相关换模时延）
+- **决策变量**：工序开始/结束时间 $s_{ij}, e_{ij}$；可选机器区间 $z_{ijm} \in \{0, 1\}$；同机顺序关系。
+- **核心约束**：
+  - 唯一机器指派：$\sum_{m \in \mathcal{M}_{ij}} z_{ijm} = 1$
+  - 工件工序紧前：$e_{i, j} \leq s_{i, j+1}$
+  - 同机无重叠与序列相关换模（CP-SAT `AddNoOverlap` / `AddCircuit` + 换模矩阵 $\tau_{uv}^m$）：若工序 $u$ 紧邻先于 $v$ 在机器 $m$ 上加工，则 $e_u + \tau_{uv}^m \leq s_v$。
+- **推荐求解器**：`tools/solve_jssp.py`（`PyJobShop` + OR-Tools 9.x CP-SAT），避免使用大-M MILP 求解大规模 JSSP/FJSSP（LP 松弛极松）。
+
+### 23.2 资源受限项目调度（RCPSP）
+- **决策变量**：活动 $i$ 开始时间 $s_i \geq 0$，工期 $p_i$，可再生资源消耗 $r_{ik}$。
+- **核心约束**：
+  - DAG 偏序：$s_i + p_i \leq s_j, \ \forall (i,j) \in \mathcal{A}$
+  - 累积资源上限（CP-SAT `AddCumulative`）：$\sum_{i : s_i \leq t < s_i + p_i} r_{ik} \leq R_k, \ \forall k, t$
+  - 下界参考：CPM 关键路径下界（无资源限制）与资源面积下界 $\lceil \sum_i p_i r_{ik} / R_k \rceil$。
+- **推荐求解器**：`tools/solve_rcpsp.py`（CPM 下界 + CP-SAT Cumulative）。
+
+### 23.3 人员排班优化（Staff Rostering）
+- **决策变量**：$x_{e, d, s} \in \{0, 1\}$ 表示员工 $e$ 在第 $d$ 天是否执勤班次 $s$。
+- **核心约束**：每天至多一班 $\sum_s x_{e,d,s} \leq 1$；班次需求覆盖 $\sum_e x_{e,d,s} \geq D_{d,s}$；夜班后强制休整 $x_{e,d,\text{night}} + x_{e,d+1,\text{day}} \leq 1$；合同总工时上限。
+- **推荐求解器**：`tools/solve_staff_rostering.py`（OR-Tools CP-SAT）。
+
+### 23.4 动态批量计划（Wagner-Whitin ULSP & 产能受限 CLSP）
+- **库存流平衡**：$I_{t-1} + x_t - I_t = d_t, \ I_t \geq 0$；生产触发 $x_t \leq C_t y_t, \ y_t \in \{0,1\}$。
+- **目标函数**：$\min \sum_t (K_t y_t + c_t x_t + h_t I_t)$。
+- **推荐求解器**：无产能限制（ULSP）使用 $O(T^2)$ **Wagner-Whitin 精确动态规划**；产能受限（CLSP）使用 **HiGHS MILP**（`tools/solve_lot_sizing.py`），必要时加入 $(l, S)$ 有效不等式收紧松弛。
+
+### 23.5 均值-方差组合优化（Markowitz 凸 QP & Risk Parity）
+- **均值-方差模型**：$\min \ \mathbf{w}^T \Sigma \mathbf{w} - \lambda \boldsymbol{\mu}^T \mathbf{w}$，满足单纯形约束 $\sum_i w_i = 1, \ w_i \geq 0$（long-only）及上下界。
+- **推荐求解器**：`tools/solve_portfolio.py`（严格凸 QP，属于 Tier-A 精确求解，严禁套用元启发式）。
+
+### 23.6 常见建模反模式（Anti-Patterns）
+1. **对 Tier-A 精确问题使用黑盒启发式**：最短路、网络流、LP、ULSP、凸 QP 必须直接调用精确求解器。
+2. **盲目大-M 导致数值病态**：优先使用紧凑上界 $M$、CP-SAT 区间/指示约束（`OnlyEnforceIf`）或三阶段物理规约（`tools.or_kernels`）。
+3. **混淆启发式可行解与全局最优**：`OR-Tools Routing`、`PyVRP`、ALNS/LNS、限时截断 MILP/CP-SAT 必须标注 `proven_optimal=False`。

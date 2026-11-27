@@ -25,7 +25,7 @@ Mitigation: Review and confirm assumptions before relying on the generated optim
 
 ## Reference(s): <br>
 - [Operations Research Modeling ClawHub listing](https://clawhub.ai/Go-own-way/or-modeling) <br>
-- [Operations Research Problem Reference](artifact/references/or-problems.md) <br>
+- [Operations Research Problem Reference](../or-problems.md) <br>
 - [OpenAlex Works API](https://api.openalex.org/works) <br>
 - [Semantic Scholar Graph API](https://api.semanticscholar.org/graph/v1/paper/search) <br>
 
@@ -34,7 +34,7 @@ Mitigation: Review and confirm assumptions before relying on the generated optim
 **Output Type(s):** [text, markdown, latex, shell commands, guidance] <br>
 **Output Format:** [Markdown with LaTeX model blocks, structured analysis tables, self-check reports, and optional shell commands for literature search.] <br>
 **Output Parameters:** [1D] <br>
-**Other Properties Related to Output:** [May use scripts/paper_search.py to query OpenAlex and Semantic Scholar when literature review is needed.] <br>
+**Other Properties Related to Output:** [May use `knowledge/skills/or-modeling/scripts/paper_search.py` to query OpenAlex and Semantic Scholar when literature review is needed.] <br>
 
 ## Skill Version(s): <br>
 1.0.0 (source: server release evidence) <br>

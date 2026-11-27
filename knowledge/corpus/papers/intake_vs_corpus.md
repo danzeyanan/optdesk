@@ -1,19 +1,15 @@
-# Intake OCR vs knowledge corpus
-
+# Intake OCR vs Knowledge Corpus
 
 - kind: paper-note
 - title: Intake OCR vs knowledge corpus
-- source: curated
-
-- kind: paper-note
-- domain: general_or
 - source: curated product law
+- domain: general_or
 
-| | Intake | Corpus RAG |
-|--|--------|------------|
-| Input | Contest PDF/images for **this case** | Papers/notes for **Pi research** |
-| Path | START-CASE / intake tools | knowledge/corpus + hybrid |
-| Parser | Problem OCR | MinerU for corpus PDFs (optional) |
-| Output | intake JSON | retrieval JSON |
+| Aspect | Problem Intake | Knowledge Corpus RAG |
+|--------|---------------|----------------------|
+| Input | Case files / PDFs / tables for **this problem** | OR papers, method notes & skills for **OptDesk retrieval** |
+| Path | Web Studio / `optdesk/studio_analyzer.py` | `knowledge/corpus/` + SQLite FTS5 `hybrid` |
+| Parser | Deterministic data profiler / OCR | MinerU / pypdf offline extract for corpus PDFs |
+| Output | Preflight profile & intake JSON | `notes/<slug>-retrieval.json` |
 
-Do not dump contest solution keys into corpus.
+Never dump problem-specific `solution.json` keys into the knowledge corpus.

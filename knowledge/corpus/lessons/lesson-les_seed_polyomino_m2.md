@@ -14,11 +14,12 @@ Polyomino domain bridge: use polyomino solve mode via dispatch; schema uses boar
 - problem_class=polyomino_cover
 - solve_mode=polyomino
 - register via domain_registry + solve_dispatch
+- report area lower bound and only set proven_optimal=True on CP-SAT OPTIMAL
 
 ## Pitfalls
 
 - Do not fake SP fixture as polyomino success
-- Large boards may need specialized q3 solver path
+- Large boards (e.g. 30x30) need AddHint warm-start and LNS patch repair or specialized q3 solver path
 
 ## Tags
 

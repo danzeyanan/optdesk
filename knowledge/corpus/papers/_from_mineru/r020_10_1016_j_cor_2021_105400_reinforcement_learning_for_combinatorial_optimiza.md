@@ -9,7 +9,7 @@
 - source_pdf: knowledge/inbox_pdf/or_fulltext/r020_10.1016_j.cor.2021.105400_reinforcement_learning_for_combinatorial_optimization_a_surv.pdf
 - preprocess_mode: offline_extract
 - extract_backend: pypdf
-- note: RAG text for Pi retrieve; not numeric authority.
+- note: RAG text for OptDesk hybrid retrieve; not numeric authority.
 
 ---
 Reinforcement Learning for Combinatorial Optimization: A Survey

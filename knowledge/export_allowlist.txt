@@ -1,6 +1,6 @@
 # knowledge/export_allowlist.txt
 # Skills under knowledge/skills/<name>/SKILL.md that may be copied into
-# knowledge/corpus/skills/ for OptDesk hybrid RAG.
+# knowledge/corpus/skills/ for OptDesk FTS5 hybrid RAG.
 #
 # Rules:
 # - One skill folder name per line
@@ -9,17 +9,27 @@
 # - Oversized files still skipped by export (MAX_SKILL_BYTES)
 # - Never list skills that embed authoritative optima as "the answer"
 
+# Core OR discipline & modeling
 or-numbers-truth
 or-solver-select
 or-process-memory
 or-modeling
+or-reduction-playbook
 operations-research-algorithm-developer
+uncertainty-and-units
+
+# Domain & solver playbooks
 alns-metaheuristic
+lns-warmstart
 inventory-demand-planning
 production-scheduling
 pyjobshop-scheduling
 pyvrp-engine
 vrplib-instances
+microgrid-dispatch
+polyomino-cover
+nlp-minlp
+interval-coverage
 
-# promoted run methods (auto)
+# Promoted run methods (auto)
 or-method-shortest-path-thick-research-sp

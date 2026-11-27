@@ -1,31 +1,26 @@
-# Polyomino cover — agent briefing (corpus for Pi RAG)
-
+# Polyomino Cover — Agent Briefing
 
 - kind: paper-note
-- title: Polyomino cover — agent briefing (corpus for Pi RAG)
+- title: Polyomino cover — agent briefing
 - source: curated
-
-- kind: paper-note
 - domain: polyomino_cover
 
 ## Modeling
 
-- `problem_class`: `polyomino_cover` (aliases: polyomino, poly, tiling_cover).
-- Schema: board / rows+cols / pieces — **no** objective, placements, or solution-shaped keys.
-- Product solve: `solve_mode=polyomino` → `tools/solve_polyomino.py` (CP-SAT).
+- `problem_class`: `polyomino_cover` (aliases: `polyomino`, `poly`, `tiling_cover`).
+- Schema: board / rows+cols / pieces — **no** `objective`, `placements`, or solution-shaped keys.
+- Product solvers: `tools/solve_polyomino.py` and `tools/solve_polyomino_q3.py` (OR-Tools CP-SAT exact cover & placement modeling).
 
-## Numbers
+## Numbers Truth
 
-- Q1.1 min cover 4×4 golden **objective=6** only after solve+validate.
-- Full contest multi-Q bank: `scripts/pack_b_polyomino_case.py` (not watch-run alone).
+- Never state placement counts or board cover optima in prose without running `tools/solve_polyomino*.py` and verifying via `tools/validate_solution.py`.
+- Distinguish exact proven optima (`proven_optimal == True`) from time-limited feasible bounds.
 
 ## Pitfalls
 
-- Unknown class historically blocked at gate_schema — registry must list polyomino_cover.
-- Do not treat heuristic or prose as proven optimal.
-- Large boards (25×20, 30×30): prefer bank artifacts; do not default expensive re-solve.
+- Add symmetry breaking (fix canonical orientation/anchor of the first piece) to reduce CP-SAT search space.
+- Enforce connectivity constraints explicitly when required (`polyomino_connectivity.md`).
 
 ## See also
 
-- `docs/m2-polyomino.md`
-- skills: `or-numbers-truth`, `or-solver-select`
+- Skills: `polyomino-cover`, `or-numbers-truth`, `or-solver-select`
