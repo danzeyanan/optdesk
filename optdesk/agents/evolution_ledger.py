@@ -90,6 +90,10 @@ def best_solver_path(workdir: Path | str, slug: str) -> Path:
     return Path(workdir) / "outputs" / f"{slug}-best_solver.py"
 
 
+def best_validator_path(workdir: Path | str, slug: str) -> Path:
+    return Path(workdir) / "outputs" / f"{slug}-best_validate.py"
+
+
 def best_solution_path(workdir: Path | str, slug: str) -> Path:
     return Path(workdir) / "outputs" / f"{slug}-best_solution.json"
 
@@ -170,6 +174,7 @@ def record_experiment(
     minimize: bool | None = None,
     target_rounds: int = 5,
     solver_script: Path | None = None,
+    validator_script: Path | None = None,
     solution_path: Path | None = None,
     error_summary: str = "",
 ) -> dict[str, Any]:
@@ -208,6 +213,10 @@ def record_experiment(
                 b_solv = best_solver_path(wd, slug)
                 b_solv.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(solver_script, b_solv)
+            if validator_script and validator_script.is_file():
+                b_val = best_validator_path(wd, slug)
+                b_val.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(validator_script, b_val)
             if solution_path and solution_path.is_file():
                 b_sol = best_solution_path(wd, slug)
                 b_sol.parent.mkdir(parents=True, exist_ok=True)

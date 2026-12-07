@@ -289,14 +289,19 @@ def call_llm_reasoner(
         if not model or model.startswith("deepseek"):
             model = os.environ.get("XFYUN_MODEL") or "spark-x2.6"
     else:
+        has_fg = bool((os.environ.get("FLUXGATE_API_KEY") or "").strip())
         base_url = (
             base_url
+            or (os.environ.get("FLUXGATE_BASE_URL") if has_fg else "")
+            or ("http://127.0.0.1:4022/v1" if has_fg else "")
             or os.environ.get("DEEPSEEK_BASE_URL")
             or os.environ.get("OPENAI_BASE_URL")
             or "https://api.deepseek.com"
         ).rstrip("/")
         model = (
             model
+            or (os.environ.get("FLUXGATE_MODEL") if has_fg else "")
+            or ("deepseek-flash" if has_fg else "")
             or os.environ.get("DEEPSEEK_MODEL")
             or os.environ.get("OPENAI_MODEL")
             or os.environ.get("OPTDESK_LLM_MODEL")
@@ -532,7 +537,8 @@ def run_deep_analysis(
     key_candidate = (api_key or "").strip()
     if not key_candidate and os.environ.get("OPTDESK_STUDIO_LIVE") == "1":
         key_candidate = (
-            os.environ.get("DEEPSEEK_API_KEY", "").strip()
+            os.environ.get("FLUXGATE_API_KEY", "").strip()
+            or os.environ.get("DEEPSEEK_API_KEY", "").strip()
             or os.environ.get("XFYUN_API_KEY", "").strip()
             or os.environ.get("OPENAI_API_KEY", "").strip()
         )
@@ -540,10 +546,15 @@ def run_deep_analysis(
             for env_path in (workdir / ".env", home / ".env"):
                 if env_path.is_file():
                     try:
+                        fg_k = ""
                         ds_k = ""
                         xf_k = ""
                         for line in env_path.read_text(encoding="utf-8").splitlines():
-                            if line.startswith("DEEPSEEK_API_KEY="):
+                            if line.startswith("FLUXGATE_API_KEY="):
+                                v = line.split("=", 1)[1].strip().strip('"').strip("'")
+                                if v:
+                                    fg_k = v
+                            elif line.startswith("DEEPSEEK_API_KEY="):
                                 v = line.split("=", 1)[1].strip().strip('"').strip("'")
                                 if v:
                                     ds_k = v
@@ -551,7 +562,7 @@ def run_deep_analysis(
                                 v = line.split("=", 1)[1].strip().strip('"').strip("'")
                                 if v:
                                     xf_k = v
-                        key_candidate = ds_k or xf_k
+                        key_candidate = fg_k or ds_k or xf_k
                     except Exception:
                         pass
                 if key_candidate:

@@ -301,6 +301,14 @@ def cmd_run(args: argparse.Namespace) -> int:
                         file=sys.stderr,
                     )
                     return 1
+                if steer_seed:
+                    existing = {
+                        **existing,
+                        **{k: v for k, v in steer_seed.items() if k not in {"stage", "human_required", "steer_pause"}},
+                    }
+                if deep_rounds_arg is not None:
+                    existing["deep_rounds"] = int(deep_rounds_arg)
+                existing["human_required"] = False
                 existing["stage"] = args.from_stage
                 existing["thread_id"] = thread_id
                 as_node = _PREDECESSORS.get(args.from_stage, "orchestrate")

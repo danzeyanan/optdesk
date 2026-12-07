@@ -67,9 +67,11 @@ def _detect_env_llm_status(home: Path, workdir: Path) -> dict[str, Any]:
     """Return non-secret availability metadata for configured .env/env LLM keys."""
     from optdesk.control_plane import is_real_llm_configured
 
+    fluxgate_key = bool(os.environ.get("FLUXGATE_API_KEY", "").strip())
     spark_key = bool(os.environ.get("XFYUN_API_KEY", "").strip())
     deepseek_key = bool(os.environ.get("DEEPSEEK_API_KEY", "").strip())
     openai_key = bool(os.environ.get("OPENAI_API_KEY", "").strip())
+    fg_model = os.environ.get("FLUXGATE_MODEL", "").strip()
     ds_model = os.environ.get("DEEPSEEK_MODEL", "").strip()
     xf_model = os.environ.get("XFYUN_MODEL", "").strip()
     generic_model = os.environ.get("OPTDESK_LLM_MODEL", "").strip()
@@ -86,12 +88,16 @@ def _detect_env_llm_status(home: Path, workdir: Path) -> dict[str, Any]:
                 v = v.strip().strip("'\"")
                 if not v:
                     continue
-                if k == "XFYUN_API_KEY":
+                if k == "FLUXGATE_API_KEY":
+                    fluxgate_key = True
+                elif k == "XFYUN_API_KEY":
                     spark_key = True
                 elif k == "DEEPSEEK_API_KEY":
                     deepseek_key = True
                 elif k == "OPENAI_API_KEY":
                     openai_key = True
+                elif k == "FLUXGATE_MODEL" and not fg_model:
+                    fg_model = v
                 elif k == "DEEPSEEK_MODEL" and not ds_model:
                     ds_model = v
                 elif k == "XFYUN_MODEL" and not xf_model:
@@ -100,9 +106,15 @@ def _detect_env_llm_status(home: Path, workdir: Path) -> dict[str, Any]:
                     generic_model = v
         except Exception:
             pass
-    env_ok = bool(spark_key or deepseek_key or openai_key or is_real_llm_configured())
-    provider = "deepseek" if deepseek_key else ("spark" if spark_key else ("openai" if openai_key else "none"))
-    if deepseek_key:
+    env_ok = bool(fluxgate_key or spark_key or deepseek_key or openai_key or is_real_llm_configured())
+    provider = (
+        "fluxgate"
+        if fluxgate_key
+        else ("deepseek" if deepseek_key else ("spark" if spark_key else ("openai" if openai_key else "none")))
+    )
+    if fluxgate_key:
+        default_model = fg_model or generic_model or "deepseek-flash"
+    elif deepseek_key:
         default_model = ds_model or generic_model or "deepseek-flash"
     elif spark_key:
         default_model = xf_model or generic_model or "spark-x2.6"
@@ -115,6 +127,7 @@ def _detect_env_llm_status(home: Path, workdir: Path) -> dict[str, Any]:
         "env_configured": env_ok,
         "provider": provider,
         "default_model": default_model,
+        "fluxgate_configured": fluxgate_key,
         "spark_configured": spark_key,
         "deepseek_configured": deepseek_key,
         "openai_configured": openai_key,

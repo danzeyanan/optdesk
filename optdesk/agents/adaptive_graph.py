@@ -388,7 +388,7 @@ def _invoke_with_trace(
     rec_limit = (
         int(max_rec_limit)
         if max_rec_limit and int(max_rec_limit) > 0
-        else (26 if stage_name in ("analyst", "writer", "reviewer") else 32)
+        else (48 if stage_name in ("analyst", "writer", "reviewer") else 56)
     )
     payload = {"messages": [HumanMessage(brief)]}
     try:
@@ -1422,7 +1422,7 @@ def build_adaptive_graph(
         *,
         enforce_cosplay: bool,
         timeout_budget_s: int = 180,
-        max_rec_limit: int = 20,
+        max_rec_limit: int = 48,
     ) -> tuple[str, list[str]]:
         max_cosplay_retries = 2 if enforce_cosplay else 0
         quarantined_all: list[str] = []
@@ -1475,7 +1475,14 @@ def build_adaptive_graph(
                 fenced_executed = _maybe_run_fenced_scripts(
                     last_text, root, slug, sol_target, timeout_budget_s
                 )
-            if not sol_target.is_file():
+            disk_solver_p = root / "outputs" / f"{slug}-custom_solver.py"
+            disk_val_p = root / "outputs" / f"{slug}-custom-validate.py"
+            cur_sol_mtime = sol_target.stat().st_mtime if sol_target.is_file() else 0.0
+            script_newer = (
+                (disk_solver_p.is_file() and disk_solver_p.stat().st_mtime > cur_sol_mtime)
+                or (disk_val_p.is_file() and disk_val_p.stat().st_mtime > cur_sol_mtime)
+            )
+            if (not sol_target.is_file()) or (script_newer and _is_recursion_exhausted_text(last_text)):
                 _salvage_disk_scripts(root, slug, sol_target, timeout_budget_s)
             if _is_recursion_exhausted_text(last_text):
                 if sol_target.is_file():
@@ -1518,6 +1525,7 @@ def build_adaptive_graph(
             MAX_DEEP_ROUNDS,
             MAX_SCRIPT_TIMEOUT_SEC,
             best_solver_path,
+            best_validator_path,
             format_ledger_summary,
             get_stage_directive,
             load_ledger,
@@ -1550,10 +1558,17 @@ def build_adaptive_graph(
         round_started = _time.monotonic()
 
         custom_solver_p = root / "outputs" / f"{slug}-custom_solver.py"
+        custom_val_p = root / "outputs" / f"{slug}-custom-validate.py"
         inc_solver_p = best_solver_path(root, slug)
+        inc_val_p = best_validator_path(root, slug)
         if cur_round >= 2 and inc_solver_p.is_file():
             try:
                 shutil.copy2(inc_solver_p, custom_solver_p)
+            except OSError:
+                pass
+        if cur_round >= 2 and inc_val_p.is_file():
+            try:
+                shutil.copy2(inc_val_p, custom_val_p)
             except OSError:
                 pass
 
@@ -1616,10 +1631,20 @@ def build_adaptive_graph(
                     )
                 if custom_solver_p.is_file():
                     extra_lines.append(
-                        f"增量改进纪律: 当前快照已恢复到 outputs/{slug}-custom_solver.py；优先修复仍为 0.0 或未满足多主体约束的子问（用域内解析初值/低维分解替代盲目高维随机盒；多载体循环必须参数化 `for agent_id in allowed_agents:` 严禁硬编码单一载体 ID；同一载体跨目标须共享一致物理状态、累计产能/弹数上限与冷却间隔），"
-                        f"直接 read_file 相关片段后用 edit_file 做几十行局部升级（禁止另写多余 probe 脚本或从头全量重写；若上轮 custom-validate.py 报错或离散网格步长不一致须同步对齐），"
-                        f"然后迅速执行 solver -> validate -> validate_solution_tool（≤8 步内收尾）。"
+                        f"增量改进与契约锁死纪律: 当前快照已成对恢复到 outputs/{slug}-custom_solver.py 与 custom-validate.py；优先修复仍为 0.0 或未满足多主体约束的子问（用域内解析初值/瞬时运动学交点/低维分解替代盲目高维随机盒；多载体循环必须参数化 `for agent_id in allowed_agents:` 严禁硬编码单一载体 ID；同一载体在同一固定轨迹 `(heading, speed)` 下允许不同投放时刻**跨多个目标**服务，严禁强制硬绑一载体只打单目标或强填 `duration=0` 废弹凑满上限），"
+                        f"R2+ 严禁调用 `execute_python_sandbox` / `run_shell` 或整文件重复 `read_file`：仅局部读取待改行后用 `edit_file` 做精确升级（**严禁在未同步更新 custom-validate.py 的情况下私自修改 solution.json 键名**，若更改字段口径必须紧接着在下一步同步更新 custom-validate.py），"
+                        f"修改完毕后立刻执行 custom_solver -> custom-validate -> validate_solution_tool 全闭环。"
                     )
+        try:
+            from optdesk.human_steer import format_pi_steer_block, load_human_steer
+
+            steer_doc = load_human_steer(root, slug)
+            if isinstance(steer_doc, dict):
+                steer_txt = format_pi_steer_block({"human_steer_pi": steer_doc.get("pi") or {}, "human_steer_applied": True}).strip()
+                if steer_txt:
+                    extra_lines.append(f"🧭 人工策略引导 (Human Steer · 严禁手改数值，仅调整建模/求解策略):\n{steer_txt}")
+        except Exception:
+            pass
         if state.get("remediation_path"):
             rem_digest = ""
             rem_file = Path(str(state.get("remediation_path")))
@@ -1645,8 +1670,8 @@ def build_adaptive_graph(
                 "     - `tools.or_kernels.interval_coverage`: `canonical_time_grid(t_max, dt)` / `eval_projectile_detonation(origin_t0, speed, direction_xy, release_time, det_delay, g=9.8)` (其中 `origin_t0` 必须是载体 `t=0` 初始坐标，严禁提前加上 `v*release_time` 再传入导致双重位移!) -> 前向运动学强制保证 **`det_time == release_time + det_delay`** 与单位航向（严禁 clamp `release_time=max(0,...)` 却不更新 `det_time`!）；`sample_cylinder_surface(...)` / `eval_smoke_masking_intervals(...)` -> **通用离散与仿真一致律：solver 终算与 custom-validate 必须使用完全相同的时间/空间步长 `dt`、采样密度与固定随机种子**",
                 f"     - `from tools.or_kernels.envelope_io import build_custom_envelope, write_solution_and_report` -> `env = build_custom_envelope(problem_id=..., slug=..., problem_class=..., objective=..., solver_name=..., source_script=..., validator_script=..., validation_report='outputs/{slug}-custom-validate.json', decision_payload=..., proven_optimal=False, subproblems=..., wall_time_s=...); write_solution_and_report('outputs/{slug}-solution.json', env)` -> **⚠️ `build_custom_envelope` 只返回 dict 不写磁盘，必须调用 `write_solution_and_report` 落盘！必填非空 `validation_report`（严禁传 `\"\"`）**；生成的 JSON 把 `decision_payload` 存在顶层键 **`\"solution\"`**（不是 `\"decision_payload\"`!；可选调用 `get_problem_formulation_template`）",
                 f"  ② 依次写入：`outputs/{slug}-schema.json`（含 `\"objective_sense\": \"max\"|\"min\"`，仅结构不含解）-> `outputs/{slug}-custom_solver.py`（写入 `outputs/{slug}-solution.json`）-> `outputs/{slug}-custom-validate.py`；",
-                f"  ③ 物理隔离校验脚本 `outputs/{slug}-custom-validate.py` **必须无命令行参数可直接运行**（读 `outputs/{slug}-solution.json`，取 `pl = env.get('solution') or {{}}` 匹配 solver 写入键名，写 `outputs/{slug}-custom-validate.json` `{{\"ok\": bool, \"objective\": float, \"checks\": [...]}}`），采用与 solver 一致的 `canonical_time_grid` 重算物理与区间并集，严禁导入 scipy.optimize / ortools / highspy / pulp / custom_solver / nlp_minlp / lns_hybrid / milp_reduction；",
-                f"  ④ 闭环运行：依次调 `execute_custom_script('outputs/{slug}-custom_solver.py', timeout_sec={budget_s})` -> `execute_custom_script('outputs/{slug}-custom-validate.py', timeout_sec=60)` -> `validate_solution_tool`；校验通过后直接用 1 句话总结本轮算法假设与目标值，报错则用 `edit_file` 修补失败行，禁止改用 execute_python_sandbox。",
+                f"  ③ 物理隔离校验脚本 `outputs/{slug}-custom-validate.py` **必须无命令行参数可直接运行**（读 `outputs/{slug}-solution.json`，取 `pl = env.get('solution') or {{}}` 匹配 solver 写入键名，写 `outputs/{slug}-custom-validate.json` `{{\"ok\": bool, \"objective\": float, \"checks\": [...]}}`），采用与 solver 一致的 `canonical_time_grid` 重算物理与区间并集，浮点比对请使用 `abs(a - b) <= max(1e-4, 1e-5 * abs(a))`（严禁 `1e-9` 自杀式容差，且不要在写出坐标时低精度四舍五入），严禁导入 scipy.optimize / ortools / highspy / pulp / custom_solver / nlp_minlp / lns_hybrid / milp_reduction；",
+                f"  ④ 闭环运行：严禁在 `execute_python_sandbox` / `run_shell` 中试跑切片！依次调 `execute_custom_script('outputs/{slug}-custom_solver.py', timeout_sec={budget_s})` -> `execute_custom_script('outputs/{slug}-custom-validate.py', timeout_sec=60)` -> `validate_solution_tool`；校验通过后直接用 1 句话总结本轮算法假设与目标值，报错则用 `edit_file` 修补失败行。",
                 "严禁: 不得宣称 proven_optimal=True 除非精确求解器返回 OPTIMAL 且 Gap=0; 不得抄写上游对话。",
             ])
 
@@ -1690,7 +1715,7 @@ def build_adaptive_graph(
                 schema_path,
                 enforce_cosplay=enforce_cosplay,
                 timeout_budget_s=budget_s,
-                max_rec_limit=30 if cur_round == 1 else 24,
+                max_rec_limit=64 if cur_round == 1 else 52,
             )
             quarantined_files.extend(q_files)
             (root / "notes" / f"{slug}-modeler.md").write_text(text, encoding="utf-8")
@@ -1840,6 +1865,7 @@ def build_adaptive_graph(
         obj_f = float(obj_v) if isinstance(obj_v, (int, float)) and not isinstance(obj_v, bool) else None
         val_ok = bool(updates.get("validation_ok") and obj_f is not None)
         solver_script = root / "outputs" / f"{slug}-custom_solver.py"
+        val_script = root / "outputs" / f"{slug}-custom-validate.py"
         gap_raw = updates.get("optimality_gap")
         gap_f = float(gap_raw) if isinstance(gap_raw, (int, float)) and not isinstance(gap_raw, bool) else None
         rec_res = record_experiment(
@@ -1862,6 +1888,7 @@ def build_adaptive_graph(
             minimize=(sense != "max"),
             target_rounds=t_r,
             solver_script=solver_script if solver_script.is_file() else None,
+            validator_script=val_script if val_script.is_file() else None,
             solution_path=sol_p if val_ok and sol_p.is_file() else None,
             error_summary="; ".join(str(x) for x in (updates.get("validator_errors") or [])[:2]),
         )
@@ -2117,7 +2144,7 @@ def build_adaptive_graph(
                 slug,
                 "writer",
                 wall_timeout_s=600.0,
-                max_rec_limit=28,
+                max_rec_limit=48,
             )
         except TimeoutError as exc:
             text = paper.read_text(encoding="utf-8", errors="replace") if paper.is_file() else f"# (writer timeout: {exc})\n"
@@ -2156,7 +2183,7 @@ def build_adaptive_graph(
                     slug,
                     "writer_retry",
                     wall_timeout_s=420.0,
-                    max_rec_limit=16,
+                    max_rec_limit=24,
                 )
             except TimeoutError as exc:
                 text = f"# (writer retry timeout: {exc})\n"
@@ -2235,7 +2262,7 @@ def build_adaptive_graph(
                 slug,
                 "reviewer",
                 wall_timeout_s=360.0,
-                max_rec_limit=36,
+                max_rec_limit=52,
             )
         except TimeoutError as exc:
             text = f"Verdict: REVISE\n- [FATAL] reviewer timed out: {exc}\n"
@@ -2278,7 +2305,7 @@ def build_adaptive_graph(
                     slug,
                     "reviewer_retry",
                     wall_timeout_s=300.0,
-                    max_rec_limit=16,
+                    max_rec_limit=24,
                 )
             except TimeoutError as exc:
                 text = f"Verdict: REVISE\n- [FATAL] reviewer retry timed out: {exc}\n"

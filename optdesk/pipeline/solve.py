@@ -700,6 +700,18 @@ def _run_isolated_pipeline(root: Path, state: dict, sp: Path, sm: str) -> dict |
             state.get("deep_rounds") or state.get("evo_target_rounds") or os.environ.get("OPTDESK_DEEP_MIN_ROUNDS") or 5,
             default=5,
         )
+        resume_round = 0
+        if state.get("human_steer_applied") or str(state.get("stage") or "") == "model":
+            try:
+                from optdesk.agents.evolution_ledger import load_ledger
+
+                prev_ledger = load_ledger(root, slug, target_rounds=deep_rounds, max_rounds=MAX_DEEP_ROUNDS)
+                prev_n = len(prev_ledger.get("rounds") or [])
+                if 0 < prev_n < deep_rounds:
+                    resume_round = prev_n
+            except Exception:
+                resume_round = 0
+        rem_cand = root / "notes" / f"{slug}-remediation.md"
         pipe_state: dict[str, Any] = {
             "workdir": str(root),
             "slug": slug,
@@ -718,10 +730,13 @@ def _run_isolated_pipeline(root: Path, state: dict, sp: Path, sm: str) -> dict |
             "enforce_anti_cosplay": bool(state.get("enforce_anti_cosplay", True)),
             "deep_mode": True,
             "deep_evolution": True,
+            "evo_round": resume_round,
             "evo_target_rounds": deep_rounds,
             "evo_max_rounds": MAX_DEEP_ROUNDS,
             "max_retries": int(state.get("max_retries") or 2),
         }
+        if resume_round > 0 and rem_cand.is_file():
+            pipe_state["remediation_path"] = str(rem_cand)
         res = pipeline_app.invoke(pipe_state, config={"recursion_limit": 80})
         sol_path = root / "outputs" / f"{slug}-solution.json"
         best_sol_path = root / "outputs" / f"{slug}-best_solution.json"

@@ -237,7 +237,8 @@ CARTRIDGES: dict[str, DomainCartridge] = {
             "两阶段物理离散规约 -> OR求解器主干(CP-SAT/HiGHS MILP) -> 低维连续抛光",
             "优先导入 tools.or_kernels (milp_reduction / lns_hybrid / nlp_minlp / interval_coverage)",
             "连续区间合并测度严格去重 (merge_intervals / union_length)",
-            "独立纯 Python 物理/几何验算禁止导入 scipy.optimize 或求解器",
+            "跨目标复用与非零有效裁剪 (同轨迹单载体可跨目标分配，严禁硬绑1对1或强填duration=0废弹)",
+            "独立纯 Python 物理/几何验算禁止导入 scipy.optimize 或求解器，浮点重算比对用 >=1e-4 容差",
         ),
     ),
     GENERAL_OR_DOMAIN: DomainCartridge(

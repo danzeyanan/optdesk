@@ -36,9 +36,16 @@ from optdesk.graph_product import (  # re-export seam
     write_stage_map_files,
 )
 
-# Provider precedence: DeepSeek > iFlytek Spark > OpenAI.
+# Provider precedence: FluxGate > DeepSeek > iFlytek Spark > OpenAI.
 # ``base_url`` is the OpenAI-compatible chat-completions root (``.../v1``).
 _PROVIDER_DEFAULTS: dict[str, dict[str, str]] = {
+    "fluxgate": {
+        "api_key_env": "FLUXGATE_API_KEY",
+        "base_url_env": "FLUXGATE_BASE_URL",
+        "model_env": "FLUXGATE_MODEL",
+        "base_url": "http://127.0.0.1:4022/v1",
+        "model": "deepseek-flash",
+    },
     "deepseek": {
         "api_key_env": "DEEPSEEK_API_KEY",
         "base_url_env": "DEEPSEEK_BASE_URL",
@@ -69,6 +76,8 @@ def _resolve_provider(model: str) -> str:
     low = (model or "").strip().lower()
     if "spark" in low or "xfyun" in low or "xf-yun" in low:
         return "xfyun"
+    if (os.environ.get("FLUXGATE_API_KEY") or "").strip():
+        return "fluxgate"
     if "deepseek" in low:
         return "deepseek"
     for provider in _PROVIDER_ORDER:
@@ -140,10 +149,10 @@ def get_chat_model(
         kwargs["base_url"] = base_url
     if http_client is not None:
         kwargs["http_client"] = http_client
-    if provider in {"deepseek", "openai"} and api_key != "mock_key":
+    if provider in {"fluxgate", "deepseek", "openai"} and api_key != "mock_key":
         kwargs.setdefault("streaming", True)
         kwargs.setdefault("max_retries", 2)
-    if provider == "deepseek" and api_key != "mock_key":
+    if provider in {"fluxgate", "deepseek"} and api_key != "mock_key":
         is_flash = "flash" in effective_model.lower()
         thinking_mode = (
             os.environ.get("OPTDESK_DEEPSEEK_THINKING")
@@ -219,7 +228,7 @@ def get_tiered_chat_model(
 
 def is_real_llm_configured() -> bool:
     """Return True if any supported LLM provider has a non-mock API key set."""
-    for provider in _PROVIDER_ORDER:
+    for provider in ("fluxgate", *_PROVIDER_ORDER):
         key = (os.environ.get(_PROVIDER_DEFAULTS[provider]["api_key_env"]) or "").strip()
         if key and key != "mock_key":
             return True

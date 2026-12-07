@@ -40,7 +40,7 @@ def build_custom_envelope(
         "slug": slug,
         "problem_class": problem_class,
         "status": st,
-        "objective": round(float(objective), 6),
+        "objective": float(objective),
         "solver": solver_name,
         "source": source_script,
         "validator_script": validator_script,
