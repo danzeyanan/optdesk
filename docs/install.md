@@ -2,7 +2,7 @@
 
 **目标：** 开箱即用、一键启动 Web Studio 智能工作舱与运筹求解全流程。  
 **使用教程（详细）：** [`user-guide.md`](user-guide.md)  
-**当前版本：** 仓库根 `VERSION`（**1.1.1 正式版**）
+**当前版本：** 仓库根 `VERSION`（**1.1.2 正式版**）
 
 ---
 
@@ -21,12 +21,12 @@
 
 ## 2. Release 正式版安装包（推荐普通用户）
 
-### v1.1.1 正式版一键安装
+### v1.1.2 正式版一键安装
 
 通过 PowerShell 一键拉取并安装官方正式发行版：
 
 ```powershell
-irm https://github.com/danzeyanan/optdesk/releases/download/v1.1.1/install.ps1 | iex
+irm https://github.com/danzeyanan/optdesk/releases/download/v1.1.2/install.ps1 | iex
 ```
 
 安装程序默认释出至目录：`%LOCALAPPDATA%\Programs\optdesk`
@@ -66,7 +66,7 @@ START.bat
 
 ```bash
 # 1. 确认版本文件
-cat VERSION  # 1.1.1
+cat VERSION  # 1.1.2
 
 # 2. 释放或校验演示种子
 .venv/bin/python scripts/install_demo_seed.py
@@ -79,7 +79,7 @@ cat VERSION  # 1.1.1
 .venv/bin/pytest tools/ -q -p no:langsmith
 
 # 5. 发布 GitHub Release
-# gh release create v1.1.1 dist/optdesk-1.1.1-win-x64.zip dist/optdesk-1.1.1-linux-x64.zip dist/SHA256SUMS dist/install.ps1 --title "OptDesk v1.1.1 Official Release" --notes-file docs/releases/v1.1.0-notes.md
+# gh release create v1.1.2 dist/optdesk-1.1.2-win-x64.zip dist/optdesk-1.1.2-linux-x64.zip dist/SHA256SUMS dist/install.ps1 --title "OptDesk v1.1.2 Official Release" --notes-file docs/releases/v1.1.2-notes.md
 ```
 
 ---

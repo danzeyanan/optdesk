@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # OptDesk L2 installer (best-effort Linux/macOS)
 # Usage:
-#   curl -fsSL https://github.com/danzeyanan/optdesk/releases/download/v1.1.1/install.sh | bash
-#   ./install.sh --local-zip ./dist/optdesk-1.1.1-win-x64.zip --install-dir "$HOME/optdesk"
+#   curl -fsSL https://github.com/danzeyanan/optdesk/releases/download/v1.1.2/install.sh | bash
+#   ./install.sh --local-zip ./dist/optdesk-1.1.2-linux-x64.zip --install-dir "$HOME/optdesk"
 set -euo pipefail
 
 VERSION="${OPTDESK_VERSION:-latest}"

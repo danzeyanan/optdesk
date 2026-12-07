@@ -40,7 +40,8 @@
 
 | 版本 | 说明文档 |
 |------|----------|
-| **v1.1.1** | 当前仓库版本（`../VERSION`）；v1.1.0 里程碑详见 [**`releases/v1.1.0-notes.md`**](releases/v1.1.0-notes.md) |
+| **v1.1.2** | [**`releases/v1.1.2-notes.md`**](releases/v1.1.2-notes.md)（FluxGate / Deep Mode 步数与校验闭环加固、OpenAI 兼容网关、Studio 抽屉重构） |
+| **v1.1.1** | 精简发行版基线（SQLite FTS5 知识检索与零测试打包）；详情见 `../VERSION` 历史标签 `v1.1.1` |
 | **v1.1.0** | [**`releases/v1.1.0-notes.md`**](releases/v1.1.0-notes.md)（稳定性加固、安全防御、Excel 数据集智能识别与工作台端到端打通） |
 | **v1.0.0** | [**`releases/v1.0.0-notes.md`**](releases/v1.0.0-notes.md)（首个官方正式稳定版：纯 Python 架构、27 求解器、4 常驻智能体） |
 | **v0.3.5** | [`releases/v0.3.5-notes.md`](releases/v0.3.5-notes.md) |
