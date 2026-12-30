@@ -101,7 +101,7 @@ def get_chat_model(
     When no API key is configured a placeholder (``api_key="mock_key"``) is used so the
     object can be constructed offline (unit tests / local dry-runs).
 
-    ``http_client`` optionally injects a dedicated ``httpx`` / ``httpx2`` client (used
+    ``http_client`` optionally injects a dedicated ``httpx`` client (used
     by the multi-agent attempt in the Web Studio so the LLM transport is
     timeout-bounded and never reuses stale pooled connections).
     """

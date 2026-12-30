@@ -56,6 +56,17 @@
   gap: 8px;
 }
 
+.deep-agent-top > div {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.deep-agent-top .fast-step-badge {
+  flex-shrink: 0;
+  white-space: nowrap;
+  max-width: none;
+}
+
 .deep-agent-icon {
   width: 24px;
   height: 24px;
@@ -81,6 +92,9 @@
 .deep-agent-role {
   font-size: 11px;
   color: var(--ink-48);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .deep-agent-tool {

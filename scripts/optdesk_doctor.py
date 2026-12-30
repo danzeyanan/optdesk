@@ -89,11 +89,11 @@ def main() -> int:
         "tools/microgrid_reporting.py",
         "tools/validate_solution.py",
         "scripts/b_tube_solve.py",
-        "scripts/b_tube_geometry.py",
         "optdesk/studio_analyzer.py",
         "optdesk/watch_snapshot.py",
         "scripts/optdesk_watch.py",
         "optdesk/web/studio.html",
+        "optdesk/web/src/js/studio/boot.js",
         "scripts/bootstrap_optdesk.py",
         "VERSION",
     ):
@@ -146,12 +146,13 @@ def main() -> int:
         warnings.append("env_missing")
     else:
         text = env_path.read_text(encoding="utf-8", errors="replace")
+        has_fluxgate = bool(re.search(r"(?m)^FLUXGATE_API_KEY=\s*\S+", text))
         has_xfyun = bool(re.search(r"(?m)^XFYUN_API_KEY=\s*\S+", text))
         has_deepseek = bool(re.search(r"(?m)^DEEPSEEK_API_KEY=\s*\S+", text))
-        if has_xfyun or has_deepseek:
+        if has_fluxgate or has_xfyun or has_deepseek:
             _ok(".env has LLM API key configured")
         else:
-            _warn("XFYUN_API_KEY / DEEPSEEK_API_KEY empty — deterministic solvers OK; LLM intake needs key")
+            _warn("FLUXGATE_API_KEY / XFYUN_API_KEY / DEEPSEEK_API_KEY empty — deterministic solvers OK; LLM intake needs key")
             warnings.append("api_key")
 
     print()

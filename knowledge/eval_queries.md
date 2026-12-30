@@ -1,4 +1,4 @@
-# Fixed hybrid queries (Pi RAG smoke — v1/v2)
+# Fixed hybrid queries (Lexical RAG smoke)
 
 Run after `knowledge-sync` or `knowledge-rebuild`.
 
@@ -32,7 +32,7 @@ Run after `knowledge-sync` or `knowledge-rebuild`.
 
 ```bat
 optdesk.bat knowledge-eval
-:: or: .venv-314\Scripts\python.exe scripts/knowledge_eval.py
+:: or: python scripts/knowledge_eval.py
 ```
 
 Does **not** claim SOTA / MRR on public IR benchmarks — product smoke only.

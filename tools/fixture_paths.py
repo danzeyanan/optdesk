@@ -37,7 +37,6 @@ def fixture_dir(problem_id: str) -> Path:
     # 2. Search standard fixtures
     for base_root in roots:
         for base in (
-            base_root / "eval_or_bench" / "instances",
             base_root / "fixtures" / "benchmarks",
             base_root / "fixtures" / "t3",
             base_root / "fixtures" / "t2",

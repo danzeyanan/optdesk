@@ -45,7 +45,7 @@ case "$CMD" in
     ./optdesk.sh watch                  启动 Live Watch 服务 (--slug live-btube)
     ./optdesk.sh menu                   启动交互式控制台菜单
 
-  [2. 四大核心运筹求解器]
+  [2. 核心运筹求解器]
     ./optdesk.sh tube-solve             空间异形圆管 3D 展开与四模式共切 DP 求解器
     ./optdesk.sh polyomino-solve        多联骨牌 CP-SAT 二维精确覆盖求解器
     ./optdesk.sh polyomino-q3           芯片/板材多目标排样与共边最大化求解器
@@ -194,14 +194,18 @@ EOF
     run_py scripts/pack_release.py "$@"
     ;;
   test|pytest)
-    run_py -m pytest tools/ -q -p no:langsmith "$@"
+    if compgen -G "$OPTDESK_HOME/tools/test_*.py" >/dev/null; then
+      run_py -m pytest tools/ -q -p no:langsmith "$@"
+    else
+      echo "[OptDesk] Local pytest suites (tools/test_*.py) are not included in this repository."
+      echo "          Run: ./optdesk.sh bench   or   ./optdesk.sh doctor"
+    fi
     ;;
   tube-benchmark)
     run_py eval_or_bench/run_tube_synthetic_benchmark.py "$@"
     ;;
   bench)
     "$PY" eval_or_bench/contract_probe.py
-    "$PY" eval_or_bench/test_converter_stress.py
     run_py eval_or_bench/run_full_benchmark.py
     ;;
   vrp-baseline)

@@ -15,23 +15,23 @@ All numerics bind to solver JSON [S1] + validate [V1].
 - Hierarchical objectives: (1) minimize total stock length, (2) maximize co-cut benefit, (3) minimize type-switch count [E1][E2]
 
 ## Related modeling notes
-- Research: `C:\Users\Lanzao\Desktop\agent\notes\live-btube-research.md` [R1]
-- Retrieval: `C:\Users\Lanzao\Desktop\agent\notes\live-btube-retrieval.json` [R2]
-- Explain: `C:\Users\Lanzao\Desktop\agent\notes\live-btube-explain.md`
+- Research: `notes/live-btube-research.md` [R1]
+- Retrieval: `notes/live-btube-retrieval.json` [R2]
+- Explain: `notes/live-btube-explain.md`
 - Solver-stack guidance: `docs/solver-stack.md` [E6]
 - Co-cut model (context): `notes/b-tube-cut-cocut-model.md` [E9]
 
 Evidence for modeling claims must appear in the research evidence table (paths/chunk_ids) [R1].
 
 ## Method / formulation
-- Schema: `C:\Users\Lanzao\Desktop\agent\outputs\live-btube-schema.json`
+- Schema: `outputs/live-btube-schema.json`
 - Solver: `tools/solve_tube_cut_b2026.py` → `tube-bfd` heuristic [S1]
 - Solver owns optima; LLM must not invent objective/path/tour/routes [S1]
 - Pre-processing: PCA on CSV point clouds → axial lengths + L/R end classification [E12][E13]
 - Co-cut benefit matrix: 10×10×4, based on radial-difference model [E9]
 
 ## Results
-From `C:\Users\Lanzao\Desktop\agent\outputs\live-btube-solution.json` [S1] only:
+From `outputs/live-btube-solution.json` [S1] only:
 - status: `FEASIBLE`
 - objective = `99000.0`
 - solver: `tube-bfd`
@@ -111,7 +111,7 @@ Remnant carryover: B1→B2 inventory = [4646.6286] mm; B2→B3 inventory = [791.
 - The 99000.0 value reflects the Q3 optimized re-pack with co-cut benefit applied.
 
 ## Validation
-- validate report: `C:\Users\Lanzao\Desktop\agent\outputs\live-btube-validate.json` [V1]
+- validate report: `outputs/live-btube-validate.json` [V1]
 - Feasibility and objective recomputed by `validate_solution` when available.
 - Validate gate exit code: see `outputs/live-btube-verify-notes.md` for full gate results.
 
@@ -126,10 +126,10 @@ Remnant carryover: B1→B2 inventory = [4646.6286] mm; B2→B3 inventory = [791.
 
 | Tag | Source | Path |
 |-----|--------|------|
-| [S1] | Solution JSON | `C:\Users\Lanzao\Desktop\agent\outputs\live-btube-solution.json` |
-| [V1] | Validate JSON | `C:\Users\Lanzao\Desktop\agent\outputs\live-btube-validate.json` |
-| [R1] | Research notes | `C:\Users\Lanzao\Desktop\agent\notes\live-btube-research.md` |
-| [R2] | Retrieval JSON | `C:\Users\Lanzao\Desktop\agent\notes\live-btube-retrieval.json` |
+| [S1] | Solution JSON | `outputs/live-btube-solution.json` |
+| [V1] | Validate JSON | `outputs/live-btube-validate.json` |
+| [R1] | Research notes | `notes/live-btube-research.md` |
+| [R2] | Retrieval JSON | `notes/live-btube-retrieval.json` |
 | [E1] | Intake brief | `notes/live-btube-problem-brief.md` |
 | [E2] | Intake JSON | `outputs/live-btube-intake.json` |
 | [E3] | OCR raw | `notes/live-btube-ocr.raw.md` |
@@ -143,9 +143,9 @@ Remnant carryover: B1→B2 inventory = [4646.6286] mm; B2→B3 inventory = [791.
 | [W1] | Whitelist | `outputs/live-btube-intake-whitelist.json` |
 
 ## Sources (file references)
-- `C:/Users/Lanzao/Desktop/agent/notes/live-btube-problem-brief.md` [E1]
-- `C:/Users/Lanzao/Desktop/agent/outputs/live-btube-intake.json` [E2]
-- `C:/Users/Lanzao/Desktop/agent/notes/live-btube-research.md` [R1]
-- `C:/Users/Lanzao/Desktop/agent/outputs/live-btube-solution.json` [S1]
-- `C:/Users/Lanzao/Desktop/agent/outputs/live-btube-validate.json` [V1]
-- `C:/Users/Lanzao/Desktop/agent/outputs/live-btube-intake-whitelist.json` [W1]
+- `notes/live-btube-problem-brief.md` [E1]
+- `outputs/live-btube-intake.json` [E2]
+- `notes/live-btube-research.md` [R1]
+- `outputs/live-btube-solution.json` [S1]
+- `outputs/live-btube-validate.json` [V1]
+- `outputs/live-btube-intake-whitelist.json` [W1]

@@ -1,38 +1,40 @@
-# OptDesk 架构总览（纯 Python 原生精悍版）
+# OptDesk Architecture Overview
 
-> 活文档。项目最高宪章以 **`AGENTS.md`** 为准；历史 Node.js `pi` 包装层及旧轮询 `supervisor.py` 均已永久剥离退役。
+Pure Python architecture for verifiable operations research modeling, solving, validation, and reporting (`v1.1.2`).
 
-## 一句话定义
-
-题面与附件 → **[纯 Python 前置探针]** → **双运行模式**（`fast` 单智能体 `or_modeler` 默认闭环 / `deep` 四精锐双轨赛马 `adaptive_graph`）→ **[纯 Python 独立物理验算铁闸 & DIMO]** → **[真数据图表硬渲染]** → **`or_writer` 六章 SOP 成文（可按需跳过 `skip_paper`）** → **[R1/R2/Claim 硬门 + `or_reviewer` 同行审稿]**。
-
-## 目录拓扑
+## Data Flow
 
 ```text
-用户与外部入口
-  ├─ START.bat / START.sh / optdesk.bat / optdesk.sh   ← Web Studio（studio.html，内置过程监视抽屉）& CLI 统一入口
-  └─ 案例工作区 OPTDESK_WORKDIR
-         inbox/  outputs/  runs/<slug>/  papers/  notes/  memory/
-
-安装根 OPTDESK_HOME（本仓库）
-  ├─ AGENTS.md / CLAUDE.md     项目最高法与智能体守则
-  ├─ optdesk/                   LangGraph 控制面 (graph_product.py, control_plane.py) · 4 精锐、adaptive_graph 与 Web Studio
-  ├─ tools/                    27 台重型运筹求解器 (solve_*.py) · 独立验证器 (validate_solution.py / validators/)
-  ├─ knowledge/                27 份运筹建模技能 (knowledge/skills/，含 or-reduction-playbook) + 语料种子
-  ├─ knowledge_svc/            本地双语词法检索（BM25 + SQLite FTS5 + 中英运筹扩写）
-  ├─ contracts/                领域协作与工件 JSON Schema 契约
-  ├─ scripts/                  CLI 控制器 · custom_sandbox_gate · DIMO 红队门禁 · 诊断脚本
-  ├─ demo/seed/ · fixtures/    回放演示种子、Web 预设与黄金基准测试集（Taillard, VRPLIB, PSPLib, Tube B, CUMCM C）
-  ├─ specs/ · docs/            规格契约与六章论文规范 (docs/or-paper-sop.md)
+Input (MD / PDF / DOCX / CSV / XLSX / JSON)
+  -> Deterministic Preflight & Data Profile (optdesk/studio_analyzer.py, tools/intake_assets.py)
+  -> Fast Mode (single or_modeler + solver/sandbox + independent validation)
+     OR Deep Mode (optdesk/agents/adaptive_graph.py: 4 specialists + evolution ledger)
+  -> Independent Recomputation (tools/validate_solution.py, tools/validators/*, custom_sandbox_gate.py)
+  -> Optional Truth-Table Rendering, Paper Drafting (docs/or-paper-sop.md), and Review Gates
 ```
 
-## 核心架构契约
+## Module Layout
 
-| 概念 | 工程铁律 |
-|---|---|
-| **双模式运行架构 (`fast` / `deep`)** | `fast`（默认）：由前置确定性探针 + 满血 `or_modeler` 单智能体直接完成数学规约（`or-reduction-playbook`）或受控脚本闭环并跳过冗余论文节点；`deep`：激活 `adaptive_graph.py` 唯一四精锐自适应状态机与无条件双轨算法赛马（Track A 精确/规约 vs Track B 松弛界+启发式） |
-| **4 常驻精锐 + 满血编码工具集** | `or_analyst`、`or_modeler`、`or_writer`、`or_reviewer` 各自在纯净单条简报上下文中运行；配备受控文件/搜索/执行工具（`optdesk/agents/coding_tools.py`）与分页 `read_problem_file`，支持多轮自修复与外科手术式论文修订 |
-| **Anti-Cosplay 防火墙与过程记忆** | 禁止在 `schema.json` 偷写目标/路径字段或无工具手写解（违规即隔离 `.cosplay-quarantine` 并递增 `RETRY`）；`process_memory` 自动沉淀剥离数值权威键的跨轮经验，每阶段轨迹落盘 `runs/<slug>/agent_logs/<stage>.jsonl` |
-| **Numbers Truth 2.0（数字真理）** | 目标值与物理指标 100% 来自内置 27 算子或经 `scripts/custom_sandbox_gate.py` + `tools/validate_solution.py` 物理隔离重算的自定义脚本（含 `reduction_manifest` 原题域二层校验与静态防 `import` 扫描）；`proven_optimal == False` 时严禁宣称全局最优 |
-| **10 套可插拔 `DomainCartridge`** | 通过在 `preflight` 后动态挂载 `optdesk/agents/domain_analytics.py`（`profile_<domain>_data` & `inspect_<domain>_solution`）与领域红线清单赋予专业深度，同时放开非标开放赛题经 `custom` / `custom_reduced` / `custom_mip` 通道求解 |
-| **HOME ≠ WORKDIR & Feynman 交接** | 状态机仅传递轻量磁盘路径指针，完整上下文与验收证据独立落盘 `notes/`、`outputs/`、`papers/`、`runs/` |
+| Path | Responsibility |
+| :--- | :--- |
+| `START.sh`, `START.bat`, `optdesk.sh`, `optdesk.bat` | Cross-platform launchers for Web Studio and CLI |
+| `optdesk/control_plane.py`, `optdesk/graph_product.py` | LangGraph control plane, checkpointer, and product graph topology |
+| `optdesk/agents/adaptive_graph.py` | Adaptive Tier-A/B/C state machine facade |
+| `optdesk/agents/trace_runner.py` | Isolated agent invocation, wall-clock cancellation, brief builder, anti-cosplay guards, tier classification |
+| `optdesk/agents/doc_gates.py` | Deterministic truth-table rendering, doc gate checks, review parsing, objective sense inference |
+| `optdesk/agents/modeler_runner.py` | Modeler execution, fenced-script salvage, evolution ledger recording, validator & Tier-C focus runners |
+| `optdesk/agents/cartridges.py`, `optdesk/agents/domain_analytics.py` | 11 domain cartridges + `general_or` fallback (12 total) and domain profiling/inspection tools |
+| `optdesk/web/studio.html`, `optdesk/web/src/`, `optdesk/web/build.py` | Separated HTML/CSS/JS Web Studio UI with built-in Watch drawer |
+| `optdesk/web/api.py`, `optdesk/web/jobs.py`, `scripts/optdesk_watch.py` | Decoupled API handlers, background job scheduler, and stdlib `ThreadingHTTPServer` + SSE transport |
+| `optdesk/watch_snapshot.py`, `optdesk/watch/` | Disk-only snapshot aggregator (`events.py`, `problem_view.py`, `diagnostics.py`) with zero LLM imports |
+| `tools/solve_*.py`, `tools/or_kernels/` | 24 industrial OR solvers + `solve_mock.py` + `solve_dispatch.py` / `solve_envelope.py` (`27` modules) + 3-stage kernels |
+| `tools/validate_solution.py`, `tools/validators/` | Domain-split independent validators (`scheduling.py`, `routing_location.py`, `packing_inventory.py`, `finance_stochastic.py`, `graph_discrete.py`, `tube_cut.py`, `microgrid_dispatch.py`) |
+| `knowledge_svc/`, `knowledge/skills/` | Zero-embedding bilingual lexical RAG (BM25 + SQLite FTS5 + RRF) over 25 `SKILL.md` packs and `or-problems.md` |
+
+## Core Contracts
+
+1. **Numbers Truth**: Objectives and physical metrics are written only by solver adapters or sandbox-gated scripts (`scripts/custom_sandbox_gate.py`). Validators recompute from raw inputs and reject solver imports via AST inspection.
+2. **Honest Optimality Claims**: Global optimality claims require both `meta.exact == True` and `meta.proven_optimal == True`.
+3. **Isolated File Handoffs**: Agents run on single-message briefs with compact disk pointers under `notes/`, `outputs/`, `papers/`, and `runs/` — no shared growing chat history and no silent mid-document truncation.
+4. **Single Control Plane & Offline Safety**: Both CLI and Web Studio respect `live_subagent=False` (`OPTDESK_LIVE_SUBAGENT=0`) for deterministic offline execution.
+5. **Home vs. Workdir Separation**: `OPTDESK_HOME` locates code and fixtures; `OPTDESK_WORKDIR` stores case inputs and runtime artifacts (`inbox/`, `outputs/`, `notes/`, `papers/`, `runs/`).

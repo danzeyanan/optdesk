@@ -12,8 +12,8 @@
   "validate_repair": 0,
   "revise_count": 0,
   "paths": {
-    "ocr_raw_path": "C:\\Users\\Lanzao\\Desktop\\agent\\notes\\live-btube-ocr.raw.md",
-    "ocr_meta_path": "C:\\Users\\Lanzao\\Desktop\\agent\\notes\\live-btube-ocr.meta.json"
+    "ocr_raw_path": "notes/live-btube-ocr.raw.md",
+    "ocr_meta_path": "notes/live-btube-ocr.meta.json"
   },
   "last_error": "",
   "bridge_ok": false,

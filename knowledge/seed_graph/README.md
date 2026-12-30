@@ -8,5 +8,5 @@ Query:
 
 ```bat
 set PYTHONNOUSERSITE=1
-.venv-314\Scripts\python.exe -m knowledge_svc.seed_graph_query --class tsp
+python -m knowledge_svc.seed_graph_query --class tsp
 ```

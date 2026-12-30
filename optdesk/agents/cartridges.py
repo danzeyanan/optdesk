@@ -57,7 +57,7 @@ class DomainCartridge:
 
 
 # --------------------------------------------------------------------------- #
-# Registry assembly — 10 domain kits + general_or fallback
+# Registry assembly — 11 domain kits + general_or fallback
 # --------------------------------------------------------------------------- #
 
 _PROFILE_TOOL = {

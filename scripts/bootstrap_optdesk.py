@@ -82,11 +82,11 @@ def pip_install(vp: Path, home: Path) -> None:
     code = _run([str(vp), "-m", "pip", "install", "-r", str(req)], cwd=home, env=env)
     if code != 0:
         raise SystemExit(f"[ERROR] pip failed for {req}")
-    ocr = home / "requirements-ocr.txt"
-    if ocr.is_file():
-        code = _run([str(vp), "-m", "pip", "install", "-r", str(ocr)], cwd=home, env=env)
+    opt = home / "requirements-optional.txt"
+    if opt.is_file():
+        code = _run([str(vp), "-m", "pip", "install", "-r", str(opt)], cwd=home, env=env)
         if code != 0:
-            print("[WARN] optional OCR deps failed (rapidocr/opencv) — PDF text OCR still ok; image OCR limited")
+            print("[WARN] optional deps failed (extended solvers / matplotlib / rapidocr) — core runtime still works")
     print("  OK pip install")
 
 

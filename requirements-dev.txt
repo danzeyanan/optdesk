@@ -1,0 +1,2 @@
+# OptDesk development & local verification dependencies
+pytest>=8

@@ -15139,7 +15139,7 @@
       "method": "sequential batches + remnant>=200 reuse + BFD"
     }
   },
-  "outputs_dir": "C:\\Users\\Lanzao\\Desktop\\agent\\outputs\\b-tube-cut",
+  "outputs_dir": "outputs/b-tube-cut",
   "meta": {
     "exact": false,
     "proven_optimal": false,

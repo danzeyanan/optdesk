@@ -12,6 +12,7 @@ async function triggerStudioAnalyze() {
   const apiKey = ($("studioApiKeyInput")?.value || "").trim();
   const model = $("studioModelSelect")?.value || "deepseek-flash";
   if (typeof resetStudioRunUI === "function") resetStudioRunUI(true);
+  studioState.isRunning = true;
   const st1 = $("studioStep1Status");
   const errBox = $("studioAnalyzeError");
   if (errBox) { errBox.style.display = "none"; errBox.textContent = ""; }
@@ -69,6 +70,7 @@ async function triggerStudioAnalyze() {
         ? '<span style="color:#047857">诊断完成，开始求解…</span>'
         : '<span style="color:var(--ink-60)">离线探针诊断完成，开始求解…</span>';
     }
+    if ($("btnStudioAnalyze")) $("btnStudioAnalyze").textContent = "求解中…";
     await executeStudioSolve(signal);
     if (!signal.aborted && st1) {
       st1.innerHTML = '<span style="color:#047857">分析与求解完成</span>';
@@ -82,6 +84,7 @@ async function triggerStudioAnalyze() {
       errBox.innerHTML = `<strong>运行失败：</strong> ${esc(err.message)} <br/><span style="font-size:11px;opacity:0.85">请检查文件格式或 API 配置后重试。</span>`;
     }
   } finally {
+    studioState.isRunning = false;
     if ($("btnStudioAnalyze")) { $("btnStudioAnalyze").disabled = false; $("btnStudioAnalyze").textContent = "分析并求解"; }
     if (btnQuick) btnQuick.disabled = false;
   }

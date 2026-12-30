@@ -1,4 +1,4 @@
-# OptDesk — .gitignore
+# OptDesk .gitignore
 
 # Python
 .venv/
@@ -6,15 +6,17 @@
 __pycache__/
 *.pyc
 *.egg-info/
-dist/
 .pytest_cache/
+
+# Build & release artifacts
+dist/
 
 # Secrets
 .env
 backend.env
 *.env.local
 
-# Local data / indexes
+# Local data & generated knowledge indexes
 data/
 experiments/
 lightrag_data/
@@ -33,77 +35,59 @@ knowledge/chunks/*.json
 knowledge/inbox_pdf/*.pdf
 knowledge/inbox_pdf/fixture_*
 !knowledge/inbox_pdf/README.md
-# process memory local drafts (seeds under knowledge/lessons are tracked)
+
+# Process memory local drafts (curated seeds stay under knowledge/lessons/)
 memory/lessons/
 !knowledge/lessons/
 
-# IDE / OS
-.vscode/
-.idea/
-*.swp
-Thumbs.db
-Desktop.ini
-nul
-
-# Docker
-docker-compose.override.yml
-
-# Models
-models/
-mineru_models/
-
-# Upstream mirrors / heavy trees
-vendor/
-pi-main/
-openpi/
-runtime/
-**/node_modules/
-
-# Runtime artifacts — install/workdir ROOT only
-# (must not swallow demo/seed/**/{outputs,notes,papers,runs})
+# Workdir runtime artifacts (top-level only; keep demo/seed/** tracked)
 /outputs/
 /notes/
 /papers/
 /runs/
 /tasks/
 /docs/archive/
+/docs/_deprecated/tasks/
 /eval_or_bench/results/
 
-# Legacy retired directories (if present locally)
-.pi/
-.pi-subagents/
-
-# Screenshots default-ignore (allow listed evidence)
-*.png
-
-# Contest bulk / local case drops — NEVER publish
+# Local contest inputs & sensitive drops
 fixtures/benchmarks/microgrid/result*.xlsx
 fixtures/t3/tube_cut_b2026/raw/
 inbox/**
 !inbox/README.md
 
-# Hermes IDE workspace — local only (plans live in docs/archive/plans/)
-.hermes/
-.agent/
-.refactor_backup/
-*_raw.txt
-
-# Optional local visual lab — keep demo/seed for L1/L2 default face
+# Demo labs (keep only demo/seed/)
 demo/*
 !demo/seed/
 !demo/seed/**
 
-# pulled npm modules
+# IDE / OS / temp files
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+Desktop.ini
+nul
+*_raw.txt
+*.png
+.refactor_backup/
+.hermes/
+.agent/
+
+# Legacy retired trees / external mirrors
+.pi/
+.pi-subagents/
+vendor/
+pi-main/
+openpi/
+runtime/
+models/
+mineru_models/
+docker-compose.override.yml
+**/node_modules/
 third_party/**/node_modules/
 
-# eval bench caches
-eval_or_bench/__pycache__/
-eval_or_bench/**/__pycache__/
-eval_or_bench/__pycache__/
-
-/docs/_deprecated/tasks/
-
-# Local test suites — kept locally, not uploaded to GitHub
+# Local test suites (kept locally, excluded from public repo)
 test_*.py
 **/test_*.py
 conftest.py

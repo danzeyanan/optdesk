@@ -75,47 +75,50 @@ def _assemble_page(spec: dict, force: bool = False) -> Path:
         if not p.is_file():
             raise FileNotFoundError(f"Missing source file: {p}")
 
-    css_blocks = [
-        f"/* === {p.relative_to(WEB_DIR)} === */\n" + p.read_text(encoding="utf-8")
+    css_links = "\n".join(
+        f'  <link rel="stylesheet" href="/static/{p.relative_to(SRC_DIR).as_posix()}" />'
         for p in spec["css"]
-    ]
+    )
     html_blocks = [
-        f"<!-- === {p.relative_to(WEB_DIR)} === -->\n" + p.read_text(encoding="utf-8")
+        f"<!-- === {p.relative_to(WEB_DIR).as_posix()} === -->\n" + p.read_text(encoding="utf-8")
         for p in spec["html"]
     ]
-    js_blocks = [
-        f"// === {p.relative_to(WEB_DIR)} ===\n" + p.read_text(encoding="utf-8")
+    js_tags = "\n".join(
+        f'  <script defer src="/static/{p.relative_to(SRC_DIR).as_posix()}"></script>'
         for p in spec["js"]
-    ]
+    )
 
-    joined_css = "\n\n".join(css_blocks)
     joined_html = "\n\n".join(html_blocks)
-    joined_js = "\n\n".join(js_blocks)
+
+    favicon_svg = (
+        "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'>"
+        "<defs><linearGradient id='g' x1='2' y1='2' x2='30' y2='30' gradientUnits='userSpaceOnUse'>"
+        "<stop offset='0%' stop-color='%231d4ed8'/><stop offset='100%' stop-color='%230284c7'/></linearGradient></defs>"
+        "<rect x='1' y='1' width='30' height='30' rx='7.5' fill='url(%23g)'/>"
+        "<path d='M8.5 21.5L11.5 10.5L22.5 8.5L23.5 19.5L14.5 23.5Z' fill='rgba(255,255,255,0.16)' stroke='%23ffffff' stroke-width='1.8' stroke-linejoin='round'/>"
+        "<circle cx='22.5' cy='8.5' r='2.8' fill='%2334d399' stroke='%23ffffff' stroke-width='1.4'/>"
+        "</svg>"
+    )
 
     output = f"""<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:;" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:;" />
   <title>{spec["title"]}</title>
-  <style>
-{joined_css}
-  </style>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,{favicon_svg}" />
+{css_links}
 </head>
 <body class="{spec["body_class"]}">
 
 {joined_html}
 
-  <script>
-{joined_js}
-
-    boot();
-  </script>
+{js_tags}
 </body>
 </html>
 """
-    assert "boot();" in output, f"Build error: boot() call missing from {out_path.name}"
+    assert "/static/js/studio/boot.js" in output, f"Build error: boot.js script tag missing from {out_path.name}"
     out_path.write_text(output, encoding="utf-8")
     return out_path
 

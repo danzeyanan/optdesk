@@ -23,7 +23,7 @@ raw/
 运行预检：
 
 ```bat
-.venv-314\Scripts\python.exe tools\solve_dispatch.py tube_cut_b2026 --mode tube
+python tools/solve_dispatch.py tube_cut_b2026 --mode tube
 ```
 
 - 数据齐全：执行 Tube 启发式并返回 `FEASIBLE`（不宣称全局最优）。

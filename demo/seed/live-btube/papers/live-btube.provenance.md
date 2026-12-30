@@ -12,31 +12,31 @@
 - gate_claim_ok: False
 - Verification: BLOCKED
 - verificationState: failed
-- final_candidate: C:\Users\Lanzao\Desktop\agent\outputs\.drafts\live-btube-revised.md
+- final_candidate: outputs/.drafts/live-btube-revised.md
 
 ## Artifacts
-- plan_path: `C:\Users\Lanzao\Desktop\agent\outputs\.plans\live-btube.md`
-- retrieval_path: `C:\Users\Lanzao\Desktop\agent\notes\live-btube-retrieval.json`
-- research_path: `C:\Users\Lanzao\Desktop\agent\notes\live-btube-research.md`
-- schema_path: `C:\Users\Lanzao\Desktop\agent\outputs\live-btube-schema.json`
-- solution_path: `C:\Users\Lanzao\Desktop\agent\outputs\live-btube-solution.json`
-- validate_path: `C:\Users\Lanzao\Desktop\agent\outputs\live-btube-validate.json`
-- explain_path: `C:\Users\Lanzao\Desktop\agent\notes\live-btube-explain.md`
-- draft_path: `C:\Users\Lanzao\Desktop\agent\outputs\.drafts\live-btube-draft.md`
-- cited_path: `C:\Users\Lanzao\Desktop\agent\outputs\.drafts\live-btube-cited.md`
-- revised_path: `C:\Users\Lanzao\Desktop\agent\outputs\.drafts\live-btube-revised.md`
-- verification_path: `C:\Users\Lanzao\Desktop\agent\outputs\.drafts\live-btube-verification.md`
-- claim_ledger_path: `C:\Users\Lanzao\Desktop\agent\outputs\.drafts\live-btube-claim-ledger.json`
-- claim_map_path: `C:\Users\Lanzao\Desktop\agent\outputs\.drafts\live-btube-claim-map.json`
-- final_candidate_path: `C:\Users\Lanzao\Desktop\agent\outputs\.drafts\live-btube-revised.md`
-- paper_path: `C:\Users\Lanzao\Desktop\agent\papers\live-btube.md`
-- review_path: `C:\Users\Lanzao\Desktop\agent\outputs\live-btube-review.md`
-- annotations_path: `C:\Users\Lanzao\Desktop\agent\outputs\.drafts\live-btube-annotations.json`
-- provenance_path: `C:\Users\Lanzao\Desktop\agent\outputs\live-btube.provenance.md`
-- figure_path: `C:\Users\Lanzao\Desktop\agent\outputs\.drafts\live-btube-figure.html`
-- versions_path: `C:\Users\Lanzao\Desktop\agent\outputs\.artifacts\live-btube-versions.json`
-- research_run_path: `C:\Users\Lanzao\Desktop\agent\outputs\.drafts\live-btube-research-run.json`
-- lab_changelog_path: `C:\Users\Lanzao\Desktop\agent\outputs\.lab\CHANGELOG.md`
+- plan_path: `outputs/.plans/live-btube.md`
+- retrieval_path: `notes/live-btube-retrieval.json`
+- research_path: `notes/live-btube-research.md`
+- schema_path: `outputs/live-btube-schema.json`
+- solution_path: `outputs/live-btube-solution.json`
+- validate_path: `outputs/live-btube-validate.json`
+- explain_path: `notes/live-btube-explain.md`
+- draft_path: `outputs/.drafts/live-btube-draft.md`
+- cited_path: `outputs/.drafts/live-btube-cited.md`
+- revised_path: `outputs/.drafts/live-btube-revised.md`
+- verification_path: `outputs/.drafts/live-btube-verification.md`
+- claim_ledger_path: `outputs/.drafts/live-btube-claim-ledger.json`
+- claim_map_path: `outputs/.drafts/live-btube-claim-map.json`
+- final_candidate_path: `outputs/.drafts/live-btube-revised.md`
+- paper_path: `papers/live-btube.md`
+- review_path: `outputs/live-btube-review.md`
+- annotations_path: `outputs/.drafts/live-btube-annotations.json`
+- provenance_path: `outputs/live-btube.provenance.md`
+- figure_path: `outputs/.drafts/live-btube-figure.html`
+- versions_path: `outputs/.artifacts/live-btube-versions.json`
+- research_run_path: `outputs/.drafts/live-btube-research-run.json`
+- lab_changelog_path: `outputs/.lab/CHANGELOG.md`
 
 ## Notes
 P0/P1 paper workflow: drafts layered + cite/claim-map + claim ledger + plan ledger + research gate.

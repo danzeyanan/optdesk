@@ -361,8 +361,8 @@ def main(argv: Optional[List[str]] = None) -> int:
         "--out-dir",
         "-o",
         type=Path,
-        default=_THIS_DIR / "instances",
-        help="Target output directory for converted fixtures (default: eval_or_bench/instances).",
+        default=_REPO_ROOT / "fixtures" / "benchmarks",
+        help="Target output directory for converted fixtures (default: fixtures/benchmarks).",
     )
     args = parser.parse_args(argv)
 

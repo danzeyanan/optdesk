@@ -20,3 +20,5 @@ function boot() {
   }
   setPipelineStage("idle", "待命");
 }
+
+boot();

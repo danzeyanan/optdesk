@@ -28,7 +28,7 @@ shortest_path
 - no objective/tour/routes/path answers in schema
 
 ## Retrieval artifact
-`C:\Users\Lanzao\Desktop\agent\notes\m0-retrieval.json`
+`notes/m0-retrieval.json`
 
 ## Problem excerpt
 # 最短路 / Shortest Path (T1 fixture)

@@ -1,0 +1,13 @@
+# OptDesk optional extended solvers, plotting, and image OCR
+pyvrp>=0.9
+pyjobshop>=0.0.9
+alns>=7
+vrplib
+dimod
+psplib
+py3dbp
+rectpack
+nashpy
+matplotlib>=3.8
+rapidocr-onnxruntime>=1.3.0
+opencv-python-headless>=4.8

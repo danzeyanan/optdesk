@@ -106,7 +106,7 @@ function renderWatchDrawerSnapshot(snap) {
   const pill = $("wdStatusPill");
   if (pill) {
     pill.className = "wd-status-pill";
-    if (st === "running") {
+    if (studioState.isRunning || st === "running") {
       pill.classList.add("running");
       pill.textContent = "运行中";
     } else if (st === "ok" || st === "completed") {
@@ -191,7 +191,8 @@ function renderWatchDrawerSnapshot(snap) {
     if (!events.length) {
       eBox.innerHTML = `<div class="wd-empty">暂无沙箱执行事件</div>`;
     } else {
-      eBox.innerHTML = events.slice(-18).reverse().map(ev => {
+      const deduped = [];
+      for (const ev of events.slice(-30).reverse()) {
         const actor = ev.agent || ev.node || ev.source || "system";
         let msg = ev.text || ev.summary || ev.detail || ev.kind || JSON.stringify(ev).slice(0, 180);
         const stageM = String(msg).match(/^(stage|agent_start|agent_end)\s+step=(\S+)\s+agent=(\S+)/i);
@@ -201,7 +202,16 @@ function renderWatchDrawerSnapshot(snap) {
           msg = `${verb} · ${nodeLabel(stageM[3])} (#${stageM[2]})`;
         }
         const isWarn = /err|fail|retry|repair/i.test(String(ev.kind || "") + " " + msg);
-        return `<div class="wd-event-row ${isWarn ? "err" : ""}">[${esc(actor)}] ${esc(msg)}</div>`;
+        const last = deduped[deduped.length - 1];
+        if (last && last.actor === actor && last.msg === msg) {
+          last.count += 1;
+        } else {
+          deduped.push({ actor, msg, isWarn, count: 1 });
+        }
+      }
+      eBox.innerHTML = deduped.slice(0, 18).map(item => {
+        const suffix = item.count > 1 ? ` ×${item.count}` : "";
+        return `<div class="wd-event-row ${item.isWarn ? "err" : ""}">[${esc(item.actor)}] ${esc(item.msg)}${esc(suffix)}</div>`;
       }).join("");
     }
   }

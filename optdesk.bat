@@ -222,7 +222,7 @@ echo     optdesk.bat studio              启动 Web Studio 智能工作台并打
 echo     optdesk.bat watch               启动 Live Watch 服务 (--slug live-btube)
 echo     optdesk.bat menu                启动交互式控制台菜单
 echo.
-echo   [2. 四大核心运筹求解器]
+echo   [2. 核心运筹求解器]
 echo     optdesk.bat tube-solve          空间异形圆管 3D 展开与四模式共切 DP 求解器
 echo     optdesk.bat polyomino-solve     多联骨牌 CP-SAT 二维精确覆盖求解器
 echo     optdesk.bat polyomino-q3        芯片/板材多目标排样与共边最大化求解器
@@ -507,8 +507,14 @@ if "!PUSHD_OK!"=="1" popd
 exit /b !EC!
 
 :pytest
-"%PY%" -m pytest "!OPTDESK_HOME!\tools" -q -p no:langsmith !SUB_ARGS!
-set "EC=!ERRORLEVEL!"
+if exist "!OPTDESK_HOME!\tools\test_*.py" (
+    "%PY%" -m pytest "!OPTDESK_HOME!\tools" -q -p no:langsmith !SUB_ARGS!
+    set "EC=!ERRORLEVEL!"
+) else (
+    echo [OptDesk] Local pytest suites ^(tools\test_*.py^) are not included in this repository.
+    echo           Run: optdesk.bat bench   or   optdesk.bat doctor
+    set "EC=0"
+)
 if "!PUSHD_OK!"=="1" popd
 exit /b !EC!
 
@@ -521,12 +527,6 @@ exit /b !EC!
 :bench
 echo [OptDesk] Running TSPLIB Benchmark Suite...
 "%PY%" "!OPTDESK_HOME!\eval_or_bench\contract_probe.py"
-if errorlevel 1 (
-    set "EC=!ERRORLEVEL!"
-    if "!PUSHD_OK!"=="1" popd
-    exit /b !EC!
-)
-"%PY%" "!OPTDESK_HOME!\eval_or_bench\test_converter_stress.py"
 if errorlevel 1 (
     set "EC=!ERRORLEVEL!"
     if "!PUSHD_OK!"=="1" popd

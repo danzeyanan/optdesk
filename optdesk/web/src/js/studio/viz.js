@@ -1,4 +1,4 @@
-// --- Dynamic OR Visualization & Convergence Dashboard (Task 6.3 - Huashu 5D Standard) ---
+// --- Dynamic OR Visualization & Convergence Dashboard ---
 function selectVizTab(targetTab) {
   document.querySelectorAll("#vizTabs [data-viz-tab]").forEach(b => {
     b.classList.toggle("active", b.getAttribute("data-viz-tab") === targetTab);

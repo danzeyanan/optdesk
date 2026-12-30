@@ -18,7 +18,7 @@ Every benchmark, ablation, or sensitivity run MUST record:
 
 When evaluating cutting-stock, 3D tube co-cut nesting, or bin-packing solutions:
 1. **Material Conservation**: Verify `sum(part_lengths) + kerf_loss - verified_cocut_gain + remnant == stock_length` for every active bar/bin.
-2. **Co-Cut Geometry Sanity**: Co-cut overlap gain must be strictly non-negative and computed from real end-face geometry (`scripts/b_tube_geometry.py`), never double-counted across adjacent pairs.
+2. **Co-Cut Geometry Sanity**: Co-cut overlap gain must be strictly non-negative and computed from real end-face geometry (`tools/solve_tube_cut_b2026.py`), never double-counted across adjacent pairs.
 3. **Cross-Batch Remnant Ledger**: Track `Inventory(t) = Inventory(t-1) + reusable_remnants(t) - consumed_remnants(t) >= 0`; never consume a remnant shorter than the minimum usable threshold or before the batch that created it.
 4. **Lower-Bound Audit**: Always compute a clean analytical lower bound (e.g., total net length / max stock length, or area bound `ceil(cells / max_piece_area)`) and report `optimality_gap` honestly.
 

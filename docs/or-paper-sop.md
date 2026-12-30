@@ -120,7 +120,7 @@
 |------|------|----------|
 | 年份 | 2026 | 参考文献/时间标注，非结果 |
 | arXiv/DOI | `2401.00001`、`10.1234/abc` | 文献标识符 |
-| 路径 token | `C:\Users\...`、`runs/20260801/...` | 溯源信息，非结果 |
+| 路径 token | `/path/to/...`、`runs/20260801/...` | 溯源信息，非结果 |
 | 流程计数器 | `claims_recorded: 309`、`duration_ms` | 日志元数据，非结果 |
 
 > **关键：** 豁免是为了**防误报**，不是给编造数字开后门。任何**结果性**数字都不得伪装成上述类别。
@@ -177,7 +177,7 @@
 
 ## 五、文献引用与数据溯源规范（原 R1 升维）
 
-> 由 `tools/r1_cite_check.py`（本地白名单）与 `tools/r1_online_check.py`（在线 arXiv/DOI 验证）升维而来。
+> 由 `tools/r1_cite_check.py`（本地白名单引用核验）升维而来。
 
 ### 5.1 三级引用纪律
 
@@ -249,7 +249,7 @@ LLM 评审 ≠ 真实期刊审稿。Verifier 输出应标注为「代理评审�
 |------|------|
 | 数字硬门 | `tools/r2_numeric_check.py` |
 | 引用硬门（本地） | `tools/r1_cite_check.py` |
-| 引用硬门（在线） | `tools/r1_online_check.py` |
+| 引用白名单与 Claim 映射 | `tools/r1_claim_map.py` |
 | Claim map | `tools/r1_claim_map.py` |
 | Claim Ledger | `optdesk/claim_ledger.py` |
 | 独立校验器 | `tools/validate_solution.py` |

@@ -12,8 +12,8 @@
   "validate_repair": 0,
   "revise_count": 0,
   "paths": {
-    "plan_path": "C:\\Users\\Lanzao\\Desktop\\agent\\outputs\\.plans\\m0.md",
-    "retrieval_path": "C:\\Users\\Lanzao\\Desktop\\agent\\notes\\m0-retrieval.json"
+    "plan_path": "outputs/.plans/m0.md",
+    "retrieval_path": "notes/m0-retrieval.json"
   },
   "last_error": "",
   "bridge_ok": false,

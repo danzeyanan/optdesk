@@ -1,35 +1,23 @@
-# OptDesk Python deps (T1 + T2 + exact solvers)
+# OptDesk core runtime dependencies
 langgraph>=0.2
 langgraph-checkpoint-sqlite>=2
 langchain-core>=0.3
 langchain-openai>=0.2
-pytest>=8
 pydantic>=2
 httpx>=0.27
+python-dotenv>=1.0
+rank-bm25>=0.2.2
+
+# Core exact & routing OR solvers
 networkx>=3
 scipy>=1.13
 ortools>=9.10
 highspy>=1.7
-rank-bm25>=0.2.2
-python-dotenv>=1.0
-# 1.1 intake OCR & structured docs — PDF/DOCX/XLSX + onnxruntime image OCR
-pypdf>=4
-python-docx>=1.1
-rapidocr-onnxruntime>=1.3.0
-pypdfium2>=4
-# Tube adapter + result workbook export (raw contest data remains local/ignored)
+
+# Data handling & structured intake (PDF / DOCX / XLSX)
 numpy>=1.26,<3
 pandas>=2.2,<3
 openpyxl>=3.1
-# Extended OR solvers (VRP / JSSP / RCPSP / BinPack / Game Theory / QUBO)
-pyvrp>=0.9
-pyjobshop>=0.0.9
-alns>=7
-vrplib
-dimod
-psplib
-py3dbp
-rectpack
-nashpy
-# Gantt chart rendering for the JSSP/FJSSP industrial scheduling engine
-matplotlib>=3.8
+pypdf>=4
+python-docx>=1.1
+pypdfium2>=4

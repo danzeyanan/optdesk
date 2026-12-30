@@ -40,7 +40,7 @@ def _utc() -> str:
 
 def _clean_env() -> dict[str, str]:
     env = os.environ.copy()
-    # Hermes/other hosts often inject PYTHONPATH that breaks .venv-314 native wheels.
+    # Host shells often inject PYTHONPATH that breaks .venv native wheels.
     env.pop("PYTHONPATH", None)
     env.pop("PYTHONHOME", None)
     env["PYTHONNOUSERSITE"] = "1"

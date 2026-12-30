@@ -4,7 +4,7 @@
 
 | Symbol | Env | Meaning |
 |--------|-----|---------|
-| **home** (`optdesk_home`) | `OPTDESK_HOME` | Install root: package, `tools/`, `fixtures/`, `.pi/` |
+| **home** (`optdesk_home`) | `OPTDESK_HOME` | Install root: package, `tools/`, `fixtures/` |
 | **workdir** (`optdesk_workdir`) | `OPTDESK_WORKDIR` | Case data root: `outputs/`, `notes/`, `papers/`, `runs/` |
 
 Defaults: both resolve to the directory that contains the `optdesk` package
@@ -17,8 +17,7 @@ when env is unset (single-tree developer layout).
    fall back to workdir only if a copy exists there).
 3. Call `apply_workdir(...)` at process entry so `OPTDESK_WORKDIR` and
    layout dirs stay aligned with CLI `--workdir` / `--root`.
-4. Pi agent *definitions* stay under home `.pi/agents`; lead logs for a
-   case live under `workdir/outputs/.agents/<slug>/`.
+4. Runtime artifacts (`notes/`, `outputs/`, `papers/`, `runs/`, `outputs/.agents/<slug>/`) live under workdir; install assets stay under home.
 """
 from __future__ import annotations
 

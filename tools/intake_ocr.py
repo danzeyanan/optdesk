@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Problem-surface OCR for OptDesk 1.1 intake (tools only — not an Agent).
 
-Backends (specs/problem-intake.md §4.1 + openpi-boot plan):
+Backends (specs/problem-intake.md):
   1. manual_stub — .md / .txt
   2. pdf_text    — PDF text layer via pypdf
   3. paddleocr   — images / scan PDFs via:
